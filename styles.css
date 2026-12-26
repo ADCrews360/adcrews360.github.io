@@ -61,6 +61,7 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
 .summary-section h2:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 .bulb-icon{display:inline-grid;place-items:center;width:36px;height:38px;flex:0 0 36px;margin-right:10px;color:var(--teal);vertical-align:middle;filter:drop-shadow(0 0 5px rgba(48,226,203,.25))}
 .bulb-icon svg{width:36px;height:36px;display:block}
+.bulb-icon svg path{fill:currentColor}
 .chart-icon{display:inline-grid;place-items:center;width:38px;height:38px;flex:0 0 38px;margin-right:10px;color:#159f9c;vertical-align:middle}
 .chart-icon svg{width:38px;height:38px;display:block;fill:currentColor}
 .summary-two{display:grid;grid-template-columns:1fr 1fr}
