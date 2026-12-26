@@ -1,116 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AD Crews 360 — Enterprise Strategy, Transformation and Value Creation.">
-  <meta name="theme-color" content="#041522">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AD Crews 360 — Enterprise Strategy & Transformation">
+  <meta name="theme-color" content="#031522">
   <title>AD Crews 360 | Enterprise Strategy &amp; Transformation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="AD Crews 360 home">
       <span class="brand-mark">360</span>
-      <span class="brand-name">AD CREWS <span>360</span></span>
+      <span class="brand-name">AD CREWS <b>360</b></span>
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-descriptor">Enterprise Strategy &amp; Transformation</span>
     </a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
       <a href="#home">Perspective</a>
       <a href="#impact">Impact</a>
-      <a href="#home" aria-label="Experience section to be developed">Experience</a>
-      <a href="#home" aria-label="Capabilities section to be developed">Capabilities</a>
+      <a href="#experience">Experience</a>
+      <a href="#capabilities">Capabilities</a>
       <a class="nav-contact" href="mailto:ADCrews@gmail.com">Connect <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero" id="home" aria-label="Executive overview">
-      <div class="hero-grid">
-        <section class="hero-card hero-copy" aria-label="Professional positioning">
-          <div class="headline-wrap">
-            <h1>See the opportunity.<br><em>Shape the strategy.</em><br>Deliver the value.</h1>
-            <div class="headline-rule" aria-hidden="true"></div>
-          </div>
+  <main id="home" class="page-shell">
+    <section class="top-grid" aria-label="Executive overview">
+      <section class="panel positioning" aria-label="Professional positioning">
+        <div class="positioning-inner">
+          <h1>See the opportunity.<br><em>Shape the strategy.</em><br>Deliver the value.</h1>
+          <div class="headline-rule" aria-hidden="true"></div>
           <p class="hero-lead">Turning complex data, operations and markets into measurable business growth.</p>
           <p class="hero-support">I connect business strategy, insights and execution—aligning people, processes, technology and data to improve performance and create lasting value.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#impact">Explore Business Impact</a>
             <a class="button button-secondary" href="#experience">View My Experience <span>↗</span></a>
           </div>
-        </section>
-
-        <section class="hero-card framework-card" aria-labelledby="framework-title">
-          <h2 id="framework-title">VALUE CREATION FRAMEWORK</h2>
-          <div class="framework-rule" aria-hidden="true"></div>
-          <ol class="value-steps">
-            <li class="step step-assess">
-              <span class="step-number">01</span><span class="step-arrow" aria-hidden="true">↓</span>
-              <div class="step-copy"><strong>ASSESS</strong><span>Business + Operational Signals</span></div>
-            </li>
-            <li class="step step-frame">
-              <span class="step-number">02</span><span class="step-arrow" aria-hidden="true">↓</span>
-              <div class="step-copy"><strong>FRAME</strong><span>Insights into Strategic Decisions</span></div>
-            </li>
-            <li class="step step-align">
-              <span class="step-number">03</span><span class="step-arrow" aria-hidden="true">↓</span>
-              <div class="step-copy"><strong>ALIGN</strong><span>People, Process, Priorities</span></div>
-            </li>
-            <li class="step step-deliver">
-              <span class="step-number">04</span><span class="step-arrow" aria-hidden="true">↓</span>
-              <div class="step-copy"><strong>DELIVER</strong><span>Roadmaps + Execution</span></div>
-            </li>
-            <li class="step step-optimize">
-              <span class="step-number">05</span>
-              <div class="step-copy"><strong>OPTIMIZE</strong><span>Financial Impact + Measurable Results</span></div>
-            </li>
-          </ol>
-        </section>
-
-        <aside class="hero-card resume-summary" aria-label="Strategy and innovation; insights and analytics">
-          <section class="summary-section summary-strategy">
-            <h2><span class="bulb-icon" aria-hidden="true">●</span> STRATEGY &amp; INNOVATION</h2>
-            <div class="summary-two">
-              <div><strong>$12M</strong><span>Strategic Cost Savings<br>BCM Optimization</span></div>
-              <div><strong>$73M</strong><span>Gross Profit Impact<br>Formulary Optimization &amp;<br>Data Innovation</span></div>
-            </div>
-          </section>
-          <section class="summary-section summary-insights">
-            <h2><span class="chart-icon" aria-hidden="true">▥</span> INSIGHTS &amp; ANALYTICS</h2>
-            <div class="summary-three">
-              <div><strong>100+</strong><span>Data Sources<br>Analyzed</span></div>
-              <div><strong>$21M</strong><span>Gross Profit<br>Through Pricing<br>Insights</span></div>
-              <div><strong>96%</strong><span>Reporting<br>Reduction<br>Through Analytics</span></div>
-            </div>
-          </section>
-        </aside>
-      </div>
-
-      <section class="impact-band" id="impact" aria-label="Business impact at scale">
-        <div class="impact-heading">BUSINESS<br>IMPACT<br>AT SCALE</div>
-        <article class="impact-metric"><strong>$48M</strong><span>Gross Profit Growth</span></article>
-        <article class="impact-metric"><strong>$27M</strong><span>Incremental Profit</span></article>
-        <article class="impact-metric"><strong>$25M</strong><span>Gross Profit Through<br>Enterprise Market Insights</span></article>
-        <article class="impact-metric"><strong>67%</strong><span>Lower Overstock Costs</span></article>
+        </div>
       </section>
-      <div id="experience" class="section-anchor" aria-hidden="true"></div>
+
+      <section class="panel framework" aria-labelledby="framework-title">
+        <h2 id="framework-title">VALUE CREATION FRAMEWORK</h2>
+        <div class="panel-rule"></div>
+        <ol class="steps">
+          <li class="step assess">
+            <span class="number">01</span><span class="down-arrow" aria-hidden="true"></span>
+            <div class="step-ribbon"><strong>ASSESS</strong><span>Business + Operational Signals</span></div>
+          </li>
+          <li class="step frame">
+            <span class="number">02</span><span class="down-arrow" aria-hidden="true"></span>
+            <div class="step-ribbon"><strong>FRAME</strong><span>Insights into Strategic Decisions</span></div>
+          </li>
+          <li class="step align">
+            <span class="number">03</span><span class="down-arrow" aria-hidden="true"></span>
+            <div class="step-ribbon"><strong>ALIGN</strong><span>People, Process, Priorities</span></div>
+          </li>
+          <li class="step deliver">
+            <span class="number">04</span><span class="down-arrow" aria-hidden="true"></span>
+            <div class="step-ribbon"><strong>DELIVER</strong><span>Roadmaps + Execution</span></div>
+          </li>
+          <li class="step optimize">
+            <span class="number">05</span>
+            <div class="step-ribbon"><strong>OPTIMIZE</strong><span>Financial Impact + Measurable Results</span></div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="panel resume-highlights" aria-label="Strategy and innovation; insights and analytics">
+        <section class="metric-group strategy-group">
+          <h2>
+            <svg class="section-icon bulb" viewBox="0 0 32 42" aria-hidden="true"><path d="M16 2C8.7 2 3 7.7 3 15c0 5 2.4 8.2 5.4 11.2 1.8 1.8 2.6 3.4 2.8 5.3h9.6c.2-1.9 1-3.5 2.8-5.3C26.6 23.2 29 20 29 15 29 7.7 23.3 2 16 2Z" fill="currentColor"/><path d="M11 35h10M12.5 39h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            STRATEGY &amp; INNOVATION
+          </h2>
+          <div class="two-metrics">
+            <div class="highlight-metric"><strong>$12M</strong><span>Strategic Cost Savings<br>BCM Optimization</span></div>
+            <div class="highlight-metric"><strong>$73M</strong><span>Gross Profit Impact<br>Formulary Optimization &amp;<br>Data Innovation</span></div>
+          </div>
+        </section>
+        <section class="metric-group insights-group">
+          <h2>
+            <svg class="section-icon bars" viewBox="0 0 40 34" aria-hidden="true"><rect x="1" y="19" width="9" height="14" rx="1" fill="currentColor"/><rect x="15" y="10" width="9" height="23" rx="1" fill="currentColor"/><rect x="29" y="1" width="9" height="32" rx="1" fill="currentColor"/></svg>
+            INSIGHTS &amp; ANALYTICS
+          </h2>
+          <div class="three-metrics">
+            <div class="highlight-metric"><strong>100+</strong><span>Data Sources<br>Analyzed</span></div>
+            <div class="highlight-metric"><strong>$21M</strong><span>Gross Profit<br>Through Pricing<br>Insights</span></div>
+            <div class="highlight-metric"><strong>96%</strong><span>Reporting Reduction<br>Through Analytics</span></div>
+          </div>
+        </section>
+      </aside>
     </section>
+
+    <section class="impact-band" id="impact" aria-label="Business impact at scale">
+      <h2 class="impact-label">BUSINESS<br>IMPACT<br>AT SCALE</h2>
+      <div class="impact-metric"><strong>$48M</strong><span>Gross Profit Growth</span></div>
+      <div class="impact-metric"><strong>$27M</strong><span>Incremental Profit</span></div>
+      <div class="impact-metric"><strong>$25M</strong><span>Gross Profit Through<br>Enterprise Market Insights</span></div>
+      <div class="impact-metric"><strong>67%</strong><span>Lower Overstock Costs</span></div>
+    </section>
+    <div id="experience" class="anchor" aria-hidden="true"></div>
+    <div id="capabilities" class="anchor" aria-hidden="true"></div>
   </main>
+
   <script>
-    const menuToggle = document.querySelector('.menu-toggle');
+    const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
+    toggle.addEventListener('click', () => {
+      const opened = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(opened));
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
     }));
   </script>
 </body>
