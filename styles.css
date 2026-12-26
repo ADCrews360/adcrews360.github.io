@@ -29,6 +29,8 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
 .hero h1 em{font-style:normal;color:var(--teal-soft)}
 .headline-rule{height:3px;width:86%;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 .hero-lead{max-width:680px;margin:20px 0 0;font-size:clamp(16px,1.35vw,23px);line-height:1.35;color:#edf4f8}
+.hero-kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px;color:var(--teal-soft);font-size:clamp(16px,1.35vw,23px);line-height:1.35;font-weight:700;letter-spacing:.055em;white-space:nowrap}
+.hero-kicker:before,.hero-kicker:after{content:"";display:block;width:30px;height:1px;flex:0 0 30px;background:var(--teal)}
 .hero-support{max-width:700px;margin:14px 0 0;font-size:clamp(12px,.99vw,16px);line-height:1.48;color:#c7d6df}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px;width:100%}
 .button{min-height:52px;padding:13px 18px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 clamp(11px,.9vw,15px) Manrope,sans-serif;white-space:nowrap;transition:transform .2s,box-shadow .2s}
@@ -129,26 +131,4 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
   .summary-section h2{font-size:15px}
   .summary-two span,.summary-three span{font-size:10px}
   .impact-metric strong{font-size:31px}
-}
-
-
-/* Value framework alignment: center every number circle with its step title. */
-.step{
-  --step-number-column:56px;
-  grid-template-columns:var(--step-number-column) minmax(0,1fr);
-  align-items:center;
-}
-.step-number{grid-column:1;grid-row:1;align-self:center}
-.step-copy{grid-column:2;grid-row:1;align-self:center}
-.step-arrow{
-  position:absolute;
-  left:calc(var(--step-number-column) / 2);
-  bottom:-17px;
-  transform:translateX(-50%);
-  line-height:1;
-  z-index:2;
-}
-.step:last-child .step-arrow{display:none}
-@media(max-width:760px){
-  .step{--step-number-column:52px}
 }
