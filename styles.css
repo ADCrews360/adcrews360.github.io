@@ -130,3 +130,25 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
   .summary-two span,.summary-three span{font-size:10px}
   .impact-metric strong{font-size:31px}
 }
+
+
+/* Value framework alignment: center every number circle with its step title. */
+.step{
+  --step-number-column:56px;
+  grid-template-columns:var(--step-number-column) minmax(0,1fr);
+  align-items:center;
+}
+.step-number{grid-column:1;grid-row:1;align-self:center}
+.step-copy{grid-column:2;grid-row:1;align-self:center}
+.step-arrow{
+  position:absolute;
+  left:calc(var(--step-number-column) / 2);
+  bottom:-17px;
+  transform:translateX(-50%);
+  line-height:1;
+  z-index:2;
+}
+.step:last-child .step-arrow{display:none}
+@media(max-width:760px){
+  .step{--step-number-column:52px}
+}
