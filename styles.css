@@ -140,3 +140,12 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
   .summary-two span,.summary-three span{font-size:10px}
   .impact-metric strong{font-size:31px}
 }
+
+/* Unified sizing for all secondary text called out in the review */
+.hero-kicker,
+.hero-lead,
+.step-copy span,
+.summary-two span,
+.summary-three span {
+  font-size: clamp(11px, .91vw, 15px);
+}
