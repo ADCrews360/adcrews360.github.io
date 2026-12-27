@@ -10,6 +10,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* App-suite launch control: keep this header treatment independent of cached CSS. */
+    .site-header .suite-launch-wrap {
+      display:flex !important; align-items:center; justify-content:center; flex:0 0 auto;
+      padding:0 16px; margin:0 clamp(12px,1.5vw,24px);
+      border-left:1px solid rgba(54,224,197,.75); border-right:1px solid rgba(54,224,197,.75);
+    }
+    .site-header a.suite-launch {
+      display:flex !important; flex-direction:column; align-items:center; justify-content:center;
+      gap:2px; min-width:184px; padding:7px 13px; border:0; border-radius:5px;
+      background:#36e0c5; color:#05212a !important; text-decoration:none !important;
+      text-align:center; line-height:1.12; box-shadow:none; white-space:nowrap;
+      font-family:Manrope,Arial,sans-serif; font-weight:800;
+    }
+    .site-header a.suite-launch:hover { background:#63e8d4; color:#05212a !important; text-decoration:none !important; }
+    .suite-launch-main { display:block; color:#05212a !important; font-size:12px; letter-spacing:.02em; }
+    .suite-launch-tagline { display:block; color:#05212a !important; font-size:10px; font-weight:700; }
+    .suite-rocket { display:none; }
+    .site-header .nav-suite-mobile { display:none !important; }
+    @media (max-width:1250px) {
+      .site-header .suite-launch-wrap { margin:0 8px; padding:0 10px; }
+      .site-header a.suite-launch { min-width:164px; padding:7px 9px; }
+    }
+    @media (max-width:760px) {
+      .site-header .suite-launch-wrap { display:none !important; }
+      .site-header .nav-suite-mobile { display:block !important; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
