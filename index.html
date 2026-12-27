@@ -11,17 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 27px;vertical-align:middle}
-    .suite-rocket svg{display:block;width:27px;height:27px}
-    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.05}
-    .suite-launch-tagline{display:block;width:100%;text-align:center;margin:2px auto 0;line-height:1.05}
-    /* One clean, single-pixel separator centered in each gap. */
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(14px,1.8vw,30px);padding:0 clamp(30px,3vw,48px)}
-    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:34px;width:1px;border:0;outline:0;box-shadow:none;background:#36e0c5;transform:translateY(-50%)}
-    .suite-launch-wrap::before{left:0}
-    .suite-launch-wrap::after{right:0}
-    .suite-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-    @media(max-width:1250px){.suite-launch-wrap{margin:0 12px;padding:0 24px}}
+    /* Compact launch control and clean centered section dividers. */
+    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(12px,1.5vw,24px);padding:0 clamp(28px,2.4vw,38px)}
+    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:36px !important;min-height:36px !important;max-height:36px !important;width:1px !important;border:0 !important;outline:0 !important;box-shadow:none !important;background:#36e0c5;transform:translateY(-50%)}
+    .suite-launch-wrap::before{left:0;border-left:0 !important}
+    .suite-launch-wrap::after{right:0;border-right:0 !important}
+    .suite-launch{height:52px;min-height:52px;width:260px;box-sizing:border-box;padding:6px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:28px;line-height:1.05;white-space:nowrap;overflow:hidden}
+    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.05;font-size:15px;font-weight:800}
+    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;vertical-align:middle}
+    .suite-rocket svg{display:block;width:24px;height:24px}
+    .suite-launch-tagline{display:block;width:100%;text-align:center;margin:2px auto 0;line-height:1.05;font-size:11px;font-style:italic}
+    /* Match the entire bulb to the header teal; prevent inherited black SVG styling. */
+    .bulb-icon{display:inline-grid;place-items:center;width:36px;height:38px;flex:0 0 36px;margin-right:10px;color:#36e0c5;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(54,224,197,.25))}
+    .bulb-icon svg{width:36px;height:36px;display:block}
+    .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
+    @media(max-width:1250px){.suite-launch-wrap{margin:0 10px;padding:0 22px}.suite-launch{width:242px}}
     @media(max-width:760px){.suite-launch-wrap{display:none}}
   </style>
 </head>
@@ -45,8 +49,8 @@
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
       <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite — Experience Innovation</a>
-      <a href="#home">Leadership</a>
-      <a href="#impact">Impact</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="impact.html">Impact</a>
       <a href="experience.html">Experience</a>
       <a href="capabilities.html">Capabilities</a>
       <a class="nav-contact" href="contact.html">Contact</a>
