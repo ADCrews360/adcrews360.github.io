@@ -11,14 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;vertical-align:-3px;flex:0 0 19px}
-    .suite-rocket svg{display:block;width:19px;height:19px}
-    /* Center the two separators in the gaps around the launch button. */
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(14px,1.8vw,30px);padding:0 clamp(24px,2.5vw,42px)}
-    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:40px;width:1px;background:rgba(54,224,197,.72);transform:translateY(-50%)}
+    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 27px;vertical-align:middle}
+    .suite-rocket svg{display:block;width:27px;height:27px}
+    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.05}
+    .suite-launch-tagline{display:block;width:100%;text-align:center;margin:2px auto 0;line-height:1.05}
+    /* One clean, single-pixel separator centered in each gap. */
+    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(14px,1.8vw,30px);padding:0 clamp(30px,3vw,48px)}
+    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:34px;width:1px;border:0;outline:0;box-shadow:none;background:#36e0c5;transform:translateY(-50%)}
     .suite-launch-wrap::before{left:0}
     .suite-launch-wrap::after{right:0}
-    @media(max-width:1250px){.suite-launch-wrap{margin:0 12px;padding:0 20px}}
+    .suite-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    @media(max-width:1250px){.suite-launch-wrap{margin:0 12px;padding:0 24px}}
     @media(max-width:760px){.suite-launch-wrap{display:none}}
   </style>
 </head>
@@ -44,9 +47,9 @@
       <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite — Experience Innovation</a>
       <a href="#home">Leadership</a>
       <a href="#impact">Impact</a>
-      <a href="#experience">Experience</a>
-      <a href="#home" aria-label="Capabilities section to be developed">Capabilities</a>
-      <a class="nav-contact" href="#home">Contact</a>
+      <a href="experience.html">Experience</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a class="nav-contact" href="contact.html">Contact</a>
     </nav>
   </header>
 
