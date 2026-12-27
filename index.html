@@ -13,16 +13,14 @@
   <style>
     /* Header launch control matched to the supplied reference image. */
     .site-header{gap:0}
-    .brand-divider{display:block !important;align-self:center;height:36px !important;min-height:36px !important;max-height:36px !important;width:1px !important;flex:0 0 1px;margin:0 12px 0 16px !important;background:#36e0c5 !important;border:0 !important;box-shadow:none !important}
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(12px,1.5vw,22px);padding:0 clamp(24px,2.1vw,32px)}
-    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:46px;width:1px;border:0;outline:0;box-shadow:none;background:#36e0c5;transform:translateY(-50%)}
-    .suite-launch-wrap::before{left:0}
-    .suite-launch-wrap::after{right:0}
-    .suite-launch{width:296px;height:60px;min-height:60px;box-sizing:border-box;padding:5px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:34px;line-height:1;white-space:nowrap;overflow:hidden}
-    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0;padding:0;text-align:center;line-height:1;font-size:20px;font-weight:800;letter-spacing:-.025em}
-    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;line-height:0;vertical-align:middle}
-    .suite-rocket svg{display:block;width:38px;height:38px;margin:0}
-    .suite-launch-tagline{display:block;width:100%;margin:2px auto 0;padding:0;text-align:center;line-height:1.05;font-size:16px;font-style:italic;font-weight:500}
+    .brand-divider{display:none !important}
+    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 18px;padding:0}
+    .suite-launch-wrap::before,.suite-launch-wrap::after{display:none !important;content:none !important}
+    .suite-launch{width:226px;height:42px;min-height:42px;box-sizing:border-box;padding:0 13px;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:24px;line-height:1;white-space:nowrap;overflow:hidden}
+    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:0;text-align:center;line-height:1;font-size:15px;font-weight:800;letter-spacing:-.025em}
+    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;line-height:0;vertical-align:middle}
+    .suite-rocket svg{display:block;width:23px;height:23px;margin:0}
+    .suite-launch-tagline{display:none !important}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important}
     /* Keep all summary section headings and their icons on the same header teal; metric colors remain unchanged. */
     .summary-section h2{color:#36e0c5 !important}
@@ -32,12 +30,11 @@
     .bulb-icon svg{width:36px;height:36px;display:block}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
     @media(max-width:1250px){
-      .suite-launch-wrap{margin:0 8px;padding:0 18px}
-      .suite-launch{width:270px;height:56px;min-height:56px}
-      .suite-launch-main{font-size:18px}
-      .suite-rocket,.suite-rocket svg{width:34px;height:34px}
-      .suite-rocket{flex-basis:34px}
-      .suite-launch-tagline{font-size:14px}
+      .suite-launch-wrap{margin:0 10px;padding:0}
+      .suite-launch{width:210px;height:40px;min-height:40px}
+      .suite-launch-main{font-size:14px}
+      .suite-rocket,.suite-rocket svg{width:21px;height:21px}
+      .suite-rocket{flex-basis:21px}
     }
     @media(max-width:760px){.suite-launch-wrap{display:none}}
   </style>
@@ -54,14 +51,14 @@
       <span class="brand-descriptor">Enterprise Strategy &amp; Transformation</span>
     </a>
     <div class="suite-launch-wrap">
-      <a class="suite-launch" href="app-suite.html" aria-label="Launch App Suite — Experience Innovation">
+      <a class="suite-launch" href="app-suite.html" aria-label="Launch App Suite">
         <span class="suite-launch-main"><span class="suite-rocket" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 3.1c2.6-.8 4.4-.7 6.2-.5.2 1.8.3 3.6-.5 6.2-1.1 3.6-4.1 6.7-7.5 8.6l-4.8-4.8c1.9-3.4 5-6.4 8.6-7.5Z" fill="#087fce" stroke="#65d9e8" stroke-width=".8" stroke-linejoin="round"/><path d="m8.1 12.6-3.7.8-1.8 3.8 5.5-.8m4.5 1.1-.8 3.7-3.8 1.8.8-5.5" fill="#0b9fbd" stroke="#36e0c5" stroke-width=".8" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.7" fill="#d8fff7"/><path d="M7.7 16.2c-1.9.2-3.3 1.6-3.5 3.5 1.9-.2 3.3-1.6 3.5-3.5Z" fill="#00a95b"/><path d="m9.3 14.7-2.1 2.1" stroke="#d8fff7" stroke-width=".9" stroke-linecap="round"/></svg></span> LAUNCH APP SUITE</span>
         <span class="suite-launch-tagline">Experience Innovation</span>
       </a>
     </div>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite — Experience Innovation</a>
+      <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite</a>
       <a href="leadership.html">Leadership</a>
       <a href="impact.html">Impact</a>
       <a href="experience.html">Experience</a>
