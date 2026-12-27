@@ -13,8 +13,8 @@
   <style>
     /* Header launch control matched to the supplied reference image. */
     .site-header{gap:0}
-    .brand-divider{display:none !important}
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 18px;padding:0}
+    .brand-divider{display:block !important;height:36px;width:1px;flex:0 0 1px;background:#36e0c5;margin:0 18px 0 22px}
+    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(22px,2.2vw,38px);padding:0 clamp(20px,2vw,34px);border-left:1px solid #36e0c5;border-right:1px solid #36e0c5}
     .suite-launch-wrap::before,.suite-launch-wrap::after{display:none !important;content:none !important}
     .suite-launch{width:226px;height:42px;min-height:42px;box-sizing:border-box;padding:0 13px;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:24px;line-height:1;white-space:nowrap;overflow:hidden}
     .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:0;text-align:center;line-height:1;font-size:15px;font-weight:800;letter-spacing:-.025em}
@@ -30,7 +30,8 @@
     .bulb-icon svg{width:36px;height:36px;display:block}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
     @media(max-width:1250px){
-      .suite-launch-wrap{margin:0 10px;padding:0}
+      .brand-divider{display:none !important}
+      .suite-launch-wrap{margin:0 18px;padding:0 18px}
       .suite-launch{width:210px;height:40px;min-height:40px}
       .suite-launch-main{font-size:14px}
       .suite-rocket,.suite-rocket svg{width:21px;height:21px}
