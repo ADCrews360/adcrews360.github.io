@@ -10,32 +10,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <style>
-    /* App-suite launch control: keep this header treatment independent of cached CSS. */
-    .site-header .suite-launch-wrap {
-      display:flex !important; align-items:center; justify-content:center; flex:0 0 auto;
-      padding:0 16px; margin:0 clamp(12px,1.5vw,24px);
-      border-left:1px solid rgba(54,224,197,.75); border-right:1px solid rgba(54,224,197,.75);
+    .suite-launch-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      padding: 0 18px;
+      margin: 0 10px;
+      border-left: 1px solid rgba(54,224,197,.75);
+      border-right: 1px solid rgba(54,224,197,.75);
     }
-    .site-header a.suite-launch {
-      display:flex !important; flex-direction:column; align-items:center; justify-content:center;
-      gap:2px; min-width:184px; padding:7px 13px; border:0; border-radius:5px;
-      background:#36e0c5; color:#05212a !important; text-decoration:none !important;
-      text-align:center; line-height:1.12; box-shadow:none; white-space:nowrap;
-      font-family:Manrope,Arial,sans-serif; font-weight:800;
+    .suite-launch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 17px;
+      border-radius: 7px;
+      background: #36e0c5;
+      color: #05212a !important;
+      text-decoration: none !important;
+      font-family: Manrope, sans-serif;
+      line-height: 1.15;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(54,224,197,.12);
+      transition: background .2s ease, transform .2s ease;
     }
-    .site-header a.suite-launch:hover { background:#63e8d4; color:#05212a !important; text-decoration:none !important; }
-    .suite-launch-main { display:block; color:#05212a !important; font-size:12px; letter-spacing:.02em; }
-    .suite-launch-tagline { display:block; color:#05212a !important; font-size:10px; font-weight:700; }
-    .suite-rocket { display:none; }
-    .site-header .nav-suite-mobile { display:none !important; }
-    @media (max-width:1250px) {
-      .site-header .suite-launch-wrap { margin:0 8px; padding:0 10px; }
-      .site-header a.suite-launch { min-width:164px; padding:7px 9px; }
-    }
-    @media (max-width:760px) {
-      .site-header .suite-launch-wrap { display:none !important; }
-      .site-header .nav-suite-mobile { display:block !important; }
+    .suite-launch:hover { background: #63e8d4; transform: translateY(-1px); }
+    .suite-launch-main { font-size: 12px; font-weight: 800; letter-spacing: .025em; }
+    .suite-launch-tagline { font-size: 10px; font-weight: 700; }
+    .nav .nav-suite-mobile { display: none; }
+    @media (max-width: 760px) {
+      .suite-launch-wrap { display: none; }
+      .nav .nav-suite-mobile {
+        display: block;
+        color: #36e0c5;
+        font-weight: 700;
+      }
     }
   </style>
 </head>
@@ -50,20 +64,20 @@
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-descriptor">Enterprise Strategy &amp; Transformation</span>
     </a>
-    <div class="suite-launch-wrap">
+    <div class="suite-launch-wrap" aria-label="Innovation suite">
       <a class="suite-launch" href="app-suite.html" aria-label="Launch App Suite — Experience Innovation">
-        <span class="suite-launch-main"><span class="suite-rocket" aria-hidden="true">🚀</span> LAUNCH APP SUITE</span>
+        <span class="suite-launch-main">🚀 LAUNCH APP SUITE</span>
         <span class="suite-launch-tagline">Experience Innovation</span>
       </a>
     </div>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite — Experience Innovation</a>
-      <a href="#home">Leadership</a>
-      <a href="#impact">Impact</a>
-      <a href="#experience">Experience</a>
-      <a href="#home" aria-label="Capabilities section to be developed">Capabilities</a>
-      <a class="nav-contact" href="#home">Contact</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="impact.html">Impact</a>
+      <a href="experience.html">Experience</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a class="nav-contact" href="contact.html">Contact</a>
+      <a class="nav-suite-mobile" href="app-suite.html">🚀 Launch App Suite — Experience Innovation</a>
     </nav>
   </header>
 
@@ -78,8 +92,8 @@
           </div>
           <p class="hero-lead">Turning complex challenges into measurable business growth.</p>
 <div class="hero-actions">
-            <a class="button button-primary" href="#impact">Explore Business Impact</a>
-            <a class="button button-secondary" href="#experience">View My Experience <span>↗</span></a>
+            <a class="button button-primary" href="impact.html">Explore Business Impact</a>
+            <a class="button button-secondary" href="experience.html">View My Experience <span>↗</span></a>
           </div>
         </section>
 
