@@ -11,28 +11,34 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Unified executive header: three matching separators and a balanced launch control. */
+    /* Header launch control matched to the supplied reference image. */
     .site-header{gap:0}
-    .brand-divider{height:36px !important;min-height:36px !important;max-height:36px !important;width:1px !important;flex:0 0 1px;background:#36e0c5 !important;border:0 !important;box-shadow:none !important}
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(14px,1.45vw,24px);padding:0 clamp(26px,2.15vw,36px)}
-    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:36px !important;min-height:36px !important;max-height:36px !important;width:1px !important;min-width:1px !important;max-width:1px !important;border:0 !important;outline:0 !important;box-shadow:none !important;background:#36e0c5 !important;transform:translateY(-50%)}
+    .brand-divider{display:block !important;align-self:center;height:36px !important;min-height:36px !important;max-height:36px !important;width:1px !important;flex:0 0 1px;margin:0 12px 0 16px !important;background:#36e0c5 !important;border:0 !important;box-shadow:none !important}
+    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(12px,1.5vw,22px);padding:0 clamp(24px,2.1vw,32px)}
+    .suite-launch-wrap::before,.suite-launch-wrap::after{content:"";position:absolute;top:50%;height:46px;width:1px;border:0;outline:0;box-shadow:none;background:#36e0c5;transform:translateY(-50%)}
     .suite-launch-wrap::before{left:0}
     .suite-launch-wrap::after{right:0}
-    .suite-launch{height:60px;min-height:60px;width:280px;box-sizing:border-box;padding:6px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:32px;line-height:1.05;white-space:nowrap;overflow:hidden}
-    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.05;font-size:16px;font-weight:800;width:100%}
-    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;vertical-align:middle}
-    .suite-rocket svg{display:block;width:28px;height:28px}
-    .suite-launch-tagline{display:block;width:100%;text-align:center;margin:3px auto 0;line-height:1.05;font-size:12px;font-style:italic}
+    .suite-launch{width:296px;height:60px;min-height:60px;box-sizing:border-box;padding:5px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:34px;line-height:1;white-space:nowrap;overflow:hidden}
+    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0;padding:0;text-align:center;line-height:1;font-size:20px;font-weight:800;letter-spacing:-.025em}
+    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;line-height:0;vertical-align:middle}
+    .suite-rocket svg{display:block;width:38px;height:38px;margin:0}
+    .suite-launch-tagline{display:block;width:100%;margin:2px auto 0;padding:0;text-align:center;line-height:1.05;font-size:16px;font-style:italic;font-weight:500}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important}
     /* Keep all summary section headings and their icons on the same header teal; metric colors remain unchanged. */
     .summary-section h2{color:#36e0c5 !important}
     .summary-section h2 .bulb-icon,.summary-section h2 .chart-icon{color:#36e0c5 !important}
     .summary-section h2 .chart-icon svg,.summary-section h2 .chart-icon svg *{fill:#36e0c5 !important;stroke:#36e0c5 !important}
-    /* Match the entire bulb to the header teal; prevent inherited black SVG styling. */
     .bulb-icon{display:inline-grid;place-items:center;width:36px;height:38px;flex:0 0 36px;margin-right:10px;color:#36e0c5;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(54,224,197,.25))}
     .bulb-icon svg{width:36px;height:36px;display:block}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
-    @media(max-width:1250px){.suite-launch-wrap{margin:0 10px;padding:0 22px}.suite-launch{width:260px;height:56px;min-height:56px}.suite-rocket,.suite-rocket svg{width:26px;height:26px}.suite-rocket{flex-basis:26px}}
+    @media(max-width:1250px){
+      .suite-launch-wrap{margin:0 8px;padding:0 18px}
+      .suite-launch{width:270px;height:56px;min-height:56px}
+      .suite-launch-main{font-size:18px}
+      .suite-rocket,.suite-rocket svg{width:34px;height:34px}
+      .suite-rocket{flex-basis:34px}
+      .suite-launch-tagline{font-size:14px}
+    }
     @media(max-width:760px){.suite-launch-wrap{display:none}}
   </style>
 </head>
