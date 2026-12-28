@@ -98,13 +98,20 @@ td.s1,td.s2{background:#7a2e2e;color:#fff}td.s3{background:#6e5a1e;color:#fff}td
 @media print{.report .scroll{overflow:visible}.report table{font-size:9pt}.report th,.report td{padding:3px;overflow-wrap:anywhere}.report,.report *{color:#000!important;background:#fff!important}.report th,.report td,.map>div{border-color:#999!important}
 .report td.s1,.report td.s2{background:#f4c7c3!important}.report td.s3{background:#fce8b2!important}.report td.s4,.report td.s5{background:#b7e1cd!important}
 .report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.report section.page{break-before:page;border:0;margin:0}.report section.page:first-of-type:only-of-type{break-before:auto}}
+/* AI on/off switch: greyed out until AI can be connected */
+.aisw{display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
+.aisw input{appearance:none;-webkit-appearance:none;width:44px;height:24px;flex:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:#0a2236;position:relative;cursor:pointer}
+.aisw input::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:left .15s}
+.aisw input:checked{background:var(--teal)}.aisw input:checked::after{left:23px;background:#03111e}
+.aisw input:disabled{cursor:not-allowed;opacity:.7}
+#aiState{min-width:2em}
 </style>
 </head>
 <body>
 <header>
   <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · <a class="home" href="innovation-lab.html">Innovation Lab</a></strong><span>Demo</span><span class="sp"></span>
   <a href="app-suite.html">App suite</a>
-  <button id="ai">AI not enabled</button>
+  <label class="aisw" title="AI is not available yet">AI <input type="checkbox" role="switch" id="ai" disabled><span id="aiState">Off</span></label>
   <button id="info">ⓘ Info</button>
   <button id="reset" hidden>Reset</button>
 </header>
@@ -121,9 +128,13 @@ const SAMPLES=[
 const ACTIVE=[
   ['discovery','Business Discovery','A short interview about your business, ending in an editable Discovery Brief.'],
   ['capability','Capability Intelligence','Find the business capabilities that matter most.'],
-  ['assessment','Business Assessment','Rate standard items and your capabilities.'],
+  ['assessment','Maturity Assessment','Rate standard items and your capabilities.'],
   ['ideation','Innovation & Ideation','Type ideas and pick the best.']
 ];
+
+/* sidebar order; modules listed in LOCKED are shown but do nothing yet */
+const ORDER=['discovery','rootcause','evidence','capability','assessment','drivers','ideation','opportunity'];
+const LOCKED={rootcause:'Root Cause Analysis',evidence:'Evidence Testing',drivers:'Value Drivers',opportunity:'Opportunity Management'};
 
 let S=load();
 function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
@@ -146,16 +157,16 @@ function allQuestions(){
 }
 /* what, process, why and rules for each module */
 const GUIDE={
- discovery:{you:'What you have seen yourself: examples, numbers, who is affected. Say what you are unsure of.',link:'The problem and likely causes guide which capabilities are suggested.',makes:'A Discovery Brief and a tested problem statement.',what:'Captures your problem and tests your proposed fix.',process:["Answer the 5 questions and the follow-ups.", "Edit the brief and accept it.", "If you like, check the cause."],why:'So you solve the real problem, not the first guess.',
+ discovery:{you:'What you have seen yourself: examples, numbers, who is affected. Say what you are unsure of.',link:'The problem guides which capabilities are suggested.',makes:'A Discovery Brief.',what:'Captures your problem or need.',process:["Answer the 5 questions and the follow-ups.", "Edit the brief and accept it."],why:'So you solve the real problem, not the first guess.',
   rules:["The problem or need cannot be skipped, and at least one other main question is needed.", "Quick, Medium and Deep dive ask up to 5, 10 or 15 follow-ups.", "Skipped questions show as open questions."]},
  capability:{you:'Think of what the business must do, not departments or software. "Managing costs" is a capability; "Finance" is a department.',link:'Your accepted capabilities become the lines you assess.',makes:'A list of the capabilities involved.',what:'Finds what your business must be able to do well to address the problem.',process:["Accept or reject the suggestions.", "Use Add more assessments, or type your own at the bottom.", "Remove any that do not belong."],why:'It shows where to look before deciding what to change.',
   rules:["Opens with suggestions once the brief is accepted.", "\"Open standard\" shows the 30 standard capabilities.", "Suggestions come from your words, not AI. The sample uses written examples."]},
  assessment:{you:'Rate what happens today, not what should happen. Ask someone who does the work.',link:'Weak areas are where ideas should focus.',makes:'A "Start here" list of weak areas.',what:'A quick check of where the business is struggling.',process:["Rate each item from 1 to 5.", "Note where it could improve."],why:'So effort goes where it is needed most.',
   rules:["Opens once the brief is accepted or a capability is selected, or with \"Open standard\".", "Nine standard items are always listed. Your capabilities appear under them.", "1 is struggling and 5 is strong. Blank is fine."]},
- ideation:{you:'Include simple fixes and ones without technology.',link:'Shortlisted ideas become opportunities.',makes:'A shortlist of ideas.',what:'Develops ways to close the gaps.',process:["Review the ideas carried over from the assessment.", "Add your own.", "Stuck? Make your choices and generate more.", "Pick the best."],why:'Comparing options beats settling on the first one.',
+ ideation:{you:'Include simple fixes and ones without technology.',link:'Shortlisted ideas become opportunities.',makes:'A shortlist of ideas.',what:'Develops ways to close the gaps.',process:["Review the ideas carried over from the assessment.", "Add your own.", "Use the Idea Generator for more.", "Pick the best."],why:'Comparing options beats settling on the first one.',
   rules:["Opens once the brief is accepted, or with \"Open standard\".", "Every assessment note, and every item rated 1 or 2, becomes an idea.", "Picked ideas appear first in the Innovation Summary."]},
 };
-const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong. Empty sections are optional.", "Becomes the objective in the Innovation Summary."], ["Check the cause (optional)", "A test of your proposed fix against six possible causes.", "The first fix is often aimed at the wrong cause.", "Likely causes and whether the fix still holds.", "What would prove you wrong?", "Likely causes guide which capabilities are suggested."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from Stuck, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Stuck?", "Six quick choices that generate more ideas.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Change a choice and generate again.", "New ideas join the list above."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
+const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong.", "Becomes the objective in the Innovation Summary."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from the Idea Generator, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Idea Generator", "Five quick choices that generate more ideas.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Change a choice and generate again.", "New ideas join the list above."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
 const explain=x=>`<details><summary>${x[0]}</summary>${['What is it?','Why does it matter?','What are we trying to establish?','What should you consider?','How does it connect?'].map((h,n)=>`<p><b>${h}</b> ${x[n+1]}</p>`).join('')}</details>`;
 const sectionGuide=key=>`<h3>Sections</h3>${SECTIONS[key].map(explain).join('')}`;
 function infoPage(){
@@ -163,7 +174,7 @@ function infoPage(){
   return[`<main><button id="close">← Back</button><h1>Solve</h1><p>You know the direction. Start with a problem or a need, then find the best ideas. The result is an Innovation Summary for Architecture Studio.</p>
   <h2>Modules</h2><div class="row" role="group" aria-label="Module guides">${ACTIVE.map((m,n)=>`<button data-guide="${m[0]}">${n+1}. ${m[1]}</button>`).join('')}</div>
   ${ACTIVE.map((m,n)=>{const g=GUIDE[m[0]];return`<section class="card item" id="g-${m[0]}"><h2>${n+1}. ${m[1]}</h2><p><b>What</b> ${g.what}</p><p><b>Why</b> ${g.why}</p><p><b>Process</b></p><ol>${g.process.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Rules</b></p>${list(g.rules)}${sectionGuide(m[0])}<div class="row">${inCase?`<button class="primary" data-open="${m[0]}">Go to ${m[1]}</button>`:''}<button data-top>Back to top</button></div></section>`}).join('')}
-  <p class="muted">Opportunity Management is locked for now.</p>
+  <p class="muted">Root Cause Analysis, Evidence Testing, Value Drivers and Opportunity Management are locked for now.</p>
   <h2>Questions</h2><button id="allq" aria-expanded="${!!S.allq}">${S.allq?'Hide questions':'Show all possible questions'}</button>${S.allq?allQuestions():''}
   <h2>Your data</h2><p>Your case saves automatically in this browser, on this computer. Reset erases it. Clearing browser data also removes it. On a shared computer, choose Reset when you finish.</p>
   <h2>Demo</h2><p>No live AI yet. Follow-ups and capability suggestions are matched from your words. Ready-made ideas and ratings appear only in the fictional sample.</p></main>`,
@@ -278,7 +289,7 @@ const MODES=Object.keys(FOLLOW_UPS), PER_CATEGORY={Quick:2,Medium:3,Deep:4};
 /* Gaps worth asking about even when no word points to them */
 const CORE=['cause','evidence','measure','process','accountability','consequence','tried','barrier','trend'];
 /* Placeholder for live AI. Connect it later; return a question id from pickNext to override the rules. */
-const AI={connected:false,connect(){/* add the live connection here; set connected=true only when it works */},pickNext(answers,asked){return null},generate(selection){return null}};
+const AI={ready:false,connected:false,connect(){/* add the live connection here; set connected=true only when it works */},pickNext(answers,asked){return null},generate(selection){return null}};
 const bankItem=id=>BANK.find(q=>q.id===id);
 const unknown=v=>/^\s*(not sure|unsure|i?\s*(do not|don.?t) know|unknown|n\/?a)?\s*[.!]?\s*$/i.test(v||'');
 const known=()=>['b0','b1','b2','b3','b4'].concat(S.asked).map(k=>S.a[k]||'').filter(v=>!unknown(v)).join(' \n ');
@@ -323,29 +334,23 @@ function buildBrief(){
     item('Desired Outcome',part('b2','outcome'),mine),item('Business Impact',part('b3','impact'),mine),item('Stakeholders and Ownership',part(null,'stake'),mine),
     item('Scope and Constraints',part('b4'),mine),item('Supporting Evidence',part(null,'evidence'),mine),item('Potential Causes and Contributing Factors (not confirmed)',part(null,'causes'),mine),
     item('Dependencies and Risks',part(null,'risk'),mine),item('Information Gaps',gaps.join('\n'),'AI_INFERENCE'),item('Areas Requiring Further Investigation',next.join('\n'),'AI_INFERENCE'),
-  ].concat(S.sample?[item('Relevant capabilities',d.caps,'AI_SUGGESTION','Suggestions (sample only)'),item('Another view',d.alt,'AI_SUGGESTION'),item('Next step',d.next+' Then run the problem check.','AI_SUGGESTION')]:[])};
+  ].concat(S.sample?[item('Relevant capabilities',d.caps,'AI_SUGGESTION','Suggestions (sample only)'),item('Another view',d.alt,'AI_SUGGESTION'),item('Next step',d.next+'','AI_SUGGESTION')]:[])};
 }
 const entry=(title,x,id)=>`<div class="card item"><div class="head"><b>${title}</b><span class="muted">${SOURCE[x.source]}</span></div><textarea data-text="${id}" rows="2" maxlength="2000" aria-label="${title}">${esc(x.text)}</textarea></div>`;
 
 function discovery(){
-  if(S.brief&&S.stage==='check'&&S.path==='SOLVE')return checkPage();
   if(S.brief){
     const b=S.brief;
     const html=`<h1>Discovery Brief</h1><p class="muted">${b.accepted?'Accepted':'Draft'}</p>
-      ${b.items.map((x,n)=>x.text||x.added?(x.head?`<h2>${x.head}</h2>`:'')+entry(x.label,x,'items.'+n):'').join('')}
-      ${b.items.some(x=>!x.text&&!x.added)?`<h2>Not covered yet</h2><p class="muted">Optional. Add anything you know.</p><div class="row">${b.items.map((x,n)=>x.text||x.added?'':`<button data-addsec="${n}">+ ${x.label.replace(' (not confirmed)','')}</button>`).join('')}</div>`:''}
-      <div class="row"><button class="primary" id="accept">Accept brief</button><button id="acceptCheck">Accept and check the cause (optional)</button><button id="edit">Edit answers</button><button data-report="all">View summary</button></div>
-      ${MODES.slice(MODES.indexOf(S.depth)+1).length?`<div class="row">${MODES.slice(MODES.indexOf(S.depth)+1).map(m=>`<button data-deeper="${m}">Ask more questions (${m==='Deep'?'Deep dive':m})</button>`).join('')}</div>`:''}`;
+      ${b.items.map((x,n)=>x.label!=='Information Gaps'&&x.text?(x.head?`<h2>${x.head}</h2>`:'')+entry(x.label,x,'items.'+n):'').join('')}
+      <div class="row"><button class="primary" id="accept">Accept brief</button><button data-report="all">View summary</button></div>`;
     return[html,()=>{
       document.querySelectorAll('[data-deeper]').forEach(el=>el.onclick=()=>ask('Ask more questions? Your answers are kept. Edits made to the brief are rebuilt.',()=>{
         S.depth=el.dataset.deeper;const next=pickNext();if(!next)return ask('There are no further questions to ask.');
         S.asked.push(next);go({brief:null,q:4+S.asked.length});scrollTo(0,0)}));
       const find=id=>{const[g,n]=id.split('.');return b[g][+n]};
       document.querySelectorAll('[data-text]').forEach(el=>el.oninput=()=>{find(el.dataset.text).text=el.value;save()});
-      document.querySelectorAll('[data-addsec]').forEach(el=>el.onclick=()=>{b.items[+el.dataset.addsec].added=true;go({})});
       $('#accept').onclick=()=>{b.accepted=true;go({view:'capability',stage:''});scrollTo(0,0)};
-      $('#acceptCheck').onclick=()=>{b.accepted=true;go({stage:'check'});scrollTo(0,0)};
-      $('#edit').onclick=()=>ask('Edit answers? Your brief edits will be lost.',()=>go({brief:null,check:null,q:0,caps:S.caps&&S.caps.filter(c=>c.status!=='PROPOSED')}));
     }];
   }
   const qs=questions(), otherOk=()=>[0,2,3,4].some(i=>!unknown(S.a['b'+i])), most=unknown(S.a.b1)?1:otherOk()?qs.length-1:4, n=Math.min(S.q,qs.length-1,most), [id,text]=qs[n];
@@ -536,13 +541,27 @@ const IDEA_QUESTIONS=[
  ['avoid','What is off the table?','Replacing the finance system.'],
  ['adopt','Who has to use the change?','Project managers and finance.']
 ];
-const GOALS={money:'Make more money or margin',capacity:'Use spare capacity',work:'Improve how we work'};
+const GOALS={money:'Make more money or margin',costs:'Lower costs',sales:'Increase sales',newcust:'Win new customers',keep:'Keep current customers',capacity:'Use spare capacity',speed:'Deliver faster',quality:'Improve quality',offer:'Create a new offer',work:'Improve how we work'};
 /* Built-in idea templates, used until live AI is connected. Each entry: [quick win, bigger change], each [title, what it means] */
 const GOAL_IDEAS={
  money:[[['Sell more to current customers','Offer a related product or service to people who already buy.'],['Launch a new offer','Package what you do well for a new kind of customer.']],
         [['Review prices and discounts','Find where you undercharge or discount too easily.'],['Shift the mix','Put effort into the most profitable products and services, and less into the rest.']]],
  capacity:[[['Offer spare capacity to current customers','Ask which of them need more of it now.'],['Find new customers for it','Look for businesses with the opposite peaks or a shortage of what you have.']],
         [['Sell it as a service','Turn the unused space, time or skill into something people can buy.'],['Partner to fill it','Team up with a company that brings the demand.']]],
+ costs:[[['Cut one avoidable cost','Find spend that adds no value and stop it.'],['Redesign how spending is approved','Put budgets, owners and checks on the biggest costs.']],
+  [['Renegotiate top supplier terms','Ask your largest suppliers for better price or timing.'],['Combine suppliers','Buy more from fewer suppliers to get better rates.']]],
+ sales:[[['Follow up on open quotes','Contact people who showed interest and have not bought.'],['Build a repeatable sales process','Set clear steps, owners and targets from lead to sale.']],
+  [['Offer an add-on','Suggest a related product or service at the point of sale.'],['Open a new sales channel','Sell online, through resellers or in a new area.']]],
+ newcust:[[['Ask for referrals','Ask happy customers to introduce you.'],['Target a new market','Choose one new type of customer and shape an offer for them.']],
+  [['Offer a starter option','Give new buyers a small, low-risk first purchase.'],['Partner to reach new buyers','Team up with a business that already serves them.']]],
+ keep:[[['Check in with top customers','Find problems before they leave.'],['Create a customer success role','Give someone ownership of keeping customers.']],
+  [['Fix the top complaint','Ask customers what frustrates them and fix that first.'],['Offer a loyalty or service plan','Give a reason to stay, such as a plan with extra benefits.']]],
+ speed:[[['Remove one delay','Pick the slowest step and take out the wait or the repeat.'],['Redesign the flow','Map the work end to end and rebuild it with fewer handoffs.']],
+  [['Prepare common items in advance','Use templates and ready-made parts for frequent requests.'],['Automate the whole workflow','Let requests, checks and updates move without manual steps.']]],
+ quality:[[['Add a final check','Use one short checklist before work goes out.'],['Build quality into each step','Set the standard and the owner at every stage.']],
+  [['Track repeat mistakes','Record errors and fix the most common cause.'],['Set up a quality review','Measure results monthly and act on the trends.']]],
+ offer:[[['Bundle what you have','Package existing products or services together.'],['Create a new product or service','Design an offer around an unmet need.']],
+  [['Test an idea with five customers','Describe it and see who would pay.'],['Run a paid pilot','Build a small version and sell it to a few customers.']]],
  work:[[['Write down who does what','One page of roles, with a named owner for each result.'],['Redesign roles around outcomes','Group work so fewer people do fewer, clearer things.']],
         [['Set decision limits','Say which decisions each level can make without asking.'],['Remove approval layers','Move routine decisions to the people doing the work.']]]
 };
@@ -559,15 +578,8 @@ const AREA_IDEAS={
 };
 const capIdea=(name,big)=>big?[`Rebuild ${name}`,'Rethink its roles, steps and tools together.']:[`Strengthen ${name}`,'Give it one owner, one measure and a monthly review.'];
 const SIZES={quick:'Quick wins',big:'Bigger changes'};
-const WHO={customers:'Customers',employees:'Employees',leadership:'Leadership',partners:'Partners and suppliers'};
 const TYPES={people:'People',process:'Process',tech:'Technology',offer:'New offer'};
-const LIMITS={hires:'No new hires',budget:'Low budget',systems:'Keep current systems'};
-const WHO_IDEAS={
- customers:[['Ask five customers','Find what they would pay for and what frustrates them.'],['Offer self-service','Let customers do routine things themselves.']],
- employees:[['Ask the team what to stop','Remove tasks that add no value.'],['Give teams ownership','Let teams own a result and decide how to reach it.']],
- leadership:[['Create a one-page monthly view','Results, risks and decisions needed.'],['Set a few shared goals','Line up budgets and priorities behind them.']],
- partners:[['Review key supplier terms','Look for gains in price, timing and service.'],['Build an offer with a partner','Share the cost and reach of something new.']]
-};
+const LIMITS={hires:'No new hires',budget:'Low budget',systems:'Keep current systems',soon:'Results in 90 days',vendors:'No new vendors'};
 const TYPE_IDEAS={
  people:[['Cross-train the team','So work does not wait on one person.'],['Bring in missing skills','Add the roles or expertise the work needs.']],
  process:[['Write the standard way','One short checklist for the most common work.'],['Rebuild one process end to end','Start from what the customer needs and drop the rest.']],
@@ -575,20 +587,23 @@ const TYPE_IDEAS={
  offer:[['Bundle what you have','Package existing products or services together.'],['Create a new product or service','Design an offer around an unmet need.']]
 };
 /* template ideas that a limit rules out */
-const RULED_OUT={hires:['Bring in missing skills'],systems:['Replace the weakest system','Move to one platform'],
- budget:['Replace the weakest system','Move to one platform','Build a live dashboard','Automate the whole workflow','Bring in missing skills','Offer self-service','Create a new product or service','Launch a new offer']};
+const RULED_OUT={soon:['Replace the weakest system','Move to one platform','Automate the whole workflow','Redesign the flow','Rebuild one process end to end','Reorganize around ownership','Create a new product or service','Launch a new offer','Redesign the customer journey','Target a new market','Open a new sales channel','Run a paid pilot','Build a repeatable sales process','Build quality into each step','Create a customer success role','Shift the mix'],
+ vendors:['Replace the weakest system','Move to one platform','Partner to fill it','Partner to reach new buyers'],
+ hires:['Bring in missing skills'],systems:['Replace the weakest system','Move to one platform'],
+ budget:['Create a customer success role','Open a new sales channel','Target a new market','Replace the weakest system','Move to one platform','Build a live dashboard','Automate the whole workflow','Bring in missing skills','Create a new product or service','Launch a new offer']};
 const focusOptions=()=>STANDARDS.map(a=>[a[0],a[1]]).concat(accepted().map(c=>['cap:'+c.name,c.name]));
 /* weak items from the assessment are preselected; the user can change them */
 const focusNow=()=>S.focusPick||focusOptions().map(o=>o[0]).filter(k=>{const r=k.startsWith('cap:')?rating(k.slice(4)):area(k);return r.score&&+r.score<=2}).slice(0,3);
 const chosen=(key,all)=>(S[key]||[]).filter(k=>all[k]);
 function generateIdeas(goal){
   const size=S.size==='big'?1:0, focus=focusNow().filter(k=>focusOptions().some(o=>o[0]===k));
-  const who=chosen('who',WHO), types=chosen('types',TYPES), limits=chosen('limits',LIMITS);
-  const fromAI=AI.connected&&AI.generate({goal,size,focus,who,types,limits,answers:S.a});
+  const types=chosen('types',TYPES), limits=chosen('limits',LIMITS);
+  const fromAI=AI.connected&&AI.generate({goal,size,focus,types,limits,answers:S.a});
   if(fromAI)return fromAI;
   const out=limits.flatMap(k=>RULED_OUT[k]);
+  if(limits.includes('soon'))focus.forEach(k=>{if(k.startsWith('cap:'))out.push('Rebuild '+k.slice(4))});
   /* take one from each choice in turn, so every choice shows up */
-  const groups=[focus.map(k=>k.startsWith('cap:')?capIdea(k.slice(4),size):AREA_IDEAS[k][size]),types.map(k=>TYPE_IDEAS[k][size]),who.map(k=>WHO_IDEAS[k][size]),GOAL_IDEAS[goal].map(g=>g[size])].map(g=>g.filter(x=>!out.includes(x[0])));
+  const groups=[focus.map(k=>k.startsWith('cap:')?capIdea(k.slice(4),size):AREA_IDEAS[k][size]),types.map(k=>TYPE_IDEAS[k][size]),GOAL_IDEAS[goal].map(g=>g[size])].map(g=>g.filter(x=>!out.includes(x[0])));
   const list=[];for(let n=0;n<Math.max(...groups.map(g=>g.length));n++)groups.forEach(g=>{if(g[n])list.push({title:g[n][0],description:g[n][1]})});
   return list;
 }
@@ -626,18 +641,17 @@ function ideationPage(){
       <details data-more="${n}" ${S.openIdea===n?'open':''}><summary>Add detail (optional)</summary>${box('How would it help?','ideas|'+n+'|benefit',x.benefit)}${box('What could get in the way?','ideas|'+n+'|assumption',x.assumption)}</details></div>`};
   const html=`${!std&&current&&current.text?`<div class="notice"><b>Problem or need:</b> ${esc(current.text)}</div>`:''}
     <h2 id="ideaTop">AI generated ideas</h2><p class="muted">Pick the ones worth a closer look.${AI.connected?'':' AI is not connected yet. These come from your assessment and built-in templates.'}</p>
-    ${shown.map(card).join('')||'<p class="muted">None yet. Rank the business, or use Stuck? below.</p>'}
+    ${shown.map(card).join('')||'<p class="muted">None yet. Rank the business, or use the Idea Generator below.</p>'}
     <label for="newIdea">Add your own idea</label>
     <div class="row"><input id="newIdea" maxlength="80" autocomplete="off" placeholder="Type an idea" style="flex:1;min-width:0"><button id="addidea">Add</button></div>
-    <h2>Stuck?</h2><div class="card item">
+    <h2>Idea Generator</h2><div class="card item">
       ${group('1. Your goal','',Object.entries(GOALS),'data-goal',k=>goal===k)}
       ${group('2. Where to look','Weak ratings are preselected.',focusOptions(),'data-focus',k=>focus.includes(k))}
-      ${group('3. Who it helps','Optional.',...many('who',WHO))}
-      ${group('4. Type of change','Optional.',...many('types',TYPES))}
-      ${group('5. How big a change','',Object.entries(SIZES),'data-size',k=>size===k)}
-      ${group('6. Limits','Optional.',...many('limits',LIMITS))}
+      ${group('3. Type of change','Optional.',...many('types',TYPES))}
+      ${group('4. How big a change','',Object.entries(SIZES),'data-size',k=>size===k)}
+      ${group('5. Limits','Optional.',...many('limits',LIMITS))}
       <div class="row"><button class="primary" id="gen">Generate ideas</button></div></div>
-    ${goals}<p class="muted">${picks} picked</p><div class="row"><button class="primary" data-report="all">View summary</button></div>`;
+    ${goals}<p class="muted">${picks} picked</p><div class="row"><button class="primary" data-report="all">View summary</button><button id="docs">Create documents for Architecture Studio</button><span class="muted" id="docsNote" role="status"></span></div>`;
   return[html,()=>{
     bindFields();
     const keepTyped=change=>{const t=$('#newIdea').value;go(change);$('#newIdea').value=t};
@@ -661,6 +675,7 @@ function ideationPage(){
     document.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{const x=S.ideas[+el.dataset.pick];x.status=x.status==='PROMOTED'?'NEW':'PROMOTED';go({})});
     document.querySelectorAll('[data-gone]').forEach(el=>el.onclick=()=>{S.ideas[+el.dataset.gone].status='DISCARDED';go({openIdea:null})});
     document.querySelectorAll('[data-more]').forEach(el=>el.ontoggle=()=>{const n=+el.dataset.more;if(el.open)S.openIdea=n;else if(S.openIdea===n)S.openIdea=null;save()});
+    $('#docs').onclick=()=>{$('#docsNote').textContent='Not available yet.'};
     $('#goals').ontoggle=e=>{S.goalsOpen=e.target.open;save()};
   }];
 }
@@ -768,18 +783,17 @@ setup(){
     $('#back').onclick=()=>go({screen:'start'})}];
 },
 shell(){
-  const locked=S.view==='opportunity';
+  const locked=LOCKED[S.view];
   if(!locked&&!ACTIVE.some(m=>m[0]===S.view))S.view='discovery';
   const i=ACTIVE.findIndex(m=>m[0]===S.view);
   let body,after=()=>{};
-  if(locked){body='<h1>🔒 Opportunity Management</h1><p class="muted">Locked for now.</p>'}
+  if(locked){body=`<h1>🔒 ${locked}</h1><p class="muted">Locked for now.</p>`}
   else if(i===0){[body,after]=discovery()}
   else{const m=ACTIVE[i], v=m[0], shut=!GATES[v].ready()&&!S.forced[v];
     const[h,w]=shut?gatePage(v):SOLVE_PAGES[v]();after=w;
     body=`<h1>${m[1]}</h1>${!shut&&isStandard(v)?'<div class="notice">Standard view, not based on your problem or need.</div>':''}`+h}
   return[`<div class="shell"><nav aria-label="Modules">
-    <h2>Modules (Light)</h2>${ACTIVE.map(m=>`<button data-v="${m[0]}" ${S.view===m[0]?'aria-current="page"':''}>${m[1]}</button>`).join('')}
-    <button class="locked" data-v="opportunity" ${locked?'aria-current="page"':''}>🔒 Opportunity Management</button>
+    <h2>Modules (Light)</h2>${ORDER.map(v=>`<button ${LOCKED[v]?'class="locked" ':''}data-v="${v}" ${S.view===v?'aria-current="page"':''}>${LOCKED[v]?'🔒 '+LOCKED[v]:ACTIVE.find(m=>m[0]===v)[1]}</button>`).join('')}
   </nav><main><button id="menu" aria-expanded="false">☰ Modules</button>
     <p><b>${esc(S.name)}</b> · Solve ${S.sample?`· <b>${PATHS[(SAMPLES.find(x=>x.name===S.name)||S).path][0]} data · Fictional</b>`:''}</p>
     ${S.context?`<p class="muted">${esc(S.context)}</p>`:''}
@@ -798,8 +812,9 @@ function render(){
   if($('.panel'))$('.panel').scrollTop=top;
   $('#reset').hidden=S.screen==='start';
 }
-function aiLabel(){$('#ai').textContent=AI.connected?'✨ AI enabled':'AI not enabled';$('#ai').classList.toggle('primary',AI.connected)}
-$('#ai').onclick=async()=>{await AI.connect();aiLabel();if(!AI.connected)ask('AI is not connected yet. For now, follow-up questions are picked automatically from your answers.')};
+/* set AI.ready to true once a live connection exists; the switch can then be turned on */
+function aiLabel(){$('#ai').disabled=!AI.ready;$('#ai').checked=AI.connected;$('#aiState').textContent=AI.connected?'On':'Off';$('.aisw').title=AI.ready?'':'AI is not available yet'}
+$('#ai').onchange=async e=>{if(e.target.checked)await AI.connect();else AI.connected=false;aiLabel();render()};
 aiLabel();
 /* any summary button opens the report */
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-report]');if(b){go({report:b.dataset.report});scrollTo(0,0)}});
