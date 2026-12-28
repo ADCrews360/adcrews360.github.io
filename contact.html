@@ -102,11 +102,18 @@
   .bar-links{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:flex-end}.bar-links a{font-size:var(--s)}
   .tabs{justify-content:center;margin:0 0 6px}
   .extra{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}.extra input{margin:0 0 16px}
-  @media(max-width:760px){.extra{grid-template-columns:1fr}.extra input{margin:0}.extra{margin-bottom:16px}.bar-links{width:100%;justify-content:flex-start}}
+  @media(max-width:760px){.extra{grid-template-columns:1fr}.extra input{margin:0}.bar-links{width:100%;justify-content:flex-start}}
   .connect .top-bar{justify-content:center;gap:26px}.bar-links{align-items:center}
   .connect .cgrid .hero-card{align-items:center}.cgrid .hero-card>*{width:100%;max-width:1100px}
   @media(max-width:760px){.bar-links{width:auto;flex:1}}
   .webmail{margin:14px 0 0;text-align:center;color:var(--muted);font-size:var(--t)}.webmail a{color:var(--teal);font-weight:700}
+  .extra input{margin:0}.extra input[aria-invalid=true]{border-color:#ffb4a8}
+  .need{min-height:1.4em;margin:6px 0 8px;text-align:center;color:#ffb4a8;font-size:var(--t)}
+  .dear{margin:30px 0 0;text-align:center;font:700 clamp(21px,1.9vw,30px)/1.4 Manrope,sans-serif}
+  .mail{margin:26px auto 0;padding:24px 32px;max-width:860px !important;text-align:left;border-radius:14px;border:1px solid rgba(183,200,213,.35);background:#041522;font-size:clamp(16px,1.25vw,20px);line-height:1.6}
+  .mail p{margin:0 0 14px}.mail p:last-child{margin:0}.mail p:empty{display:none}
+  .mail .sentence{text-align:left;margin:0 0 14px;font:inherit;line-height:2.5}.mail .sentence select{margin:0 2px;padding:2px 6px;border-width:1px;border-radius:7px;vertical-align:baseline;font:700 clamp(14px,1.05vw,16px)/1.4 Manrope,sans-serif}
+  @media(max-width:760px){.mail{padding:18px 16px}}
   .path{position:relative;z-index:1;width:100%;max-width:1900px;margin:14px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0;list-style:none}
   .path li{padding:16px 8px;text-align:center;border-radius:12px;font:800 var(--s) Manrope,sans-serif}
   .path li:nth-child(1){background:#07558f}.path li:nth-child(2){background:#087a91}.path li:nth-child(3){background:#087f78}.path li:nth-child(4){background:#087c5c}.path li:nth-child(5){background:#087344}
@@ -146,14 +153,20 @@
         <section class="hero-card" aria-labelledby="s-title">
           <h2 id="s-title">DRAFT AND EMAIL</h2>
           <div class="framework-rule" aria-hidden="true"></div>
-          <div class="chips tabs" id="tabs" role="group" aria-label="Why are you reaching out?"></div>
-          <p class="sentence" id="sentence"></p>
-          <p class="react" id="react" aria-live="polite"></p>
           <div class="extra">
-            <input id="name" aria-label="Your name" placeholder="Your name" autocomplete="name">
-            <input id="org" aria-label="Your company" placeholder="Company" autocomplete="organization">
-            <input id="note" aria-label="Add a note" placeholder="Add a note: a date, a link, anything">
+            <input id="name" required aria-label="Your name" placeholder="Your name *" autocomplete="name">
+            <input id="org" required aria-label="Your company" placeholder="Company *" autocomplete="organization">
+            <input id="note" required aria-label="Your note" placeholder="Note * (a date, a link, anything)">
           </div>
+          <p class="need" id="need" role="alert"></p>
+          <div class="chips tabs" id="tabs" role="group" aria-label="Why are you reaching out?"></div>
+          <div class="mail">
+            <p>Dear Andrew,</p>
+            <p class="sentence" id="sentence"></p>
+            <p id="m-note"></p>
+            <p>Thank you,<br><span id="m-name">Your name</span><br><span id="m-org">Company</span></p>
+          </div>
+          <p class="react" id="react" aria-live="polite"></p>
           <div class="send">
             <button type="button" class="button button-secondary" id="shuffle">🎲 Surprise me</button>
             <a class="button button-glow" id="email">Send it to Andrew</a>
@@ -199,7 +212,10 @@
       let n = 0;
       const body = path.text.replace(/\[[^\]]+\]/g, () => blanks()[n++].value);
       const name = $('name').value.trim(), org = $('org').value.trim(), note = $('note').value.trim();
-      message = ['Hi Andrew,', body, note, [name, org].filter(Boolean).join(', ')].filter(Boolean).join('\n\n');
+      message = ['Dear Andrew,', body, note, ['Thank you,', name, org].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+      $('m-note').textContent = note;
+      $('m-name').textContent = name || 'Your name';
+      $('m-org').textContent = org || 'Company';
       $('email').href = `mailto:${EMAIL}?subject=${encodeURIComponent(path.subject + (org ? ' | ' + org : ''))}&body=${encodeURIComponent(message)}`;
       const su = encodeURIComponent(path.subject + (org ? ' | ' + org : '')), bo = encodeURIComponent(message);
       $('gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bo}`;
@@ -226,6 +242,16 @@
       blanks().forEach(s => { s.selectedIndex = (s.selectedIndex + 1 + Math.floor(Math.random() * (s.options.length - 1))) % s.options.length; });
       update();
     });
+    const FIELDS = ['name','org','note'];
+    ['email','gmail','outlook'].forEach(id => $(id).addEventListener('click', e => {
+      const empty = FIELDS.map($).filter(f => !f.value.trim());
+      FIELDS.map($).forEach(f => f.setAttribute('aria-invalid', empty.includes(f)));
+      if (!empty.length) return;
+      e.preventDefault();
+      $('need').textContent = 'Please fill in your name, company and note first.';
+      empty[0].focus();
+    }));
+    FIELDS.forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('need').textContent = ''; }));
     show(PATHS[0]);
   </script>
 </body>
