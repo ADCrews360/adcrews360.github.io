@@ -63,7 +63,9 @@
     /* Kicker breaks between the two phrases when the panel is narrow */
     .hero-kicker{flex-wrap:wrap;column-gap:8px;row-gap:2px;white-space:normal;max-width:100%}
     .hero-kicker span{white-space:nowrap}
-    .hero-kicker:before,.hero-kicker:after{display:none}
+    .hero-kicker{flex-wrap:nowrap}
+    .hero-kicker span{white-space:normal}
+    @media(max-width:430px){.hero-kicker:before,.hero-kicker:after{display:none}}
     .hero h2.slogan{font:800 clamp(32px,3.1vw,55px)/1.13 Manrope,sans-serif;letter-spacing:-2.2px;margin:0;color:#f6f8fb}
     .hero h2.slogan em{font-style:normal;color:var(--teal-soft)}
     @media(max-width:760px){.hero h2.slogan{font-size:clamp(34px,8vw,52px);letter-spacing:-1.7px}}
@@ -107,16 +109,17 @@
       <div class="page-title">
         <div class="title-kicker"><a href="index.html">ADCREWS360</a> &nbsp;|&nbsp; HOME</div>
         <h1>Executive <em>Overview</em></h1>
-        <p>Enterprise Strategy&nbsp; | &nbsp;Business Architecture&nbsp; | &nbsp;Transformation</p>
+        <p>Business Architecture&nbsp; | &nbsp;Strategic Innovation</p>
         <div class="title-rule" aria-hidden="true"></div>
       </div>
       <div class="hero-grid">
         <section class="hero-card hero-copy" aria-label="Professional positioning">
+          <p class="hero-kicker"><span>CHALLENGE THE ASSUMPTIONS</span></p>
           <div class="headline-wrap">
             <h2 class="slogan">See the opportunity.<br><em>Shape the strategy.</em><br>Deliver the value.</h2>
             <div class="headline-rule" aria-hidden="true"></div>
           </div>
-          <p class="hero-lead">20+ years turning complex challenges into measurable business growth.</p>
+          <p class="hero-lead">Turning complex challenges into measurable business growth.</p>
           <div class="hero-actions">
             <a class="button button-glow" href="app-suite.html">Launch App Suite</a>
           </div>
@@ -154,7 +157,7 @@
             <h2><span class="bulb-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path class="bulb-glass" d="M16 3.5a9 9 0 0 0-6.2 15.5c1.2 1.1 1.9 2.3 2.1 4h8.2c.2-1.7.9-2.9 2.1-4A9 9 0 0 0 16 3.5Z"/><path class="bulb-base" d="M12.2 25h7.6v2.1h-7.6zM13.7 29h4.6v1.5h-4.6z"/></svg></span> STRATEGY &amp; INNOVATION</h2>
             <div class="summary-two">
               <div><strong>$12M</strong><span>Strategic Cost Savings<br>SCM Optimization</span></div>
-              <div><strong>$73M</strong><span>Gross Profit Impact<br>Formulary Optimization &amp;<br>Data Innovation</span></div>
+              <div><strong>$73M</strong><span>Formulary Optimization &amp;<br>Data Innovation</span></div>
             </div>
           </section>
           <section class="summary-section summary-insights">
