@@ -11,15 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Header launch control matched to the supplied reference image. */
     .site-header{gap:0}
     .brand-divider{display:block !important;height:36px;width:1px;flex:0 0 1px;background:#36e0c5;margin:0 18px 0 22px}
-    .suite-launch-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0 clamp(22px,2.2vw,38px);padding:0 clamp(20px,2vw,34px);border-left:1px solid #36e0c5;border-right:1px solid #36e0c5}
-    .suite-launch-wrap::before,.suite-launch-wrap::after{display:none !important;content:none !important}
-    .suite-launch{width:226px;height:42px;min-height:42px;box-sizing:border-box;padding:0 13px;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#36e0c5;color:#062635;border-radius:24px;line-height:1;white-space:nowrap;overflow:hidden}
-    .suite-launch-main{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:0;text-align:center;line-height:1;font-size:15px;font-weight:800;letter-spacing:-.025em}
-    .suite-rocket{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;line-height:0;vertical-align:middle}
-    .suite-rocket svg{display:block;width:23px;height:23px;margin:0}
     /* Keep all summary section headings and their icons on the same header teal; metric colors remain unchanged. */
     .summary-section h2{color:#36e0c5 !important}
     .summary-section h2 .bulb-icon,.summary-section h2 .chart-icon{color:#36e0c5 !important}
@@ -27,33 +20,40 @@
     .bulb-icon{display:inline-grid;place-items:center;width:36px;height:38px;flex:0 0 36px;margin-right:10px;color:#36e0c5;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(54,224,197,.25))}
     .bulb-icon svg{width:36px;height:36px;display:block}
     .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
-    @media(max-width:1250px){
-      .brand-divider{display:none !important}
-      .suite-launch-wrap{margin:0 18px;padding:0 18px}
-      .suite-launch{width:210px;height:40px;min-height:40px}
-      .suite-launch-main{font-size:14px}
-      .suite-rocket,.suite-rocket svg{width:21px;height:21px}
-      .suite-rocket{flex-basis:21px}
-    }
-    @media(max-width:1450px){.brand-descriptor,.brand-divider{display:none !important}}
-    /* Narrower screens: links move into the menu and the launch button docks beside it. */
+    @media(max-width:1250px){.brand-divider{display:none !important}}
+    /* Narrower screens: links move into the menu. */
     @media(max-width:1100px){
-      .suite-launch-wrap{margin:0 12px 0 auto;padding:0;border:0}
       .menu-toggle{display:block}
       .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 22px;background:#061b2a;border-bottom:1px solid rgba(34,213,201,.5);flex-direction:column;align-items:stretch;gap:16px}
       .nav.open{display:flex}
       .nav a{font-size:15px}
       .nav .nav-contact{align-self:flex-start}
-      .nav .nav-suite-mobile{display:none}
     }
-    @media(max-width:640px){
-      .suite-launch-wrap{display:none}
-      .menu-toggle{margin-left:auto}
-      .nav .nav-suite-mobile{display:block;color:#36e0c5;font-weight:800}
-    }
-    /* Let's Connect: dark center, double teal border, soft glow. */
+    /* Hero buttons: dark center, double teal border, soft glow. */
     .button-glow{background:#041a29;color:#f5f8fb;border:2px solid #36e0c5;box-shadow:0 0 0 3px #041a29,0 0 0 4px rgba(54,224,197,.6),0 0 18px 4px rgba(54,224,197,.45);margin:0 4px}
     .button.button-glow:hover,.button.button-glow:focus-visible{box-shadow:0 0 0 3px #041a29,0 0 0 4px #36e0c5,0 0 26px 7px rgba(54,224,197,.6)}
+    .nav .nav-contact.button-glow{border:2px solid #36e0c5;font-weight:700}
+    .nav .nav-contact.button-glow:hover,.nav .nav-contact.button-glow:focus-visible{color:#fff;box-shadow:0 0 0 3px #041a29,0 0 0 4px #36e0c5,0 0 26px 7px rgba(54,224,197,.6)}
+    /* Header stays at the top while scrolling. */
+    .site-header{position:sticky;top:0;z-index:100}
+    #home,#impact{scroll-margin-top:80px}
+    /* Slim profile bar and matching slim impact bar. */
+    .top-bar{position:relative;z-index:1;max-width:1900px;margin:0 auto 14px;display:flex;align-items:center;gap:18px;padding:8px 22px;border:1.5px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#062738,#041c2d)}
+    .bar-photo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:2px solid #36e0c5}
+    .bar-role{margin-right:auto;font:700 16px/1.35 Manrope,sans-serif}
+    .top-bar a{color:#36e0c5;font-weight:700;font-size:14px;text-decoration:none}
+    .hero{padding-top:16px}
+    .hero .hero-card{min-height:480px}
+    .hero .impact-band{margin-top:14px;min-height:0;padding:9px 14px}
+    .hero .impact-heading{font-size:17px;padding:4px 12px}
+    .hero .impact-heading .framework-rule{display:none}
+    .hero .impact-metric{padding:3px 10px;gap:2px;min-height:0}
+    .hero .impact-metric strong{font-size:28px !important}
+    .hero .impact-metric span{font-size:13px}
+    .results-context{position:relative;z-index:1;margin:7px 0 0;text-align:center;font-size:13px;color:#b7c8d5}
+    @media(max-width:760px){.hero .hero-card{min-height:0}.top-bar{gap:12px;padding:10px 14px;flex-wrap:wrap}.bar-role{flex:1;font-size:13px}}
+    .bar-sub{display:block;font:500 14px/1.4 "DM Sans",sans-serif;color:#b7c8d5}
+    @media(max-width:760px){.bar-sub{font-size:12px}}
   </style>
 </head>
 <body>
@@ -67,24 +67,24 @@
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-descriptor">Enterprise Strategy &amp; Transformation</span>
     </a>
-    <div class="suite-launch-wrap">
-      <a class="suite-launch" href="app-suite.html" aria-label="Launch App Suite">
-        <span class="suite-launch-main"><span class="suite-rocket" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 3.1c2.6-.8 4.4-.7 6.2-.5.2 1.8.3 3.6-.5 6.2-1.1 3.6-4.1 6.7-7.5 8.6l-4.8-4.8c1.9-3.4 5-6.4 8.6-7.5Z" fill="#087fce" stroke="#65d9e8" stroke-width=".8" stroke-linejoin="round"/><path d="m8.1 12.6-3.7.8-1.8 3.8 5.5-.8m4.5 1.1-.8 3.7-3.8 1.8.8-5.5" fill="#0b9fbd" stroke="#36e0c5" stroke-width=".8" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.7" fill="#d8fff7"/><path d="M7.7 16.2c-1.9.2-3.3 1.6-3.5 3.5 1.9-.2 3.3-1.6 3.5-3.5Z" fill="#00a95b"/><path d="m9.3 14.7-2.1 2.1" stroke="#d8fff7" stroke-width=".9" stroke-linecap="round"/></svg></span> LAUNCH APP SUITE</span>
-      </a>
-    </div>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a class="nav-suite-mobile" href="app-suite.html">Launch App Suite</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="impact.html">Impact</a>
       <a href="experience.html">Experience</a>
+      <a href="impact.html">Impact</a>
       <a href="capabilities.html">Capabilities</a>
-      <a class="nav-contact" href="contact.html">Contact</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="app-suite.html">Apps</a>
+      <a class="nav-contact button-glow" href="contact.html">Let’s Connect</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home" aria-label="Executive overview">
+      <div class="top-bar">
+        <img class="bar-photo" src="data:image/jpeg;base64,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" alt="Andrew Crews" width="52" height="52">
+        <span class="bar-role">Enterprise Strategy, Business Architecture &amp; Transformation Leader<span class="bar-sub">20+ Years Driving Operational Excellence, Strategic Initiatives &amp; Business Value</span></span>
+        <a href="https://www.linkedin.com/in/andrew-crews-918a5359" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
       <div class="hero-grid">
         <section class="hero-card hero-copy" aria-label="Professional positioning">
           <p class="hero-kicker">BUSINESS ARCHITECTURE | STRATEGIC INNOVATION</p>
@@ -94,8 +94,7 @@
           </div>
           <p class="hero-lead">Turning complex challenges into measurable business growth.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="impact.html">See Business Impact</a>
-            <a class="button button-glow" href="contact.html">Let’s Connect</a>
+            <a class="button button-glow" href="app-suite.html">Launch App Suite</a>
           </div>
         </section>
 
@@ -150,8 +149,9 @@
         <article class="impact-metric"><strong>$48M</strong><span>Gross Profit Growth<br>NDC Expansion</span></article>
         <article class="impact-metric"><strong>$27M</strong><span>Incremental Profit<br>Distribution Analytics</span></article>
         <article class="impact-metric"><strong>$25M</strong><span>Gross Profit<br>Market Insights Platform</span></article>
-        <article class="impact-metric"><strong>67%</strong><span>Lower Overstock Costs</span></article>
+        <article class="impact-metric"><strong>67%</strong><span>Lower Inventory<br>Overstock Costs</span></article>
       </section>
+      <p class="results-context">Selected career results from Sandoz (Novartis), AmerisourceBergen and Fibonacci</p>
       <div id="experience" class="section-anchor" aria-hidden="true"></div>
     </section>
   </main>
