@@ -168,3 +168,6 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Aria
 .impact-metric strong {
   font-size: 36px !important;
 }
+
+/* keep the header lined up on long and short pages */
+html{scrollbar-gutter:stable}
