@@ -167,7 +167,7 @@
           <div class="extra">
             <input id="name" required aria-label="Your name" placeholder="Your name *" autocomplete="name">
             <input id="org" required aria-label="Your company" placeholder="Company *" autocomplete="organization">
-            <input id="note" required aria-label="Your note" placeholder="Note * (a date, a link, anything)">
+            <input id="note" aria-label="Your note" placeholder="Note (a date, a link, anything)">
           </div>
           <p class="need" id="need" role="alert"></p>
           <div class="chips tabs" id="tabs" role="group" aria-label="Why are you reaching out?"></div>
@@ -245,7 +245,7 @@
         s.addEventListener('change', update);
         $('sentence').append(s);
       });
-      $('note').placeholder = 'Note * (' + p.hint + ')';
+      $('note').placeholder = 'Note, optional (' + p.hint + ')';
       update();
     }
     PATHS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.tab; b.addEventListener('click', () => show(p)); $('tabs').append(b); });
@@ -254,13 +254,13 @@
       blanks().forEach(s => { s.selectedIndex = (s.selectedIndex + 1 + Math.floor(Math.random() * (s.options.length - 1))) % s.options.length; });
       update();
     });
-    const FIELDS = ['name','org','note'];
+    const FIELDS = ['name','org'];
     ['email','gmail','outlook'].forEach(id => $(id).addEventListener('click', e => {
       const empty = FIELDS.map($).filter(f => !f.value.trim());
       FIELDS.map($).forEach(f => f.setAttribute('aria-invalid', empty.includes(f)));
       if (!empty.length) return;
       e.preventDefault();
-      $('need').textContent = 'Please fill in your name, company and note first.';
+      $('need').textContent = 'Please fill in your name and company first.';
       empty[0].focus();
     }));
     FIELDS.forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('need').textContent = ''; }));
