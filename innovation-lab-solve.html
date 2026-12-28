@@ -105,6 +105,11 @@ td.s1,td.s2{background:#7a2e2e;color:#fff}td.s3{background:#6e5a1e;color:#fff}td
 .aisw input:checked{background:var(--teal)}.aisw input:checked::after{left:23px;background:#03111e}
 .aisw input:disabled{cursor:not-allowed;opacity:.7}
 #aiState{min-width:2em}
+/* compact idea rows: text on the left, buttons on the right */
+.item.idea{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0;padding:8px 12px}
+.idea .txt{flex:1 1 260px;min-width:0}.idea .txt b{font-size:.95rem;margin:0}.idea .txt span{display:block;font-size:.85rem;line-height:1.35}
+.idea .acts{display:flex;gap:6px;flex-wrap:wrap}.idea .acts button{padding:4px 10px;font-size:.85rem}
+.idea .more{flex:1 0 100%}
 </style>
 </head>
 <body>
@@ -123,7 +128,7 @@ td.s1,td.s2{background:#7a2e2e;color:#fff}td.s3{background:#6e5a1e;color:#fff}td
 const KEY='innovationLab.solve.v4';
 const PATHS={SOLVE:['Solve']};
 const SAMPLES=[
-  {name:'SummitWorks Projects',path:'SOLVE',context:'A fictional project services company whose margins often fall below forecast. Cost visibility is late and project reporting is inconsistent.'}
+  {name:'SummitWorks Projects',path:'SOLVE',context:'Sample company: project margins often fall below forecast.'}
 ];
 const ACTIVE=[
   ['discovery','Business Discovery','A short interview about your business, ending in an editable Discovery Brief.'],
@@ -137,6 +142,7 @@ const ORDER=['discovery','rootcause','evidence','capability','assessment','drive
 const LOCKED={rootcause:'Root Cause Analysis',evidence:'Evidence Testing',drivers:'Value Drivers',opportunity:'Opportunity Management'};
 
 let S=load();
+S.depth='Quick'; /* Medium and Deep dive are locked for now */
 function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
 function fresh(){return{report:null,approved:{},areas:{},capsShut:false,screen:'start',path:'SOLVE',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},asked:[],brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{},forced:{},focus:'',seeded:false}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -158,7 +164,7 @@ function allQuestions(){
 /* what, process, why and rules for each module */
 const GUIDE={
  discovery:{you:'What you have seen yourself: examples, numbers, who is affected. Say what you are unsure of.',link:'The problem guides which capabilities are suggested.',makes:'A Discovery Brief.',what:'Captures your problem or need.',process:["Answer the 5 questions and the follow-ups.", "Edit the brief and accept it."],why:'So you solve the real problem, not the first guess.',
-  rules:["The problem or need cannot be skipped, and at least one other main question is needed.", "Quick, Medium and Deep dive ask up to 5, 10 or 15 follow-ups.", "Skipped questions show as open questions."]},
+  rules:["The problem or need cannot be skipped, and at least one other main question is needed.", "Quick asks up to 5 follow-ups. Medium and Deep dive are locked for now.", "Skipped questions show as open questions."]},
  capability:{you:'Think of what the business must do, not departments or software. "Managing costs" is a capability; "Finance" is a department.',link:'Your accepted capabilities become the lines you assess.',makes:'A list of the capabilities involved.',what:'Finds what your business must be able to do well to address the problem.',process:["Accept or reject the suggestions.", "Use Add more assessments, or type your own at the bottom.", "Remove any that do not belong."],why:'It shows where to look before deciding what to change.',
   rules:["Opens with suggestions once the brief is accepted.", "\"Open standard\" shows the 30 standard capabilities.", "Suggestions come from your words, not AI. The sample uses written examples."]},
  assessment:{you:'Rate what happens today, not what should happen. Ask someone who does the work.',link:'Weak areas are where ideas should focus.',makes:'A "Start here" list of weak areas.',what:'A quick check of where the business is struggling.',process:["Rate each item from 1 to 5.", "Note where it could improve."],why:'So effort goes where it is needed most.',
@@ -166,12 +172,13 @@ const GUIDE={
  ideation:{you:'Include simple fixes and ones without technology.',link:'Shortlisted ideas become opportunities.',makes:'A shortlist of ideas.',what:'Develops ways to close the gaps.',process:["Review the ideas carried over from the assessment.", "Add your own.", "Use the Idea Generator for more.", "Pick the best."],why:'Comparing options beats settling on the first one.',
   rules:["Opens once the brief is accepted, or with \"Open standard\".", "Every assessment note, and every item rated 1 or 2, becomes an idea.", "Picked ideas appear first in the Innovation Summary."]},
 };
-const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong.", "Becomes the objective in the Innovation Summary."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from the Idea Generator, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Idea Generator", "Five quick choices that generate more ideas.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Change a choice and generate again.", "New ideas join the list above."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
+const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong.", "Becomes the objective in the Innovation Summary."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from the Idea Generator, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Idea Generator", "Five quick choices that add one new idea at a time.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Change a choice and generate again.", "New ideas join the list above."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
 const explain=x=>`<details><summary>${x[0]}</summary>${['What is it?','Why does it matter?','What are we trying to establish?','What should you consider?','How does it connect?'].map((h,n)=>`<p><b>${h}</b> ${x[n+1]}</p>`).join('')}</details>`;
 const sectionGuide=key=>`<h3>Sections</h3>${SECTIONS[key].map(explain).join('')}`;
 function infoPage(){
   const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>', inCase=S.screen==='shell';
   return[`<main><button id="close">← Back</button><h1>Solve</h1><p>You know the direction. Start with a problem or a need, then find the best ideas. The result is an Innovation Summary for Architecture Studio.</p>
+  ${inCase&&briefText('Problem or Need')?`<div class="notice"><b>Your problem or need:</b> ${esc(briefText('Problem or Need'))}</div>`:''}
   <h2>Modules</h2><div class="row" role="group" aria-label="Module guides">${ACTIVE.map((m,n)=>`<button data-guide="${m[0]}">${n+1}. ${m[1]}</button>`).join('')}</div>
   ${ACTIVE.map((m,n)=>{const g=GUIDE[m[0]];return`<section class="card item" id="g-${m[0]}"><h2>${n+1}. ${m[1]}</h2><p><b>What</b> ${g.what}</p><p><b>Why</b> ${g.why}</p><p><b>Process</b></p><ol>${g.process.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Rules</b></p>${list(g.rules)}${sectionGuide(m[0])}<div class="row">${inCase?`<button class="primary" data-open="${m[0]}">Go to ${m[1]}</button>`:''}<button data-top>Back to top</button></div></section>`}).join('')}
   <p class="muted">Root Cause Analysis, Evidence Testing, Value Drivers and Opportunity Management are locked for now.</p>
@@ -195,18 +202,67 @@ const BASE={
 const DEMO={
  SOLVE:{more:['Which outcome matters most, and how will you measure it?','When did it start, and how often does it happen?','What is the effect on cost, time, quality or customers?','What do you think needs to be done?','What must the business be able to do to fix it?','Which processes, systems or handoffs are involved?','What evidence do you have?','What limits or dependencies apply?','What has already been tried?','Who or what else might be affected?'],themes:'Early warning; better data; clearer ownership',caps:'Project/Program Management; Financial Planning & Analysis; Cost Management',alt:'What looks like the problem may be a symptom. Test the root cause first.',next:'Confirm the evidence before choosing a solution.'}
 };
-const SAMPLE_ANSWERS=['A project services company delivering client projects.','Margins often fall below forecast.','Margins that match forecast.','Project managers and finance; profit is lower than planned.','Current projects; keep the existing finance system.'];
-const SAMPLE_FOLLOW={S9:"Bought-in services sometimes arrive late and cost more.",S4:"The project manager acts on it; finance owns the numbers.",Q27:"No, margins have been below forecast.",Q31:"Clients are not affected yet.",Q28:"Only roughly, at project close.",Q16:"Timesheets, supplier invoices and forecasts.",Q2:"On projects with a lot of bought-in work.",
- U1:'Cost reports arrive too late. We think we need new project software.',
- U2:'Late cost reports and margin comparisons on recent projects.',
- S1:'Usually at month end, sometimes later.',
- S2:'Estimates are built in spreadsheets and rarely compared at close.',
- S3:'Project managers keep their own spreadsheets.',
- S5:'Waiting for time entry and finance close.',
- Q26:'Project margin against forecast, reviewed monthly.',
- Q11:'No single owner is named for project budgets.',
- Q6:'Time is entered, finance closes the month, then managers see cost.',
- Q17:'Managers do not fully trust the numbers.'
+const SAMPLE_ANSWERS=[
+ "SummitWorks is a project services company with about 120 people. This is in project delivery and finance, across roughly 40 client projects a year.",
+ "Margins often fall below forecast. We usually find out at month end or at project close, when it is too late to fix.",
+ "Projects finish within 2 points of forecast margin, and overruns are flagged within one week.",
+ "Project managers, finance and leadership. Profit is lower than planned, staff spend hours rebuilding reports, and cash planning is harder.",
+ "Current client projects are included. We keep the existing finance system, add no new staff and keep spending low."
+];
+const SAMPLE_FOLLOW={
+ "U1": "Cost reports arrive too late and estimates are rarely checked against actuals. We think we need new project software, but the process and ownership may be the bigger issue.",
+ "U2": "Late cost reports, margin comparisons on the last 12 projects, and project managers who keep their own spreadsheets.",
+ "Q1": "Margins keep slipping, leadership loses confidence in forecasts and we may price new work wrongly.",
+ "Q2": "On projects with a lot of bought-in work and long supplier lead times.",
+ "Q3": "Increasing over the last three quarters.",
+ "Q4": "Project profit margin.",
+ "Q5": "Both. Margin is lost directly, and staff time is spent rebuilding reports.",
+ "Q6": "Sales estimates the work, the project manager delivers it, time is entered weekly, finance closes the month, then managers see cost.",
+ "Q7": "Between time and supplier invoice entry and the project budget review.",
+ "Q8": "Re-keying time and cost data and reconciling spreadsheets with the finance system.",
+ "Q9": "The same cost data is typed into timesheets, spreadsheets and the finance system.",
+ "Q10": "Yes. Each project manager tracks budgets in a different way.",
+ "Q11": "No single owner is named for project budgets.",
+ "Q12": "Not fully. Project managers and finance each think the other is watching cost.",
+ "Q13": "The operations director can change the process. Finance controls the reporting.",
+ "Q14": "Scope changes are often agreed on site without a margin check.",
+ "Q15": "Yes. Delivery dates usually win over cost control.",
+ "Q16": "Timesheets, supplier invoices, purchase orders, estimates and monthly forecasts.",
+ "Q17": "Managers do not fully trust the numbers, and invoices are often late.",
+ "Q18": "Yes. Project spreadsheets and the finance system often disagree.",
+ "Q19": "Project managers keep their own spreadsheets to track committed cost.",
+ "Q20": "Weekly actual cost, committed supplier spend and a forecast to finish.",
+ "Q21": "Mostly, but newer project managers need help with budgeting.",
+ "Q22": "Project managers are stretched across too many projects at month end.",
+ "Q23": "No. Estimating and tracking vary by team.",
+ "Q24": "Willing if it saves time. Wary of another system to fill in.",
+ "Q25": "Yes. Scope changes are not always passed to finance.",
+ "Q26": "Project margin against forecast, reviewed monthly.",
+ "Q27": "No, margins have been below forecast.",
+ "Q28": "Only roughly, at project close.",
+ "Q29": "Labor cost is understood. Supplier and rework costs are less clear.",
+ "Q30": "Low. Estimates are often based on the last similar job.",
+ "Q31": "Clients are not affected much yet, but change requests can surprise them.",
+ "Q32": "Some suppliers invoice late or raise prices mid-project.",
+ "Q33": "Clients ask for more changes and faster turnaround than before.",
+ "Q34": "Material and subcontractor prices have risen and competition keeps bids tight.",
+ "Q35": "Supplier invoice timing and client sign-off on changes.",
+ "Q36": "Teams not updating data on time, and no clear owner for the new process.",
+ "Q37": "Disrupting live projects, data errors during changes and extra admin for project managers.",
+ "Q38": "A new tracking spreadsheet was tried last year and dropped within two months.",
+ "Q39": "Sales estimating, procurement and cash flow planning.",
+ "Q40": "A named budget owner, one agreed report, simple weekly data entry and leadership support.",
+ "S1": "Usually at month end, sometimes six weeks later for supplier costs.",
+ "S2": "Estimates are built in spreadsheets and rarely compared with actuals at close.",
+ "S3": "Project managers rely on their own spreadsheets, not the finance system.",
+ "S4": "The project manager acts on it, but finance owns the numbers.",
+ "S5": "Waiting for time entry, supplier invoices and finance close.",
+ "S6": "Coding errors on invoices are found at month end, weeks after the work.",
+ "S7": "Two clients questioned change charges, raised in project review meetings.",
+ "S8": "Time is short at month end, and budgeting skills vary.",
+ "S9": "Bought-in services sometimes arrive late and cost more.",
+ "S10": "Fixed-price work has grown, so estimating errors now hit margin harder.",
+ "S11": "Contract terms require written approval for chargeable changes."
 };
 const STATUS={UNREVIEWED:'Unreviewed',CONFIRMED:'Confirmed',NEEDS_INVESTIGATION:'Needs investigation',REJECTED:'Rejected'};
 const SOURCE={USER_INPUT:'Your input',TEMPLATE_DATA:'Fictional data',AI_SUGGESTION:'Demo suggestion',AI_INFERENCE:'Demo inference'};
@@ -325,7 +381,7 @@ function buildBrief(){
   const from=section=>followUps().filter(q=>bankItem(q[0]).section===section&&ok(q[0])).map(q=>q[1]+'\n  '+a(q[0]));
   const part=(base,section)=>[base&&ok(base)?a(base):''].concat(from(section)).filter(Boolean).join('\n');
   const text=known(), has=id=>S.asked.includes(id)&&ok(id);
-  const covered=t=>BANK.some(q=>q.target===t&&((S.asked.includes(q.id)&&ok(q.id))||(q.covered&&q.covered.test(text))));
+  const covered=t=>(t==='measure'&&/\d/.test(S.a.b2||''))||BANK.some(q=>q.target===t&&((S.asked.includes(q.id)&&ok(q.id))||(q.covered&&q.covered.test(text))));
   const gaps=questions().filter(q=>!ok(q[0])).map(q=>'Not answered: '+q[1])
     .concat([['cause','The cause is not yet described.'],['evidence','No supporting evidence yet.'],['measure','No success measure yet.'],['accountability','No accountable owner named.']].filter(g=>!covered(g[0])).map(g=>g[1]));
   const next=[has('U1')?'Test whether the proposed change addresses the cause.':'Identify the likely causes.',has('U2')?'Check the evidence with a second source.':'Gather examples or measures that show the problem.'];
@@ -376,13 +432,15 @@ function discovery(){
 /* ---- Solve path modules (demo content) ---- */
 const LIBRARY={'Strategy & Governance':['Strategic Planning','Performance Management','Portfolio Governance'],'Customer & Market':['Customer Insight','Customer Relationship Management','Customer Service'],'Product & Service':['Product/Service Development','Product Management','Service Management'],'Sales & Marketing':['Sales Management','Marketing Management','Pricing & Commercial Management'],'Operations & Delivery':['Operations Management','Project/Program Management','Quality Management'],'Supply Chain':['Procurement','Supplier Management','Inventory & Logistics Management'],'Finance':['Financial Planning & Analysis','Accounting & Financial Control','Cost Management'],'People':['Workforce Planning','Talent Acquisition','Learning & Development'],'Technology & Data':['IT Service Management','Data Management','Analytics & Reporting'],'Risk & Compliance':['Enterprise Risk Management','Compliance Management','Business Continuity']};
 /* name, reason, confidence, validation question, sample ratings [importance, maturity, performance] */
-const IMPROVE={'Project/Program Management':'Track budgets while the project is running.','Cost Management':'Get actual costs weekly, not at close.','Financial Planning & Analysis':'Compare forecasts with actuals and update them.','Analytics & Reporting':'One agreed project report for all managers.','Pricing & Commercial Management':'Check estimates against past actuals.'};
+const IMPROVE={'Project/Program Management':'Track budgets while the project is running.','Cost Management':'Get actual costs weekly, not at close.','Financial Planning & Analysis':'Compare forecasts with actuals and update them.','Analytics & Reporting':'One agreed project report for all managers.','Pricing & Commercial Management':'Check estimates against past actuals.','Supplier Management':'Agree invoice deadlines with key suppliers.','Procurement':'Link every purchase order to a project budget.'};
 const PROPOSED=[
  ['Project/Program Management','Margins are lost during delivery.','High','Are budgets tracked during each project?',[5,2,2]],
  ['Cost Management','Cost visibility is late.','High','How soon are actual costs known?',[5,2,2]],
  ['Financial Planning & Analysis','Actual margins differ from forecast.','Moderate','How are forecasts built and updated?',[4,3,2]],
  ['Analytics & Reporting','Project reporting is inconsistent.','Moderate','Do managers see the same numbers?',[4,2,3]],
- ['Pricing & Commercial Management','Weak estimates could look like poor delivery.','Low','Are estimates compared with actuals?',[3,3,3]]
+ ['Pricing & Commercial Management','Weak estimates could look like poor delivery.','Low','Are estimates compared with actuals?',[3,3,3]],
+ ['Supplier Management','Supplier costs arrive late and change mid-project.','Moderate','Which suppliers invoice late or raise prices?',[4,2,2]],
+ ['Procurement','Committed spend is not visible to project managers.','Low','Are purchase orders linked to project budgets?',[3,3,3]]
 ];
 /* title, description, category, capability, benefit, assumption */
 const DEPTH={Quick:5,Medium:8,Deep:12};
@@ -500,10 +558,10 @@ const STANDARDS=[
  ['integ','Systems Integration','Outdated, disconnected, or limiting systems',2,'Connect project spreadsheets to the finance system.'],
  ['report','Reporting','Poor data quality, fragmented information, reporting gaps',2,'Use one project report.'],
  ['account','Accountability','Unclear accountability, silos, slow decisions',2,'Name one budget owner per project.'],
- ['cost','Cost & Productivity','Excessive costs, wasted resources, low productivity',3,''],
+ ['cost','Cost & Productivity','Excessive costs, wasted resources, low productivity',3,'Cut hours spent rebuilding reports.'],
  ['track','Tracking','Progress, actions and results are not followed through',2,'Track overruns weekly.'],
  ['visib','Visibility','Problems and status are not seen in time',1,'Show actual cost against forecast each week.'],
- ['cx','Customer Experience','Friction, unmet needs, service limitations',4,'']
+ ['cx','Customer Experience','Friction, unmet needs, service limitations',4,'Confirm chargeable changes with clients in writing.']
 ];
 const area=id=>(S.areas||{})[id]||{};
 function rateRow(name,help,key,r,cls){
@@ -529,7 +587,7 @@ function assessmentPage(){
       if(+r.score===n)delete r.score;else r.score=n;
       go({});
     });
-    if($('#fill'))$('#fill').onclick=()=>{S.areas=S.areas||{};STANDARDS.forEach(a=>S.areas[a[0]]={score:a[3],why:a[4]});list.forEach(c=>{const p=PROPOSED.find(x=>x[0]===c.name);if(p)S.ratings[c.name]={score:p[4][2],why:IMPROVE[c.name]}});go({})};
+    if($('#fill'))$('#fill').onclick=()=>{sampleRatings();go({})};
     $('#nextm').onclick=()=>goView('ideation');
     if(S.focus){const name=S.focus;S.focus='';save();setTimeout(()=>[...document.querySelectorAll('[data-row]')].find(x=>x.dataset.row===name)?.scrollIntoView({block:'center'}),0)}
   }];
@@ -631,16 +689,14 @@ function ideationPage(){
   const group=(title,hint,list,attr,isOn)=>`<p><b>${title}</b>${hint?` <span class="muted">${hint}</span>`:''}</p><div class="row" role="group" aria-label="${title.slice(3)}">${chips(list,attr,isOn)}</div>`;
   const many=(key,all)=>[Object.entries(all),'data-multi="'+key+'" data-k2',k=>chosen(key,all).includes(k)];
   const shown=S.ideas.map((x,n)=>[x,n]).filter(([x])=>x.title.trim()&&!['DISCARDED','MERGED'].includes(x.status));
-  shown.sort((a,b)=>(a[0].source==='USER_INPUT')-(b[0].source==='USER_INPUT'));
+  shown.sort((a,b)=>(b[0].title===S.latest)-(a[0].title===S.latest)||(a[0].source==='USER_INPUT')-(b[0].source==='USER_INPUT'));
   const picks=shown.filter(([x])=>x.status==='PROMOTED').length;
   const current=S.brief&&S.brief.items.find(x=>x.label==='Problem or Need');
   const goals=`<details id="goals" ${S.goalsOpen?'open':''}><summary>Add goals and limits (optional)</summary>${IDEA_QUESTIONS.map(q=>box(q[1],'idea|'+q[0],(S.idea||{})[q[0]]??(S.sample&&!std?q[2]:q[0]==='challenge'&&current&&!std?current.text:''))).join('')}</details>`;
-  const card=([x,n])=>{const on=x.status==='PROMOTED';return`<div class="card item" data-idea-card><div class="head"><b>${esc(x.title)}</b>${x.source==='USER_INPUT'?'<span class="muted">Added by you</span>':''}</div>
-      ${x.description?`<div class="muted">${esc(x.description)}</div>`:''}
-      <div class="row"><button data-pick="${n}" class="${on?'primary':''}" aria-pressed="${on}">${on?'★ Picked':'☆ Pick'}</button><button data-gone="${n}">Remove</button></div>
-      <details data-more="${n}" ${S.openIdea===n?'open':''}><summary>Add detail (optional)</summary>${box('How would it help?','ideas|'+n+'|benefit',x.benefit)}${box('What could get in the way?','ideas|'+n+'|assumption',x.assumption)}</details></div>`};
-  const html=`${!std&&current&&current.text?`<div class="notice"><b>Problem or need:</b> ${esc(current.text)}</div>`:''}
-    <h2 id="ideaTop">AI generated ideas</h2><p class="muted">Pick the ones worth a closer look.${AI.connected?'':' AI is not connected yet. These come from your assessment and built-in templates.'}</p>
+  const card=([x,n])=>{const on=x.status==='PROMOTED', open=S.openIdea===n;return`<div class="card item idea" data-idea-card><div class="txt"><b>${esc(x.title)}</b><span class="muted">${esc([x.title===S.latest?'New':'',x.source==='USER_INPUT'?'Added by you':x.description].filter(Boolean).join(' · '))}</span></div>
+      <div class="acts"><button data-pick="${n}" class="${on?'primary':''}" aria-pressed="${on}">${on?'★ Picked':'☆ Pick'}</button><button data-open-idea="${n}" aria-expanded="${open}">Detail</button><button data-gone="${n}">Remove</button></div>
+      ${open?`<div class="more">${box('How would it help?','ideas|'+n+'|benefit',x.benefit)}${box('What could get in the way?','ideas|'+n+'|assumption',x.assumption)}</div>`:''}</div>`};
+  const html=`<h2 id="ideaTop">AI generated ideas</h2><p class="muted">Pick the ones worth a closer look.${AI.connected?'':' AI is not connected yet. These come from your assessment and built-in templates.'}</p>
     ${shown.map(card).join('')||'<p class="muted">None yet. Rank the business, or use the Idea Generator below.</p>'}
     <label for="newIdea">Add your own idea</label>
     <div class="row"><input id="newIdea" maxlength="80" autocomplete="off" placeholder="Type an idea" style="flex:1;min-width:0"><button id="addidea">Add</button></div>
@@ -650,7 +706,7 @@ function ideationPage(){
       ${group('3. Type of change','Optional.',...many('types',TYPES))}
       ${group('4. How big a change','',Object.entries(SIZES),'data-size',k=>size===k)}
       ${group('5. Limits','Optional.',...many('limits',LIMITS))}
-      <div class="row"><button class="primary" id="gen">Generate ideas</button></div></div>
+      <div class="row"><button class="primary" id="gen">Generate an idea</button></div></div>
     ${goals}<p class="muted">${picks} picked</p><div class="row"><button class="primary" data-report="all">View summary</button><button id="docs">Create documents for Architecture Studio</button><span class="muted" id="docsNote" role="status"></span></div>`;
   return[html,()=>{
     bindFields();
@@ -663,18 +719,17 @@ function ideationPage(){
     document.querySelectorAll('[data-focus]').forEach(el=>el.onclick=()=>{const k=el.dataset.focus, now=focusNow();keepTyped({focusPick:now.includes(k)?now.filter(x=>x!==k):now.concat(k)})});
     document.querySelectorAll('[data-multi]').forEach(el=>el.onclick=()=>{const key=el.dataset.multi,k=el.getAttribute('data-k2'),now=S[key]||[];keepTyped({[key]:now.includes(k)?now.filter(x=>x!==k):now.concat(k)})});
     $('#gen').onclick=()=>{
-      const list=generateIdeas(goal);
-      /* a new batch replaces unpicked ideas from the last one */
-      S.ideas=S.ideas.filter(x=>!(x.stuck&&x.status==='NEW'));
+      /* one new idea per click; earlier ones stay */
       const have=new Set(S.ideas.map(x=>x.title.toLowerCase()));
-      const fresh=list.filter(x=>!have.has(x.title.toLowerCase())).slice(0,8).map(x=>newIdea(x.title,x.description,{stuck:true}));
-      if(!fresh.length){go({});return ask('No new ideas for these choices. Try changing one.')}
-      const first=S.ideas.length;S.ideas.push(...fresh);keepTyped({openIdea:null});
-      $(`[data-pick="${first}"]`).closest('[data-idea-card]').scrollIntoView({block:'start'});
+      const next=generateIdeas(goal).find(x=>!have.has(x.title.toLowerCase()));
+      if(!next)return ask('No new ideas for these choices. Try changing one.');
+      S.ideas.push(newIdea(next.title,next.description,{stuck:true}));
+      keepTyped({openIdea:null,latest:next.title});
+      $('[data-idea-card]').scrollIntoView({block:'center'});
     };
     document.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{const x=S.ideas[+el.dataset.pick];x.status=x.status==='PROMOTED'?'NEW':'PROMOTED';go({})});
     document.querySelectorAll('[data-gone]').forEach(el=>el.onclick=()=>{S.ideas[+el.dataset.gone].status='DISCARDED';go({openIdea:null})});
-    document.querySelectorAll('[data-more]').forEach(el=>el.ontoggle=()=>{const n=+el.dataset.more;if(el.open)S.openIdea=n;else if(S.openIdea===n)S.openIdea=null;save()});
+    document.querySelectorAll('[data-open-idea]').forEach(el=>el.onclick=()=>{const n=+el.dataset.openIdea;keepTyped({openIdea:S.openIdea===n?null:n})});
     $('#docs').onclick=()=>{$('#docsNote').textContent='Not available yet.'};
     $('#goals').ontoggle=e=>{S.goalsOpen=e.target.open;save()};
   }];
@@ -767,10 +822,40 @@ function reportPage(){
   return[html,()=>{$('#rback').onclick=()=>{go({report:null});scrollTo(0,0)}}];
 }
 
-const startSample=()=>go({...fresh(),depth:S.depth,screen:'shell',name:SAMPLES[0].name,context:SAMPLES[0].context,sample:true,a:sampleAnswers()});
+/* The sample company is filled in from start to finish so every screen can be checked */
+const SAMPLE_OWN_CAP={name:'Time and Expense Capture',reason:'Cost data is only as current as time entry.',why:'Enter time and expenses weekly from one form.',score:2};
+const SAMPLE_SCORES={'Project/Program Management':2,'Cost Management':1,'Financial Planning & Analysis':2,'Analytics & Reporting':3,'Pricing & Commercial Management':3,'Supplier Management':2,'Procurement':3};
+function sampleRatings(){
+  S.areas={};STANDARDS.forEach(a=>S.areas[a[0]]={score:a[3],why:a[4]});
+  accepted().forEach(c=>{if(SAMPLE_SCORES[c.name])S.ratings[c.name]={score:SAMPLE_SCORES[c.name],why:IMPROVE[c.name]};
+    else if(c.name===SAMPLE_OWN_CAP.name)S.ratings[c.name]={score:SAMPLE_OWN_CAP.score,why:SAMPLE_OWN_CAP.why}});
+}
+/* picked ideas: title, how it helps, what could get in the way */
+const SAMPLE_PICKS=[
+ ['Review costs during the project, not at the end.','Overruns are caught while there is still time to act.','Project managers may see it as extra admin.'],
+ ['Name one budget owner per project.','One person is accountable for margin on each job.','Managers need authority to act, not just the title.'],
+ ['Show actual cost against forecast each week.','Problems show weeks earlier than month end.','Depends on time and invoices being entered on time.'],
+ ['Use one project report.','Finance and delivery work from the same numbers.','Teams may keep their private spreadsheets.'],
+ ['Get actual costs weekly, not at close.','Forecasts to finish become more reliable.','Late supplier invoices leave gaps.']
+];
+function startSample(){
+  Object.assign(S,fresh(),{depth:S.depth,screen:'shell',name:SAMPLES[0].name,context:SAMPLES[0].context,sample:true,a:sampleAnswers()});
+  S.caps=PROPOSED.map(p=>({name:p[0],reason:p[1],confidence:p[2],check:p[3],source:'AI_SUGGESTION',status:'ACCEPTED'}))
+    .concat({name:SAMPLE_OWN_CAP.name,reason:SAMPLE_OWN_CAP.reason,source:'USER_INPUT',status:'ACCEPTED'});
+  sampleRatings();
+  Object.assign(S,{goal:'money',size:'quick',types:['people','process','tech'],limits:['hires','systems']});
+  syncIdeas();
+  const have=new Set(S.ideas.map(x=>x.title.toLowerCase()));
+  S.ideas.push(...generateIdeas('money').filter(x=>!have.has(x.title.toLowerCase())).slice(0,3).map(x=>newIdea(x.title,x.description,{stuck:true})));
+  S.ideas.push(newIdea('Hold a 15-minute margin check every Friday','',{source:'USER_INPUT',benefit:'Keeps cost on the agenda with no new system.'}),
+    newIdea('Add a change-request form to every fixed-price job','',{source:'USER_INPUT',benefit:'Extra work gets approved and billed.'}));
+  SAMPLE_PICKS.concat([['Hold a 15-minute margin check every Friday'],['Add a change-request form to every fixed-price job']]).forEach(([title,benefit,assumption])=>{
+    const x=S.ideas.find(i=>i.title===title);if(!x)return;x.status='PROMOTED';if(benefit)x.benefit=benefit;if(assumption)x.assumption=assumption});
+  save();render();
+}
 const screens={
 start(){
-  return[`<main><h1>Solve</h1><p class="muted">For when you know the direction: a problem to fix or a need to meet.</p><div class="row" role="group" aria-label="Depth">${MODES.map(m=>`<button data-depth="${m}" class="${S.depth===m?'primary':''}" aria-pressed="${S.depth===m}">${m==='Deep'?'Deep dive':m}</button>`).join('')}</div><p class="muted">${S.depth}: 5 main questions and up to ${FOLLOW_UPS[S.depth]} follow-ups.${AI.connected?'':` Up to ${AI_EXTRA[S.depth]} AI follow-ups will be added once AI is connected.`}</p><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
+  return[`<main><h1>Solve</h1><p class="muted">For when you know the direction: a problem to fix or a need to meet.</p><div class="row" role="group" aria-label="Depth">${MODES.map(m=>`<button data-depth="${m}" class="${S.depth===m?'primary':''}" aria-pressed="${S.depth===m}" ${m==='Quick'?'':'disabled title="Locked for now"'}>${m==='Quick'?'':'🔒 '}${m==='Deep'?'Deep dive':m}</button>`).join('')}</div><p class="muted">${S.depth}: 5 main questions and up to ${FOLLOW_UPS[S.depth]} follow-ups.${AI.connected?'':` Up to ${AI_EXTRA[S.depth]} AI follow-ups will be added once AI is connected.`}</p><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
   ()=>{document.querySelectorAll('[data-depth]').forEach(el=>el.onclick=()=>go({depth:el.dataset.depth}));
     $('#new').onclick=()=>go({...fresh(),depth:S.depth,screen:'setup'});$('#demo').onclick=startSample}];
 },
