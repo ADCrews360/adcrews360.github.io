@@ -6,12 +6,8 @@
   <meta name="theme-color" content="#031520" />
   <title>INNOVATION360 | Experience True Innovation</title>
   <style>
-    /* Standalone preview: all styles are scoped to this page. */
     :root {
-      --suite-bg: #031520;
-      --suite-panel: #062638;
       --suite-teal: #19e3d0;
-      --suite-teal-soft: #53e8dc;
       --suite-white: #f5f8fb;
       --suite-muted: #c5d5df;
     }
@@ -46,8 +42,8 @@
       width: 120%;
       left: -10%;
       height: 340px;
-      border: 1px solid rgba(0, 220, 220, .25);
-      border-color: rgba(0, 220, 220, .3) transparent transparent;
+      border: 1px solid transparent;
+      border-top-color: rgba(0, 220, 220, .3);
       border-radius: 50%;
       transform: rotate(-7deg);
     }
@@ -55,13 +51,8 @@
     .suite-preview::after { top: 62px; opacity: .45; transform: rotate(7deg); }
 
     .suite-back-wrap {
-      width: 100%;
       max-width: 1640px;
-      margin: 0 auto clamp(18px, 2vw, 30px);
-    }
-    .suite-back-bottom {
       margin: clamp(28px, 4vw, 56px) auto 0;
-      text-align: left;
     }
     .suite-back {
       display: inline-flex;
@@ -149,7 +140,11 @@
       margin: clamp(34px, 4vw, 58px) auto 0;
       align-items: stretch;
     }
-    .suite-card-wrap { min-width: 0; }
+    .suite-card-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
     .suite-step {
       display: flex;
       align-items: center;
@@ -169,8 +164,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      flex: 1;
       min-height: 440px;
-      height: calc(100% - 70px);
       padding: clamp(22px, 2.2vw, 36px) clamp(16px, 2vw, 30px) 24px;
       overflow: hidden;
       color: inherit;
@@ -270,15 +265,6 @@
       text-transform: uppercase;
     }
     .suite-launch-arrow { color: var(--suite-teal); font-size: 1.35em; line-height: .7; }
-    .suite-flow {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      color: #27a9c5;
-      font-size: 42px;
-      font-weight: 800;
-      text-shadow: 0 0 12px rgba(25, 227, 208, .3);
-    }
 
     @media (min-width: 1500px) {
       .suite-card-link { min-height: 490px; }
@@ -294,22 +280,25 @@
       .suite-intro { max-width: 560px; }
       .suite-cards { grid-template-columns: 1fr; max-width: 480px; gap: 24px; margin-top: 30px; }
       .suite-step { min-height: 0; margin-bottom: 9px; font-size: 31px; }
-      .suite-card-link { min-height: 390px; height: auto; padding: 24px 22px; }
+      .suite-card-link { min-height: 390px; padding: 24px 22px; }
       .suite-card-title { font-size: 32px; }
       .suite-card-category { font-size: 18px; }
       .suite-card-description { font-size: 15px; }
       .suite-launch { margin-top: 25px; }
-      .suite-flow { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .suite-card-link { transition: none; }
-      .suite-card-link:hover { transform: none; }
+      .suite-back { transition: none; }
+      .suite-card-link:hover,
+      .suite-card-link:focus-visible,
+      .suite-back:hover,
+      .suite-back:focus-visible { transform: none; }
     }
   </style>
 </head>
 <body>
   <main class="suite-preview" aria-labelledby="suite-title">
-    <div class="suite-brand" aria-label="INNOVATION360">
+    <div class="suite-brand">
       <div class="suite-brand-name">INNOVATION<span>360</span></div>
     </div>
     <p class="suite-eyebrow">ENTERPRISE APPLICATION SUITE</p>
@@ -321,10 +310,12 @@
         <div class="suite-step">THINK</div>
         <a class="suite-card-link" href="innovation-lab.html" aria-label="Launch Innovation Lab">
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <path d="M57 16C39 7 19 21 20 42c-12 12-8 32 5 39 1 20 20 30 36 20V16Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M57 25v67M39 39c-8 4-10 12-7 18m8 17c-7 0-11 5-11 11m22-53c-6 2-9 7-9 13m7 25c7-2 10-7 10-13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            <path d="M63 34h17l10-10m-27 26h26l10-10m-36 28h28l11 11m-39 12h18l9 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="93" cy="19" r="6" stroke="currentColor" stroke-width="4"/><circle cx="101" cy="39" r="6" stroke="currentColor" stroke-width="4"/><circle cx="108" cy="78" r="6" stroke="currentColor" stroke-width="4"/><circle cx="91" cy="109" r="6" stroke="currentColor" stroke-width="4"/>
+            <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M54 22C46 12 30 17 30 31C18 33 14 47 22 56C12 65 16 83 30 86C30 101 46 108 54 98Z"/>
+              <path d="M30 31c0 7 4 11 11 12M22 56c8-3 15-1 18 5M30 86c1-8 6-12 13-12"/>
+              <path d="M54 34h18l12-12h8M54 60h38M54 86h18l12 12h8"/>
+              <circle cx="99" cy="22" r="7"/><circle cx="99" cy="60" r="7"/><circle cx="99" cy="98" r="7"/>
+            </g>
           </svg>
           <h2 class="suite-card-title">INNOVATION<span>LAB</span></h2>
           <div class="suite-rule"></div>
@@ -353,9 +344,11 @@
         <div class="suite-step">TRANSFORM</div>
         <a class="suite-card-link" href="transformation-engine.html" aria-label="Launch Transformation Engine">
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <path d="M91 37a40 40 0 0 0-67-9L15 39m0 0 1-22m-1 22 22-1M29 83a40 40 0 0 0 67 9l9-11m0 0-1 22m1-22-22 1" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="m60 35 5 8 10 1 3 9 8 7-5 9 1 10-10 3-7 8-9-5-10 1-3-10-8-7 5-9-1-10 10-3 7-8 4-4Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="60" cy="60" r="13" stroke="currentColor" stroke-width="4"/>
+            <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16.8 44.3A46 46 0 0 1 101.7 40.6M90.4 34.1L101.7 40.6L103.9 27.8M103.2 75.7A46 46 0 0 1 18.3 79.4M29.6 85.9L18.3 79.4L16.1 92.2"/>
+              <path d="M80.3 54.6L88.6 55.5L88.6 64.5L80.3 65.4L78.2 70.5L83.5 77.0L77.0 83.5L70.5 78.2L65.4 80.3L64.5 88.6L55.5 88.6L54.6 80.3L49.5 78.2L43.0 83.5L36.5 77.0L41.8 70.5L39.7 65.4L31.4 64.5L31.4 55.5L39.7 54.6L41.8 49.5L36.5 43.0L43.0 36.5L49.5 41.8L54.6 39.7L55.5 31.4L64.5 31.4L65.4 39.7L70.5 41.8L77.0 36.5L83.5 43.0L78.2 49.5Z"/>
+              <circle cx="60" cy="60" r="9"/>
+            </g>
           </svg>
           <h2 class="suite-card-title">TRANSFORMATION<span>ENGINE</span></h2>
           <div class="suite-rule"></div>
@@ -365,12 +358,13 @@
         </a>
       </div>
     </section>
-      <div class="suite-back-wrap suite-back-bottom">
+
+    <div class="suite-back-wrap">
       <a class="suite-back" href="index.html" aria-label="Back to ADCREWS360 homepage">
         <span class="suite-back-arrow" aria-hidden="true">←</span>
         BACK TO ADCREWS360
       </a>
     </div>
-</main>
+  </main>
 </body>
 </html>
