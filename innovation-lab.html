@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Innovation Lab Light | ADCREWS360</title>
+<title>Innovation Lab | ADCREWS360</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* ADCREWS360 theme, from the site's styles.css */
@@ -44,57 +44,32 @@ header a.home{color:var(--text);text-decoration:none}
 header a.home:hover{text-decoration:underline}
 select{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px}
 .item{margin:10px 0;padding:12px}.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.head b{font-size:1rem;margin:0;flex:1}.item textarea{margin-bottom:0}
+.inline{display:flex;gap:6px;align-items:center}.flag{color:#ffd166;font-weight:700}details{margin:6px 0}summary{cursor:pointer}input[type=checkbox]{width:auto;margin:0}
+@media print{header,nav,footer,.noprint,#menu,.steps,.switch{display:none!important}.shell{display:block}body{background:#fff;color:#000;padding:0}.card{background:#fff;color:#000;border-color:#999;break-inside:avoid}h1,h2,.card b,.muted{color:#000}}
+dialog{background:var(--panel);color:var(--text);border:1.5px solid var(--teal);border-radius:14px;max-width:min(360px,92vw);padding:18px}dialog::backdrop{background:rgba(0,0,0,.6)}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}.card div>b{display:block;font-size:.95rem}
+@media print{th,td{border-color:#999}}
+a.card{color:var(--text);text-decoration:none;display:block}a.card:hover{border-color:var(--teal)}
 </style>
 </head>
 <body>
 <header>
-  <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · Innovation Lab Light</strong><span>Demo</span><span class="sp"></span>
+  <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · <a class="home" href="innovation-lab.html">Innovation Lab</a></strong><span>Demo</span><span class="sp"></span>
   <a href="app-suite.html">App suite</a>
   <button id="info">ⓘ Info</button>
-  <button id="reset" hidden>Reset</button>
+  
 </header>
 <div id="app"></div>
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button class="primary" id="dlgYes">OK</button><button id="dlgNo">Cancel</button></div></dialog>
 <footer>Prototype only. Do not enter confidential, personal, regulated, or commercially sensitive client information.</footer>
 <noscript><p style="padding:20px">This app needs JavaScript.</p></noscript>
 <script>
-const KEY='innovationLab.v1';
-const PATHS={
-  EXPLORE:['Explore','Brainstorming stage',"What broad idea, concern or strategic question is on your mind?"],
-  DISCOVER:['Discover','Find opportunities','Which business area do you want to understand, and what prompted this?'],
-  SOLVE:['Solve','Fix a problem','What is the problem, what are the symptoms, and who or what is affected?']
-};
-const SAMPLES=[
-  {name:'Northstar Components',path:'EXPLORE',context:'A fictional mid-sized manufacturer with uneven growth and an inconsistent customer experience. The main opportunity is not yet identified.'},
-  {name:'Harborline Field Services',path:'DISCOVER',context:'A fictional field-service business that knows service delivery needs improvement: scheduling varies, visits repeat and customer feedback is uneven.'},
-  {name:'SummitWorks Projects',path:'SOLVE',context:'A fictional project services company whose margins often fall below forecast. Cost visibility is late and project reporting is inconsistent.'}
-];
-const ACTIVE=[
-  ['discovery','Business Discovery','A short interview about your business, ending in an editable Discovery Brief.'],
-  ['capability','Capability Intelligence','Find the business capabilities that matter most.'],
-  ['assessment','Business Assessment','Rate importance, maturity and performance.'],
-  ['ideation','Innovation & Ideation','Generate and sort response ideas.'],
-  ['opportunity','Opportunity Management','Compare and prioritise opportunities.']
-];
-const LOCKED=[
-  ['Strategic Alignment','Advanced','Link opportunities to strategic goals.'],
-  ['Problem Analysis','Advanced','Deeper root-cause and dependency analysis.'],
-  ['Process & Value Stream Analysis','Enterprise','See how work and value flow end to end.'],
-  ['Operating Model Analysis','Enterprise','Examine how the organisation is set up to deliver.'],
-  ['Value Assessment','Advanced','Financial value and scenario analysis.'],
-  ['Recommendations','Advanced','Fuller recommendations and roadmaps.'],
-  ['Executive Reporting','Enterprise','Executive-ready reports and presentations.']
-];
-
-let S=load();
-function load(){try{return Object.assign(fresh(),JSON.parse(sessionStorage.getItem(KEY)))}catch(e){return fresh()}}
-function fresh(){return{screen:'start',path:null,name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},brief:null}}
-function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function go(change){Object.assign(S,change);save();render()}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PATHS={EXPLORE:['Explore','Brainstorming stage'],DISCOVER:['Discover','Find opportunities'],SOLVE:['Solve','Fix a problem']};
+const SAMPLES=[['Northstar Components','EXPLORE'],['Harborline Field Services','DISCOVER'],['SummitWorks Projects','SOLVE']];
 const $=s=>document.querySelector(s);
-const on=(s,f)=>document.querySelectorAll(s).forEach(el=>el.onclick=()=>f(el.dataset.v));
-const pathCards=()=>'<div class="grid">'+Object.entries(PATHS).map(([k,p])=>`<button class="card" data-v="${k}"><b>${p[0]}</b>${p[1]}</button>`).join('')+'</div>';
-
+const page=k=>'innovation-lab-'+k.toLowerCase()+'.html';
+const cards=()=>'<div class="grid">'+Object.entries(PATHS).map(([k,p])=>`<a class="card" href="${page(k)}"><b>${p[0]}</b>${p[1]}</a>`).join('')+'</div>';
 /* Demo stand-in for the AI path recommendation: simple keyword matching */
 function recommend(t){
   t=t.toLowerCase();
@@ -103,152 +78,25 @@ function recommend(t){
   return['EXPLORE','Your description is still broad, so start by exploring.'];
 }
 
-function infoPage(){
-  const list=a=>'<ul>'+a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')+'</ul>';
-  return[`<main><button id="close">← Back</button><h1>Info</h1>
-  <p>Innovation Lab takes you from a concern to a short list of opportunities.</p>
-  <h2>Paths</h2>${list([['Explore','You have a broad idea or concern.'],['Discover','You know the business area, but not what needs to change.'],['Solve','You have a defined problem.']])}
-  <h2>Steps</h2>${list(ACTIVE.map(m=>[m[1],m[2]]))}
-  <h2>Future modules</h2>${list(LOCKED.map(l=>[l[0]+' ('+l[1]+')',l[2]]))}
-  <h2>Your data</h2><p>Work stays in this browser tab. A refresh keeps it. Closing the tab or choosing Reset removes it.</p>
-  <h2>Demo mode</h2><p>No live AI yet. "Help me choose", follow-up questions and brief suggestions are pre-written stand-ins. Samples are fictional.</p></main>`,
-  ()=>{$('#close').onclick=()=>go({info:false})}];
-}
-/* ---- Business Discovery (slice 2) ---- */
-const BASE={
- EXPLORE:['What business or team is this, and what does it do?','What would "better" look like?','What idea or concern is on your mind?','Who would it affect, and how?','Any limits? (budget, time, scope)'],
- DISCOVER:['Which area do you want to look at, and what does it do?','What is this area trying to achieve?','What prompted you to look now?','Who is affected, and what is the impact?','What is in or out of scope? Any limits?'],
- SOLVE:['Where is the problem? Describe the business or team.','What result do you need?','What is the problem, and what are the symptoms?','Who is affected, and what does it cost?','What is in or out of scope? Any limits?']
+const views={
+  start:()=>`<main><h1>Start business case</h1><p class="select">SELECT YOUR PATH</p>${cards()}
+    <div class="row"><button class="primary" id="help">Help me choose</button></div>
+    <h2>Samples: A guided tour</h2><div class="grid">${SAMPLES.map(s=>`<a class="card sample" href="${page(s[1])}?sample=1"><b>${s[0]}</b>${PATHS[s[1]][0]} data · Fictional</a>`).join('')}</div></main>`,
+  help:()=>`<main><h1>What do you want to improve or solve?</h1><label for="q">One or two sentences</label><textarea id="q" rows="3" maxlength="1000"></textarea>
+    <div class="row"><button class="primary" id="rec">Suggest a path</button><button id="back">Back</button></div><div id="out"></div></main>`,
+  info:()=>`<main><button id="back">← Back</button><h1>Info</h1><p>Innovation Lab takes you from a concern to a short list of opportunities. Each path has its own page and process.</p>
+    <ul><li><b>Explore:</b> You have a broad idea or concern.</li><li><b>Discover:</b> You know the business area, but not what needs to change.</li><li><b>Solve:</b> You have a defined problem.</li></ul>
+    <p>Demo: no live AI yet. "Help me choose" uses simple keyword matching.</p></main>`
 };
-/* Demo stand-ins for AI output, per path */
-const DEMO={
- EXPLORE:{more:['Which outcome matters most?','What have you already noticed or heard?','What has been tried before?'],themes:'Growth options; customer experience; ways of working',caps:'Strategic Planning; Customer Insight; Product/Service Development',alt:'The first idea may not be the biggest opportunity. Compare two or three areas.',next:'Pick the area with the clearest impact.'},
- DISCOVER:{more:['Where does the work break down today?','How is performance measured?','Which systems or handoffs are involved?'],themes:'Process consistency; scheduling and handoffs; performance visibility',caps:'Operations Management; Quality Management; Customer Service',alt:'The cause may sit upstream of this area. Check handoffs into it.',next:'Gather one or two measures of current performance.'},
- SOLVE:{more:['When did it start, and how often does it happen?','What evidence do you have?','What has already been tried?'],themes:'Early warning; better data; clearer ownership',caps:'Project/Program Management; Financial Planning & Analysis; Cost Management',alt:'What looks like the problem may be a symptom. Test the root cause first.',next:'Confirm the evidence before choosing a solution.'}
-};
-const SAMPLE_ANSWERS=[
- [['A mid-sized component manufacturer selling to industrial customers.','Steadier growth and a consistent customer experience.','Growth is uneven and we are unsure where to focus.','Customers and sales teams; some accounts are ordering less.','No major capital spend this year.'],['Keeping existing customers.','Complaints about inconsistent lead times.','A sales campaign with mixed results.']],
- [['A field-service team that installs and repairs equipment.','Reliable, first-time service visits.','Scheduling varies, visits repeat and feedback is uneven.','Customers, technicians and dispatchers; repeat visits add cost.','Field operations only; same headcount.'],['Handoffs between dispatch and technicians.','Repeat visits are counted monthly, but not by cause.','Scheduling software and phone calls.']],
- [['A project services company delivering client projects.','Margins that match forecast.','Margins often fall below forecast.','Project managers and finance; profit is lower than planned.','Current projects; keep the existing finance system.'],['Over the past year, on many projects.','Late cost reports and margin comparisons.','Monthly spreadsheet reviews.']]
-];
-const STATUS={UNREVIEWED:'Unreviewed',CONFIRMED:'Confirmed',NEEDS_INVESTIGATION:'Needs investigation',REJECTED:'Rejected'};
-const SOURCE={USER_INPUT:'Your input',TEMPLATE_DATA:'Fictional data',AI_SUGGESTION:'Demo suggestion',AI_INFERENCE:'Demo inference'};
-
-const questions=()=>BASE[S.path].map((q,n)=>['b'+n,q]).concat(DEMO[S.path].more.map((q,n)=>[S.path+n,q]));
-function sampleAnswers(n,path){
-  const a={};SAMPLE_ANSWERS[n][0].forEach((v,i)=>a['b'+i]=v);SAMPLE_ANSWERS[n][1].forEach((v,i)=>a[path+i]=v);return a;
+function show(v){
+  $('#app').innerHTML=views[v]();
+  if($('#help'))$('#help').onclick=()=>show('help');
+  if($('#back'))$('#back').onclick=()=>show('start');
+  if($('#rec'))$('#rec').onclick=()=>{const t=$('#q').value.trim();if(!t)return $('#q').focus();const r=recommend(t);
+    $('#out').innerHTML=`<div class="card"><b>Suggested: ${PATHS[r[0]][0]}</b>${r[1]} <span class="muted">(Demo)</span></div><p>Choose a path:</p>${cards()}`};
 }
-function buildBrief(){
-  const a=k=>(S.a[k]||'').trim(), mine=S.sample?'TEMPLATE_DATA':'USER_INPUT', d=DEMO[S.path];
-  const item=(label,text,source)=>({label,text,source,status:'UNREVIEWED'});
-  const extra=d.more.map((q,n)=>a(S.path+n)).filter(Boolean).join('\n');
-  const gaps=questions().filter(q=>!a(q[0])).map(q=>q[1]).join('\n');
-  const records=[];
-  if(a('b2'))records.push({kind:'Problem',text:a('b2'),source:'AI_INFERENCE',status:'UNREVIEWED'});
-  if(a('b3'))records.push({kind:'Observation',text:a('b3'),source:'AI_INFERENCE',status:'UNREVIEWED'});
-  return{accepted:false,records,items:[
-    item('Business context',a('b0'),mine),item('Desired outcome',a('b1'),mine),item('Current concern',a('b2'),mine),
-    item('Scope and constraints',a('b4'),mine),item('Impact and stakeholders',a('b3'),mine),item('Evidence and detail',extra,mine),
-    item('Opportunity themes',d.themes,'AI_SUGGESTION'),item('Relevant capabilities',d.caps,'AI_SUGGESTION'),
-    item('Gaps',gaps,'AI_INFERENCE'),item('Assumptions','Answers reflect current conditions and are not yet verified.','AI_INFERENCE'),
-    item('Another view',d.alt,'AI_SUGGESTION'),item('Next step',d.next+' Then go to Capability Intelligence.','AI_SUGGESTION')
-  ]};
-}
-const statusSelect=(x,id)=>`<select data-status="${id}" aria-label="Status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select>`;
-const entry=(title,x,id)=>`<div class="card item"><div class="head"><b>${title}</b><span class="muted">${SOURCE[x.source]}</span>${statusSelect(x,id)}</div><textarea data-text="${id}" rows="2" maxlength="2000" aria-label="${title}">${esc(x.text)}</textarea></div>`;
-
-function discovery(){
-  if(S.brief){
-    const b=S.brief;
-    const html=`<h1>Discovery Brief</h1><p class="muted">${b.accepted?'Accepted':'Draft'}</p>
-      ${b.items.map((x,n)=>entry(x.label,x,'items.'+n)).join('')}
-      <h2>Problems and observations</h2>${b.records.map((x,n)=>entry(x.kind,x,'records.'+n)).join('')}
-      <div class="row"><button data-add="Problem">+ Problem</button><button data-add="Observation">+ Observation</button></div>
-      <div class="row"><button class="primary" id="accept">Accept brief</button><button id="edit">Edit answers</button></div>`;
-    return[html,()=>{
-      const find=id=>{const[g,n]=id.split('.');return b[g][+n]};
-      document.querySelectorAll('[data-text]').forEach(el=>el.oninput=()=>{find(el.dataset.text).text=el.value;save()});
-      document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{find(el.dataset.status).status=el.value;save()});
-      document.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{b.records.push({kind:el.dataset.add,text:'',source:'USER_INPUT',status:'UNREVIEWED'});go({})});
-      $('#accept').onclick=()=>{b.accepted=true;go({view:'capability'});scrollTo(0,0)};
-      $('#edit').onclick=()=>{if(confirm('Edit answers? The brief will be rebuilt and your brief edits lost.'))go({brief:null,q:0})};
-    }];
-  }
-  const qs=questions(), n=Math.min(S.q,qs.length-1), [id,text]=qs[n];
-  const finish=()=>{go({brief:buildBrief()});scrollTo(0,0)};
-  const next=()=>n===qs.length-1?finish():go({q:n+1});
-  const html=`<p class="muted">${n<5?`Question ${n+1} of 5`:`Follow-up ${n-4} of ${qs.length-5}`}${S.sample?' · Sample answer filled in':''}</p>
-    <h2><label for="ans">${text}</label></h2><textarea id="ans" rows="4" maxlength="1000">${esc(S.a[id]||'')}</textarea>
-    <div class="row"><button class="primary" id="next">${n===qs.length-1?'Create brief':'Next'}</button>${n?'<button id="prev">Back</button>':''}<button id="skip">Don't know</button>${n>=5?'<button id="done">Finish now</button>':''}</div>`;
-  return['<h1>Business Discovery</h1>'+html,()=>{
-    $('#ans').oninput=()=>{S.a[id]=$('#ans').value;save()};
-    $('#next').onclick=()=>$('#ans').value.trim()?next():$('#ans').focus();
-    $('#skip').onclick=()=>{delete S.a[id];next()};
-    if($('#prev'))$('#prev').onclick=()=>go({q:n-1});
-    if($('#done'))$('#done').onclick=finish;
-  }];
-}
-
-const screens={
-start(){
-  return[`<main><h1>Start business case</h1>
-  <p class="select">SELECT</p>${pathCards()}
-  <div class="row"><button class="primary" id="help">Help me choose</button></div>
-  <h2>Samples: A guided tour</h2><div class="grid">${SAMPLES.map((s,i)=>`<button class="card sample" data-v="${i}"><b>${s.name}</b>${PATHS[s.path][0]} data · Fictional</button>`).join('')}</div></main>`,
-  ()=>{on('button.card:not(.sample)',k=>go({...fresh(),screen:'setup',path:k}));
-    on('.sample',i=>{const s=SAMPLES[i];go({...fresh(),screen:'shell',path:s.path,name:s.name,context:s.context,sample:true,a:sampleAnswers(+i,s.path)})});
-    $('#help').onclick=()=>go({screen:'help',suggest:null})}];
-},
-help(){
-  const r=S.suggest;
-  return[`<main><h1>What do you want to improve or solve?</h1>
-  <label for="q">One or two sentences</label><textarea id="q" rows="3" maxlength="1000"></textarea>
-  <div class="row"><button class="primary" id="rec">Suggest a path</button><button id="back">Back</button></div>
-  ${r?`<div class="card"><b>Suggested: ${PATHS[r[0]][0]}</b>${r[1]} <span class="muted"> (Demo)</span></div><p>Choose a path:</p>${pathCards()}`:''}</main>`,
-  ()=>{$('#q').value=S.context;
-    $('#rec').onclick=()=>{const v=$('#q').value.trim();if(!v)return $('#q').focus();go({context:v,suggest:recommend(v)})};
-    $('#back').onclick=()=>go({screen:'start'});
-    on('button.card',k=>go({screen:'setup',path:k}))}];
-},
-setup(){
-  return[`<main><h1>New case · ${PATHS[S.path][0]}</h1>
-  <label for="n">Case name</label><input id="n" maxlength="60">
-  <label for="c">Organisation or function (optional)</label><textarea id="c" rows="3" maxlength="1000"></textarea>
-  <div class="row"><button class="primary" id="ok">Start</button><button id="back">Back</button></div></main>`,
-  ()=>{$('#n').value=S.name;$('#c').value=S.context;
-    $('#ok').onclick=()=>go({screen:'shell',name:$('#n').value.trim()||'My case',context:$('#c').value.trim(),view:'discovery'});
-    $('#back').onclick=()=>go({screen:'start'})}];
-},
-shell(){
-  const i=ACTIVE.findIndex(m=>m[0]===S.view), p=PATHS[S.path];
-  let body,after=()=>{};
-  if(i===0){[body,after]=discovery();body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div>`+body}
-  else if(i>-1){const m=ACTIVE[i];
-    body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><p class="muted">Step ${i+1} of 5</p>
-    <h1>${m[1]}</h1>    ${i===1&&S.brief&&S.brief.accepted?'<p>✓ Discovery Brief accepted</p>':''}<p class="muted">Coming soon</p>`;
-  }else{const l=LOCKED[+S.view];
-    body=`<h1>🔒 ${l[0]}</h1><p class="muted">${l[1]} tier</p>`;}
-  return[`<div class="shell"><nav aria-label="Modules">
-    <h2>Light</h2>${ACTIVE.map(m=>`<button data-v="${m[0]}" ${S.view===m[0]?'aria-current="page"':''}>${m[1]}</button>`).join('')}
-    <h2>Future</h2>${LOCKED.map((l,n)=>`<button class="locked" data-v="${n}" ${S.view===String(n)?'aria-current="page"':''}>🔒 ${l[0]}</button>`).join('')}
-  </nav><main><button id="menu" aria-expanded="false">☰ Modules</button>
-    <p><b>${esc(S.name)}</b> · Path: ${p[0]} ${S.sample?`· <b>${p[0]} data · Fictional</b>`:''}</p>
-    ${S.context?`<p class="muted">${esc(S.context)}</p>`:''}
-    <div class="row">${Object.keys(PATHS).filter(k=>k!==S.path).map(k=>`<button class="switch" data-v="${k}">Switch to ${PATHS[k][0]}</button>`).join('')}</div>
-    ${body}</main></div>`,
-  ()=>{after();on('nav button',v=>go({view:v}));
-    on('.switch',k=>{if(confirm(`Switch to ${PATHS[k][0]}? Your information is kept.`))go({path:k,q:0})});
-    $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))}];
-}};
-
-function render(){
-  const[html,wire]=S.info?infoPage():(screens[S.screen]||screens.start)();
-  $('#app').innerHTML=html;wire();
-  $('#reset').hidden=S.screen==='start';
-}
-$('#info').onclick=()=>go({info:true});
-$('#reset').onclick=()=>{if(confirm('Reset the session? This clears your work in this tab.'))go(fresh())};
-render();
+$('#info').onclick=()=>show('info');
+show('start');
 </script>
 </body>
 </html>

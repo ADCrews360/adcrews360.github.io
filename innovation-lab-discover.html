@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation Lab Discover | ADCREWS360</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ADCREWS360 theme, from the site's styles.css */
+:root{--bg:#041522;--panel:#061c2c;--panel2:#082238;--teal:#36e0c5;--teal-soft:#63d9c7;--text:#f5f8fb;--muted:#b7c8d5;--line:rgba(25,205,189,.45)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "DM Sans",Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,rgba(10,80,104,.28),transparent 55%),var(--bg) fixed;color:var(--text)}
+header{background:linear-gradient(90deg,#061725,#03111e);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header a{color:var(--teal)}header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 14px}
+button.primary{background:linear-gradient(110deg,#3be8ce,#49d9c4);border-color:var(--teal);color:#05212a;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:24px 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:linear-gradient(145deg,rgba(7,35,53,.94),rgba(3,22,36,.96));border:1.5px solid var(--line);border-radius:17px;padding:18px;text-align:left}
+button.card:hover{border-color:var(--teal)}
+.card b{display:block;font-size:1.15rem;margin-bottom:4px}
+.muted{color:var(--muted)}
+.notice{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:10px 14px;margin:16px 0}
+input,textarea{font:inherit;background:var(--panel2);color:var(--text);width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:4px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 60px)}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:12px}
+nav button{display:block;width:100%;text-align:left;border:0;margin:2px 0;padding:8px 10px}
+nav button[aria-current]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--teal);font-weight:600}
+nav button.locked{color:var(--muted)}
+nav h2{font-size:.75rem;text-transform:uppercase;color:var(--muted);margin:12px 10px 4px}
+.steps{display:flex;gap:4px;margin-bottom:4px}.steps i{height:6px;flex:1;background:var(--line);border-radius:3px}.steps i.on{background:var(--teal)}
+#menu{display:none}
+@media(max-width:760px){.shell{display:block}nav{display:none;border-right:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:inline-block}}
+h1,h2,.card b,header strong{font-family:Manrope,Arial,sans-serif}
+h1 em{font-style:normal;color:var(--teal-soft)}
+header strong span,nav h2,.card b{color:var(--teal)}
+.sample b{color:var(--text)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#03111e;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;text-align:center;padding:6px 10px}
+body{padding-bottom:52px}
+.select{color:var(--teal);font-weight:700;letter-spacing:.14em;margin:0 0 10px}
+header a.home{color:var(--text);text-decoration:none}
+header a.home:hover{text-decoration:underline}
+select{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px}
+.item{margin:10px 0;padding:12px}.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.head b{font-size:1rem;margin:0;flex:1}.item textarea{margin-bottom:0}
+.inline{display:flex;gap:6px;align-items:center}.flag{color:#ffd166;font-weight:700}details{margin:6px 0}summary{cursor:pointer}input[type=checkbox]{width:auto;margin:0}
+@media print{header,nav,footer,.noprint,#menu,.steps,.switch{display:none!important}.shell{display:block}body{background:#fff;color:#000;padding:0}.card{background:#fff;color:#000;border-color:#999;break-inside:avoid}h1,h2,.card b,.muted{color:#000}}
+dialog{background:var(--panel);color:var(--text);border:1.5px solid var(--teal);border-radius:14px;max-width:min(360px,92vw);padding:18px}dialog::backdrop{background:rgba(0,0,0,.6)}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}.card div>b{display:block;font-size:.95rem}
+@media print{th,td{border-color:#999}}
+</style>
+</head>
+<body>
+<header>
+  <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · <a class="home" href="innovation-lab.html">Innovation Lab</a></strong><span>Demo</span><span class="sp"></span>
+  <a href="app-suite.html">App suite</a>
+  <button id="info">ⓘ Info</button>
+  <button id="reset" hidden>Reset</button>
+</header>
+<div id="app"></div>
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button class="primary" id="dlgYes">OK</button><button id="dlgNo">Cancel</button></div></dialog>
+<footer>Prototype only. Do not enter confidential, personal, regulated, or commercially sensitive client information.</footer>
+<noscript><p style="padding:20px">This app needs JavaScript.</p></noscript>
+<script>
+const KEY='innovationLab.discover.v1';
+const PATHS={DISCOVER:['Discover']};
+const SAMPLES=[
+  {name:'Harborline Field Services',path:'DISCOVER',context:'A fictional field-service business that knows service delivery needs improvement: scheduling varies, visits repeat and customer feedback is uneven.'}
+];
+const ACTIVE=[
+  ['discovery','Business Discovery','A short interview about your business, ending in an editable Discovery Brief.']
+];
+const LOCKED=[];
+let S=load();
+function load(){try{return Object.assign(fresh(),JSON.parse(sessionStorage.getItem(KEY)))}catch(e){return fresh()}}
+function fresh(){return{screen:'start',path:'DISCOVER',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{}}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function go(change){Object.assign(S,change);save();render()}
+/* In-page pop-up: browser confirm()/alert() are blocked in some previews */
+function ask(message,yes){
+  const d=$('#dlg');$('#dlgText').textContent=message;$('#dlgNo').hidden=!yes;
+  $('#dlgYes').onclick=()=>{d.close();if(yes)yes()};$('#dlgNo').onclick=()=>d.close();d.showModal();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const on=(s,f)=>document.querySelectorAll(s).forEach(el=>el.onclick=()=>f(el.dataset.v));
+function infoPage(){
+  const list=a=>'<ul>'+a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')+'</ul>';
+  return[`<main><button id="close">← Back</button><h1>Discover</h1><p>A known business area, but not yet what needs to change.</p>
+  <h2>Modules</h2>${list(ACTIVE.map(m=>[m[1],m[2]]))}
+  ${LOCKED.length?'<h2>Future modules</h2>'+list(LOCKED.map(l=>[l[0]+' ('+l[1]+')',l[2]])):''}
+  <h2>Your data</h2><p>Work stays in this browser tab. A refresh keeps it. Closing the tab or choosing Reset removes it.</p>
+  <h2>Demo</h2><p>No live AI yet. Questions and suggestions are pre-written. Samples are fictional.</p></main>`,
+  ()=>{$('#close').onclick=()=>go({info:false})}];
+}
+/* ---- Business Discovery (slice 2) ---- */
+const BASE={
+ DISCOVER:['Which area do you want to look at, and what does it do?','What is this area trying to achieve?','What prompted you to look now?','Who is affected, and what is the impact?','What is in or out of scope? Any limits?']
+};
+/* Demo stand-ins for AI output, per path */
+const DEMO={
+ DISCOVER:{more:['Where does the work break down today?','How is performance measured?','Which systems or handoffs are involved?'],themes:'Process consistency; scheduling and handoffs; performance visibility',caps:'Operations Management; Quality Management; Customer Service',alt:'The cause may sit upstream of this area. Check handoffs into it.',next:'Gather one or two measures of current performance.'}
+};
+const SAMPLE_ANSWERS=[
+ [['A field-service team that installs and repairs equipment.','Reliable, first-time service visits.','Scheduling varies, visits repeat and feedback is uneven.','Customers, technicians and dispatchers; repeat visits add cost.','Field operations only; same headcount.'],['Handoffs between dispatch and technicians.','Repeat visits are counted monthly, but not by cause.','Scheduling software and phone calls.']]
+];
+const STATUS={UNREVIEWED:'Unreviewed',CONFIRMED:'Confirmed',NEEDS_INVESTIGATION:'Needs investigation',REJECTED:'Rejected'};
+const SOURCE={USER_INPUT:'Your input',TEMPLATE_DATA:'Fictional data',AI_SUGGESTION:'Demo suggestion',AI_INFERENCE:'Demo inference'};
+
+const questions=()=>BASE[S.path].map((q,n)=>['b'+n,q]).concat(DEMO[S.path].more.map((q,n)=>[S.path+n,q]));
+function sampleAnswers(n,path){
+  const a={};SAMPLE_ANSWERS[n][0].forEach((v,i)=>a['b'+i]=v);SAMPLE_ANSWERS[n][1].forEach((v,i)=>a[path+i]=v);return a;
+}
+function buildBrief(){
+  const a=k=>(S.a[k]||'').trim(), mine=S.sample?'TEMPLATE_DATA':'USER_INPUT', d=DEMO[S.path];
+  const item=(label,text,source)=>({label,text,source,status:'UNREVIEWED'});
+  const extra=d.more.map((q,n)=>a(S.path+n)).filter(Boolean).join('\n');
+  const gaps=questions().filter(q=>!a(q[0])).map(q=>q[1]).join('\n');
+  const records=[];
+  if(a('b2'))records.push({kind:'Problem',text:a('b2'),source:'AI_INFERENCE',status:'UNREVIEWED'});
+  if(a('b3'))records.push({kind:'Observation',text:a('b3'),source:'AI_INFERENCE',status:'UNREVIEWED'});
+  return{accepted:false,records,items:[
+    item('Business context',a('b0'),mine),item('Desired outcome',a('b1'),mine),item('Current concern',a('b2'),mine),
+    item('Scope and constraints',a('b4'),mine),item('Impact and stakeholders',a('b3'),mine),item('Evidence and detail',extra,mine),
+    item('Key challenges',[a('b2'),a(S.path+(S.path==='SOLVE'?2:0))].filter(Boolean).join('\n'),mine),item('Opportunity themes',d.themes,'AI_SUGGESTION'),item('Relevant capabilities',d.caps,'AI_SUGGESTION'),
+    item('Gaps',gaps,'AI_INFERENCE'),item('Assumptions','Answers reflect current conditions and are not yet verified.','AI_INFERENCE'),
+    item('Another view',d.alt,'AI_SUGGESTION'),item('Next step',d.next+'','AI_SUGGESTION')
+  ]};
+}
+const statusSelect=(x,id)=>`<select data-status="${id}" aria-label="Status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select>`;
+const entry=(title,x,id)=>`<div class="card item"><div class="head"><b>${title}</b><span class="muted">${SOURCE[x.source]}</span>${statusSelect(x,id)}</div><textarea data-text="${id}" rows="2" maxlength="2000" aria-label="${title}">${esc(x.text)}</textarea></div>`;
+
+function discovery(){
+  if(S.brief){
+    const b=S.brief;
+    const html=`<h1>Discovery Brief</h1><p class="muted">${b.accepted?'Accepted':'Draft'}</p>
+      ${b.items.map((x,n)=>entry(x.label,x,'items.'+n)).join('')}
+      <h2>Problems and observations</h2>${b.records.map((x,n)=>entry(x.kind,x,'records.'+n)).join('')}
+      <div class="row"><button data-add="Problem">+ Problem</button><button data-add="Observation">+ Observation</button></div>
+      <div class="row"><button class="primary" id="accept">Accept brief</button><button id="edit">Edit answers</button></div>`;
+    return[html,()=>{
+      const find=id=>{const[g,n]=id.split('.');return b[g][+n]};
+      document.querySelectorAll('[data-text]').forEach(el=>el.oninput=()=>{find(el.dataset.text).text=el.value;save()});
+      document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{find(el.dataset.status).status=el.value;save()});
+      document.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{b.records.push({kind:el.dataset.add,text:'',source:'USER_INPUT',status:'UNREVIEWED'});go({})});
+      $('#accept').onclick=()=>{b.accepted=true;go({});scrollTo(0,0)};
+      $('#edit').onclick=()=>ask('Edit answers? Your brief edits will be lost.',()=>go({brief:null,check:null,q:0}));
+    }];
+  }
+  const qs=questions(), n=Math.min(S.q,qs.length-1), [id,text]=qs[n];
+  const finish=()=>{go({brief:buildBrief()});scrollTo(0,0)};
+  const next=()=>n===qs.length-1?finish():go({q:n+1});
+  const html=`<p class="muted">${n<5?`Question ${n+1} of 5`:`Follow-up ${n-4} of ${qs.length-5}`}${S.sample?' · Sample answer filled in':''}</p>
+    <h2><label for="ans">${text}</label></h2><textarea id="ans" rows="4" maxlength="1000">${esc(S.a[id]||'')}</textarea>
+    <div class="row"><button class="primary" id="next">${n===qs.length-1?'Create brief':'Next'}</button>${n?'<button id="prev">Back</button>':''}<button id="skip">Don't know</button>${n>=5?'<button id="done">Finish now</button>':''}</div>`;
+  return['<h1>Business Discovery</h1>'+html,()=>{
+    $('#ans').oninput=()=>{S.a[id]=$('#ans').value;save()};
+    $('#next').onclick=()=>$('#ans').value.trim()?next():$('#ans').focus();
+    $('#skip').onclick=()=>{delete S.a[id];next()};
+    if($('#prev'))$('#prev').onclick=()=>go({q:n-1});
+    if($('#done'))$('#done').onclick=finish;
+  }];
+}
+
+const startSample=()=>go({...fresh(),screen:'shell',name:SAMPLES[0].name,context:SAMPLES[0].context,sample:true,a:sampleAnswers(0,'DISCOVER')});
+const screens={
+start(){
+  return[`<main><h1>Discover</h1><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Discover data · Fictional</button></div></main>`,
+  ()=>{$('#new').onclick=()=>go({...fresh(),screen:'setup'});$('#demo').onclick=startSample}];
+},
+setup(){
+  return[`<main><h1>New case</h1>
+  <label for="n">Case name</label><input id="n" maxlength="60">
+  <label for="c">Organisation or function (optional)</label><textarea id="c" rows="3" maxlength="1000"></textarea>
+  <div class="row"><button class="primary" id="ok">Start</button><button id="back">Back</button></div></main>`,
+  ()=>{$('#ok').onclick=()=>go({screen:'shell',name:$('#n').value.trim()||'My case',context:$('#c').value.trim(),view:'discovery'});
+    $('#back').onclick=()=>go({screen:'start'})}];
+},
+shell(){
+  const i=ACTIVE.findIndex(m=>m[0]===S.view), p=PATHS[S.path];
+  let body,after=()=>{};
+  if(i===0){[body,after]=discovery();body=body}
+  return[`<div class="shell"><nav aria-label="Modules">
+    <h2>Modules (Light)</h2>${ACTIVE.map(m=>`<button data-v="${m[0]}" ${S.view===m[0]?'aria-current="page"':''}>${m[1]}</button>`).join('')}
+  </nav><main><button id="menu" aria-expanded="false">☰ Modules</button>
+    <p><b>${esc(S.name)}</b> · Discover ${S.sample?`· <b>${PATHS[(SAMPLES.find(x=>x.name===S.name)||S).path][0]} data · Fictional</b>`:''}</p>
+    ${S.context?`<p class="muted">${esc(S.context)}</p>`:''}
+    ${body}</main></div>`,
+  ()=>{after();on('nav button',v=>go({view:v,results:false}));
+    $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))}];
+}};
+
+function render(){
+  const[html,wire]=S.info?infoPage():(screens[S.screen]||screens.start)();
+  $('#app').innerHTML=html;wire();
+  $('#reset').hidden=S.screen==='start';
+}
+$('#info').onclick=()=>go({info:true});
+$('#reset').onclick=()=>ask('Reset? This clears your work.',()=>{go(fresh());scrollTo(0,0)});
+if(/[?&]sample/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}startSample()}else render();
+</script>
+</body>
+</html>

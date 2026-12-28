@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation Lab Solve | ADCREWS360</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ADCREWS360 theme, from the site's styles.css */
+:root{--bg:#041522;--panel:#061c2c;--panel2:#082238;--teal:#36e0c5;--teal-soft:#63d9c7;--text:#f5f8fb;--muted:#b7c8d5;--line:rgba(25,205,189,.45)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "DM Sans",Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,rgba(10,80,104,.28),transparent 55%),var(--bg) fixed;color:var(--text)}
+header{background:linear-gradient(90deg,#061725,#03111e);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header a{color:var(--teal)}header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 14px}
+button.primary{background:linear-gradient(110deg,#3be8ce,#49d9c4);border-color:var(--teal);color:#05212a;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:24px 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:linear-gradient(145deg,rgba(7,35,53,.94),rgba(3,22,36,.96));border:1.5px solid var(--line);border-radius:17px;padding:18px;text-align:left}
+button.card:hover{border-color:var(--teal)}
+.card b{display:block;font-size:1.15rem;margin-bottom:4px}
+.muted{color:var(--muted)}
+.notice{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:10px 14px;margin:16px 0}
+input,textarea{font:inherit;background:var(--panel2);color:var(--text);width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:4px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 60px)}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:12px}
+nav button{display:block;width:100%;text-align:left;border:0;margin:2px 0;padding:8px 10px}
+nav button[aria-current]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--teal);font-weight:600}
+nav button.locked{color:var(--muted)}
+nav h2{font-size:.75rem;text-transform:uppercase;color:var(--muted);margin:12px 10px 4px}
+.steps{display:flex;gap:4px;margin-bottom:4px}.steps i{height:6px;flex:1;background:var(--line);border-radius:3px}.steps i.on{background:var(--teal)}
+#menu{display:none}
+@media(max-width:760px){.shell{display:block}nav{display:none;border-right:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:inline-block}}
+h1,h2,.card b,header strong{font-family:Manrope,Arial,sans-serif}
+h1 em{font-style:normal;color:var(--teal-soft)}
+header strong span,nav h2,.card b{color:var(--teal)}
+.sample b{color:var(--text)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#03111e;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;text-align:center;padding:6px 10px}
+body{padding-bottom:52px}
+.select{color:var(--teal);font-weight:700;letter-spacing:.14em;margin:0 0 10px}
+header a.home{color:var(--text);text-decoration:none}
+header a.home:hover{text-decoration:underline}
+select{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px}
+.item{margin:10px 0;padding:12px}.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.head b{font-size:1rem;margin:0;flex:1}.item textarea{margin-bottom:0}
+.inline{display:flex;gap:6px;align-items:center}.flag{color:#ffd166;font-weight:700}details{margin:6px 0}summary{cursor:pointer}input[type=checkbox]{width:auto;margin:0}
+@media print{header,nav,footer,.noprint,#menu,.steps,.switch{display:none!important}.shell{display:block}body{background:#fff;color:#000;padding:0}.card{background:#fff;color:#000;border-color:#999;break-inside:avoid}h1,h2,.card b,.muted{color:#000}}
+dialog{background:var(--panel);color:var(--text);border:1.5px solid var(--teal);border-radius:14px;max-width:min(360px,92vw);padding:18px}dialog::backdrop{background:rgba(0,0,0,.6)}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}.card div>b{display:block;font-size:.95rem}
+@media print{th,td{border-color:#999}}
+</style>
+</head>
+<body>
+<header>
+  <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · <a class="home" href="innovation-lab.html">Innovation Lab</a></strong><span>Demo</span><span class="sp"></span>
+  <a href="app-suite.html">App suite</a>
+  <button id="info">ⓘ Info</button>
+  <button id="reset" hidden>Reset</button>
+</header>
+<div id="app"></div>
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button class="primary" id="dlgYes">OK</button><button id="dlgNo">Cancel</button></div></dialog>
+<footer>Prototype only. Do not enter confidential, personal, regulated, or commercially sensitive client information.</footer>
+<noscript><p style="padding:20px">This app needs JavaScript.</p></noscript>
+<script>
+const KEY='innovationLab.solve.v1';
+const PATHS={SOLVE:['Solve']};
+const SAMPLES=[
+  {name:'SummitWorks Projects',path:'SOLVE',context:'A fictional project services company whose margins often fall below forecast. Cost visibility is late and project reporting is inconsistent.'}
+];
+const ACTIVE=[
+  ['discovery','Business Discovery','A short interview about your business, ending in an editable Discovery Brief.'],
+  ['capability','Capability Intelligence','Find the business capabilities that matter most.'],
+  ['assessment','Business Assessment','Rate importance, maturity and performance.'],
+  ['ideation','Innovation & Ideation','Generate and sort response ideas.'],
+  ['opportunity','Opportunity Management','Compare and prioritise opportunities.']
+];
+const LOCKED=[
+  ['Strategic Alignment','Advanced','Link opportunities to strategic goals.'],
+  ['Problem Analysis','Advanced','Deeper root-cause and dependency analysis.'],
+  ['Process & Value Stream Analysis','Enterprise','See how work and value flow end to end.'],
+  ['Operating Model Analysis','Enterprise','Examine how the organisation is set up to deliver.'],
+  ['Value Assessment','Advanced','Financial value and scenario analysis.'],
+  ['Recommendations','Advanced','Fuller recommendations and roadmaps.'],
+  ['Executive Reporting','Enterprise','Executive-ready reports and presentations.']
+];
+
+let S=load();
+function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
+function fresh(){return{screen:'start',path:'SOLVE',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function go(change){Object.assign(S,change);save();render()}
+/* In-page pop-up: browser confirm()/alert() are blocked in some previews */
+function ask(message,yes){
+  const d=$('#dlg');$('#dlgText').textContent=message;$('#dlgNo').hidden=!yes;
+  $('#dlgYes').onclick=()=>{d.close();if(yes)yes()};$('#dlgNo').onclick=()=>d.close();d.showModal();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const on=(s,f)=>document.querySelectorAll(s).forEach(el=>el.onclick=()=>f(el.dataset.v));
+function infoPage(){
+  const list=a=>'<ul>'+a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')+'</ul>';
+  return[`<main><button id="close">← Back</button><h1>Solve</h1><p>A defined business problem. Test it, then find the right fix.</p>
+  <h2>Modules</h2>${list(ACTIVE.map(m=>[m[1],m[2]]))}
+  ${LOCKED.length?'<h2>Future modules</h2>'+list(LOCKED.map(l=>[l[0]+' ('+l[1]+')',l[2]])):''}
+  <h2>Your data</h2><p>Your case saves automatically in this browser, on this computer. Reset erases it. Clearing browser data also removes it. On a shared computer, choose Reset when you finish.</p>
+  <h2>Demo</h2><p>No live AI yet. Questions and suggestions are pre-written. Samples are fictional.</p></main>`,
+  ()=>{$('#close').onclick=()=>go({info:false})}];
+}
+/* ---- Business Discovery (slice 2) ---- */
+const BASE={
+ SOLVE:['Where is the problem? Describe the business or team.','What result do you need?','What is the problem, and what are the symptoms?','Who is affected, and what does it cost?','What is in or out of scope? Any limits?']
+};
+/* Demo stand-ins for AI output, per path */
+const DEMO={
+ SOLVE:{more:['Which outcome matters most, and how will you measure it?','When did it start, and how often does it happen?','What is the effect on cost, time, quality or customers?','What do you think needs to be done?','What must the business be able to do to fix it?','Which processes, systems or handoffs are involved?','What evidence do you have?','What limits or dependencies apply?','What has already been tried?','Who or what else might be affected?'],themes:'Early warning; better data; clearer ownership',caps:'Project/Program Management; Financial Planning & Analysis; Cost Management',alt:'What looks like the problem may be a symptom. Test the root cause first.',next:'Confirm the evidence before choosing a solution.'}
+};
+const SAMPLE_ANSWERS=[
+ [['A project services company delivering client projects.','Margins that match forecast.','Margins often fall below forecast.','Project managers and finance; profit is lower than planned.','Current projects; keep the existing finance system.'],['Project margin against forecast.','Over the past year, on many projects.','Lower profit and rework on forecasts.','Buy new project software to get better cost reports.','Track and act on project costs early.','Time entry, spreadsheets and the finance system.','Late cost reports and margin comparisons.','No new finance system; limited manager time.','Monthly spreadsheet reviews.','Estimating and sales may be affected.']]
+];
+const STATUS={UNREVIEWED:'Unreviewed',CONFIRMED:'Confirmed',NEEDS_INVESTIGATION:'Needs investigation',REJECTED:'Rejected'};
+const SOURCE={USER_INPUT:'Your input',TEMPLATE_DATA:'Fictional data',AI_SUGGESTION:'Demo suggestion',AI_INFERENCE:'Demo inference'};
+
+const questions=()=>BASE[S.path].map((q,n)=>['b'+n,q]).concat(DEMO[S.path].more.map((q,n)=>[S.path+n,q]));
+function sampleAnswers(n,path){
+  const a={};SAMPLE_ANSWERS[n][0].forEach((v,i)=>a['b'+i]=v);SAMPLE_ANSWERS[n][1].forEach((v,i)=>a[path+i]=v);return a;
+}
+function buildBrief(){
+  const a=k=>(S.a[k]||'').trim(), mine=S.sample?'TEMPLATE_DATA':'USER_INPUT', d=DEMO[S.path];
+  const item=(label,text,source)=>({label,text,source,status:'UNREVIEWED'});
+  const extra=d.more.map((q,n)=>a(S.path+n)).filter(Boolean).join('\n');
+  const gaps=questions().filter(q=>!a(q[0])).map(q=>q[1]).join('\n');
+  const records=[];
+  if(a('b2'))records.push({kind:'Problem',text:a('b2'),source:'AI_INFERENCE',status:'UNREVIEWED'});
+  if(a('b3'))records.push({kind:'Observation',text:a('b3'),source:'AI_INFERENCE',status:'UNREVIEWED'});
+  return{accepted:false,records,items:[
+    item('Business context',a('b0'),mine),item('Desired outcome',a('b1'),mine),item('Current concern',a('b2'),mine),
+    item('Scope and constraints',a('b4'),mine),item('Impact and stakeholders',a('b3'),mine),item('Evidence and detail',extra,mine),
+    item('Key challenges',[a('b2'),a(S.path+(S.path==='SOLVE'?2:0))].filter(Boolean).join('\n'),mine),item('Opportunity themes',d.themes,'AI_SUGGESTION'),item('Relevant capabilities',d.caps,'AI_SUGGESTION'),
+    item('Gaps',gaps,'AI_INFERENCE'),item('Assumptions','Answers reflect current conditions and are not yet verified.','AI_INFERENCE'),
+    item('Another view',d.alt,'AI_SUGGESTION'),item('Next step',d.next+(S.path==='SOLVE'?' Then run the problem check.':' Then go to Capability Intelligence.'),'AI_SUGGESTION')
+  ]};
+}
+const statusSelect=(x,id)=>`<select data-status="${id}" aria-label="Status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select>`;
+const entry=(title,x,id)=>`<div class="card item"><div class="head"><b>${title}</b><span class="muted">${SOURCE[x.source]}</span>${statusSelect(x,id)}</div><textarea data-text="${id}" rows="2" maxlength="2000" aria-label="${title}">${esc(x.text)}</textarea></div>`;
+
+function discovery(){
+  if(S.brief&&S.stage==='check'&&S.path==='SOLVE')return checkPage();
+  if(S.brief){
+    const b=S.brief;
+    const html=`<h1>Discovery Brief</h1><p class="muted">${b.accepted?'Accepted':'Draft'}</p>
+      ${b.items.map((x,n)=>entry(x.label,x,'items.'+n)).join('')}
+      <h2>Problems and observations</h2>${b.records.map((x,n)=>entry(x.kind,x,'records.'+n)).join('')}
+      <div class="row"><button data-add="Problem">+ Problem</button><button data-add="Observation">+ Observation</button></div>
+      <div class="row"><button class="primary" id="accept">Accept brief</button><button id="edit">Edit answers</button></div>`;
+    return[html,()=>{
+      const find=id=>{const[g,n]=id.split('.');return b[g][+n]};
+      document.querySelectorAll('[data-text]').forEach(el=>el.oninput=()=>{find(el.dataset.text).text=el.value;save()});
+      document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{find(el.dataset.status).status=el.value;save()});
+      document.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{b.records.push({kind:el.dataset.add,text:'',source:'USER_INPUT',status:'UNREVIEWED'});go({})});
+      $('#accept').onclick=()=>{b.accepted=true;go(S.path==='SOLVE'?{stage:'check'}:{view:'capability'});scrollTo(0,0)};
+      $('#edit').onclick=()=>ask('Edit answers? Your brief edits will be lost.',()=>go({brief:null,check:null,q:0}));
+    }];
+  }
+  const qs=questions(), n=Math.min(S.q,qs.length-1), [id,text]=qs[n];
+  const finish=()=>{go({brief:buildBrief()});scrollTo(0,0)};
+  const next=()=>n===qs.length-1?finish():go({q:n+1});
+  const html=`<p class="muted">${n<5?`Question ${n+1} of 5`:`Follow-up ${n-4} of ${qs.length-5}`}${S.sample?' · Sample answer filled in':''}</p>
+    <h2><label for="ans">${text}</label></h2><textarea id="ans" rows="4" maxlength="1000">${esc(S.a[id]||'')}</textarea>
+    <div class="row"><button class="primary" id="next">${n===qs.length-1?'Create brief':'Next'}</button>${n?'<button id="prev">Back</button>':''}<button id="skip">Don't know</button>${n>=5?'<button id="done">Finish now</button>':''}</div>`;
+  return['<h1>Business Discovery</h1>'+html,()=>{
+    $('#ans').oninput=()=>{S.a[id]=$('#ans').value;save()};
+    $('#next').onclick=()=>$('#ans').value.trim()?next():$('#ans').focus();
+    $('#skip').onclick=()=>{delete S.a[id];next()};
+    if($('#prev'))$('#prev').onclick=()=>go({q:n-1});
+    if($('#done'))$('#done').onclick=finish;
+  }];
+}
+
+/* ---- Solve path modules (demo content) ---- */
+const LIBRARY={'Strategy & Governance':['Strategic Planning','Performance Management','Portfolio Governance'],'Customer & Market':['Customer Insight','Customer Relationship Management','Customer Service'],'Product & Service':['Product/Service Development','Product Management','Service Management'],'Sales & Marketing':['Sales Management','Marketing Management','Pricing & Commercial Management'],'Operations & Delivery':['Operations Management','Project/Program Management','Quality Management'],'Supply Chain':['Procurement','Supplier Management','Inventory & Logistics Management'],'Finance':['Financial Planning & Analysis','Accounting & Financial Control','Cost Management'],'People':['Workforce Planning','Talent Acquisition','Learning & Development'],'Technology & Data':['IT Service Management','Data Management','Analytics & Reporting'],'Risk & Compliance':['Enterprise Risk Management','Compliance Management','Business Continuity']};
+/* name, reason, confidence, validation question, sample ratings [importance, maturity, performance] */
+const PROPOSED=[
+ ['Project/Program Management','Margins are lost during delivery.','High','Are budgets tracked during each project?',[5,2,2]],
+ ['Cost Management','Cost visibility is late.','High','How soon are actual costs known?',[5,2,2]],
+ ['Financial Planning & Analysis','Actual margins differ from forecast.','Moderate','How are forecasts built and updated?',[4,3,2]],
+ ['Analytics & Reporting','Project reporting is inconsistent.','Moderate','Do managers see the same numbers?',[4,2,3]],
+ ['Pricing & Commercial Management','Weak estimates could look like poor delivery.','Low','Are estimates compared with actuals?',[3,3,3]]
+];
+/* title, description, category, capability, benefit, assumption */
+const IDEAS=[
+ ['Weekly margin review','Project managers review cost against forecast each week.','Process','Project/Program Management','Problems are seen earlier.','Cost data is available weekly.'],
+ ['Clear cost ownership','Name one owner for each project budget and change.','People','Cost Management','Faster action on overruns.','Managers have authority to act.'],
+ ['Standard project report','One shared report for cost, progress and margin.','Data & technology','Analytics & Reporting','One version of the numbers.','Teams use the same cost codes.'],
+ ['Estimate feedback loop','Compare estimates with actuals at project close.','Governance','Pricing & Commercial Management','Better future estimates.','Closed-project data is reliable.'],
+ ['Early overrun alerts','Software or AI flags projects drifting from forecast.','Automation / AI','Financial Planning & Analysis','Earlier warning.','Time and cost data are timely.']
+];
+const CRITERIA=['Strategic alignment','Potential value','Feasibility','Urgency','Confidence'];
+const CRITERIA_HELP=['Does it support your goals? (5 = strongly)','How much would it help? (5 = a lot)','Can you do it? (5 = easily)','How soon is it needed? (5 = now)','How strong is the evidence? (5 = very)'];
+const DEPTH={Quick:5,Medium:8,Deep:12}, DIMS=['Importance','Maturity','Performance'];
+const RATING_HELP={
+ Importance:['How important is it to your goals?',['Low','Modest','Material','High','Critical']],
+ Maturity:['How developed and consistent is it?',['Ad hoc','Developing','Defined','Managed','Optimized']],
+ Performance:['How well does it deliver?',['Poor','Below expectations','Meets expectations','Strong','Excellent']]
+};
+const anchors=d=>RATING_HELP[d][1].map((t,n)=>[n+1,(n+1)+' · '+t]);
+
+const opts=(list,v,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(x=>{const[val,text]=Array.isArray(x)?x:[x,x];return`<option value="${val}" ${String(v)===String(val)?'selected':''}>${text}</option>`}).join('');
+const field=(label,key,v,list,blank)=>`<label class="inline">${label} <select data-k="${key}">${opts(list,v,blank)}</select></label>`;
+const box=(label,key,v)=>`<label>${label}<textarea data-k="${key}" rows="2" maxlength="1000">${esc(v||'')}</textarea></label>`;
+/* writes a field back to S using a path such as "ideas.0.title" */
+function bindFields(rerender){
+  document.querySelectorAll('[data-k]').forEach(el=>{el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{
+    const keys=el.dataset.k.split('|'), last=keys.pop(); let o=S; keys.forEach(k=>o=o[k]=o[k]||{}); o[last]=el.value; save(); if(rerender&&el.tagName==='SELECT')go({});
+  }});
+}
+const goView=(view,extra)=>{go({view,results:false,...extra});scrollTo(0,0)};
+const need=(text,view,label)=>[`<p>${text}</p><button class="primary" id="need">${label}</button>`,()=>{$('#need').onclick=()=>goView(view)}];
+const accepted=()=>(S.caps||[]).filter(c=>c.status==='ACCEPTED');
+
+function capabilityPage(){
+  if(!S.caps)S.caps=PROPOSED.map(p=>({name:p[0],reason:p[1],confidence:p[2],check:p[3],source:'AI_SUGGESTION',status:'PROPOSED'}));
+  const have=S.caps.map(c=>c.name);
+  const html=`${S.caps.map((c,n)=>`<div class="card item"><div class="head"><b>${c.name}</b><span class="muted">${c.source==='USER_INPUT'?'Added by you':'Demo suggestion · '+c.confidence+' confidence'}</span></div>
+    ${box('Why it matters','caps|'+n+'|reason',c.reason)}${c.check?`<div class="muted">Check: ${c.check}</div>`:''}
+    <div class="row"><button data-set="${n}" data-to="ACCEPTED" class="${c.status==='ACCEPTED'?'primary':''}" aria-pressed="${c.status==='ACCEPTED'}">Accept</button><button data-set="${n}" data-to="REJECTED" class="${c.status==='REJECTED'?'primary':''}" aria-pressed="${c.status==='REJECTED'}">Reject</button></div></div>`).join('')}
+    <label>Add from library<select id="add"><option value="">Choose a capability</option>${Object.entries(LIBRARY).map(([d,l])=>`<optgroup label="${d}">${l.filter(x=>!have.includes(x)).map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${meceBlock()}<div class="row"><button class="primary" id="nextm">Assess ${accepted().length} accepted</button></div>`;
+  return[html,()=>{
+    bindFields(true);
+    document.querySelectorAll('[data-set]').forEach(el=>el.onclick=()=>{S.caps[+el.dataset.set].status=el.dataset.to;go({})});
+    $('#add').onchange=()=>{if($('#add').value){S.caps.push({name:$('#add').value,source:'USER_INPUT',status:'ACCEPTED'});go({})}};
+    $('#nextm').onclick=()=>accepted().length?goView('assessment'):ask('Accept at least one capability first.');
+  }];
+}
+
+const rating=name=>S.ratings[name]||{};
+const isGap=r=>+r.Importance>=4&&[r.Maturity,r.Performance].some(v=>v&&+v<=2);
+function assessmentPage(){
+  if(!accepted().length)return need('Accept capabilities first.','capability','Go to capabilities');
+  const list=accepted().slice(0,DEPTH[S.depth]);
+  const html=`<div class="row">${Object.keys(DEPTH).map(d=>`<button data-depth="${d}" class="${S.depth===d?'primary':''}">${d}: up to ${DEPTH[d]}, ${{Quick:'3–5',Medium:'7–10',Deep:'25–30'}[d]} min</button>`).join('')}</div>
+    ${S.sample?'<button id="fill">Use sample ratings</button>':''}
+    ${list.map(c=>{const r=rating(c.name),k='ratings|'+c.name+'|';return`<div class="card item"><div class="head"><b>${c.name}</b>${isGap(r)?`<span class="flag">Potential priority gap${r.dismissed?' (dismissed)':''}</span><button data-gap="${c.name}">${r.dismissed?'Restore':'Dismiss'}</button>`:''}</div>
+      ${DIMS.map(d=>`<div class="ask"><span>${RATING_HELP[d][0]}</span>${field(d,k+d,r[d],anchors(d),'Not assessed')}</div>`).join('')}<div class="row">${field('Confidence',k+'confidence',r.confidence,['Low','Moderate','High'],'—')}</div>${box('Why / evidence',k+'why',r.why)}</div>`}).join('')}
+    ${assessSummary(list)}
+    <div class="row"><button class="primary" id="nextm">Go to ideas</button></div>`;
+  return[html,()=>{
+    bindFields(true);
+    document.querySelectorAll('[data-depth]').forEach(el=>el.onclick=()=>go({depth:el.dataset.depth}));
+    document.querySelectorAll('[data-gap]').forEach(el=>el.onclick=()=>{const r=S.ratings[el.dataset.gap];r.dismissed=!r.dismissed;go({})});
+    if($('#fill'))$('#fill').onclick=()=>{list.forEach(c=>{const p=PROPOSED.find(x=>x[0]===c.name);if(p)S.ratings[c.name]={Importance:p[4][0],Maturity:p[4][1],Performance:p[4][2],confidence:'Moderate',why:'Fictional sample rating: '+p[1]}});go({})};
+    $('#nextm').onclick=()=>goView('ideation');
+  }];
+}
+
+const newIdea=x=>({title:x[0],description:x[1],category:x[2],capability:x[3],benefit:x[4],assumption:x[5],source:'AI_SUGGESTION',status:'NEW',cause:{'Weekly margin review':'Process','Clear cost ownership':'Governance','Standard project report':'Data','Estimate feedback loop':'External','Early overrun alerts':'Technology'}[x[0]],confidence:'Moderate'});
+const IDEA_QUESTIONS=[
+ ['challenge','What challenge should the ideas solve?','Margins often fall below forecast.'],
+ ['first','What should improve first?','Earlier sight of cost overruns.'],
+ ['avoid','What is off the table?','Replacing the finance system.'],
+ ['adopt','Who has to use the change?','Project managers and finance.']
+];
+function ideationPage(){
+  if(!S.ideas)S.ideas=IDEAS.map(newIdea);
+  const shown=S.ideas.map((x,n)=>[x,n]).filter(([x])=>!['DISCARDED','MERGED'].includes(x.status));
+  const current=S.brief&&S.brief.items.find(x=>x.label==='Current concern');
+  const asks=`<div class="card item">${IDEA_QUESTIONS.map(q=>box(q[1],'idea|'+q[0],(S.idea||{})[q[0]]??(S.sample?q[2]:q[0]==='challenge'&&current?current.text:''))).join('')}</div><h2>Ideas</h2>`;
+  const miss=uncovered();
+  const html=asks+(miss.length?`<div class="notice"><b>Not yet covered:</b> ${miss.join(', ')}</div>`:'')+shown.map(([x,n])=>`<div class="card item"><div class="head"><input type="checkbox" class="pick" value="${n}" aria-label="Select to combine"><b>${esc(x.title)||'New idea'}</b><span class="muted">${x.category} · ${x.status==='PROMOTED'?'Promoted':x.status==='KEPT'?'Kept':x.source==='USER_INPUT'?'Yours':'Demo suggestion'}</span></div>
+     <details ${x.title?'':'open'}><summary>${esc(x.description)||'Details'}</summary>
+     ${box('Title','ideas|'+n+'|title',x.title)}${box('Description','ideas|'+n+'|description',x.description)}${box('Expected benefit','ideas|'+n+'|benefit',x.benefit)}${box('Assumptions, limits, dependencies','ideas|'+n+'|assumption',x.assumption)}
+     <div class="row">${field('Cause','ideas|'+n+'|cause',x.cause,CAUSES.map(c=>c[0]),'Not linked')}${field('Capability','ideas|'+n+'|capability',x.capability,[...new Set([x.capability,...accepted().map(c=>c.name)].filter(Boolean))],'Not linked')}${field('Confidence','ideas|'+n+'|confidence',x.confidence,['Low','Moderate','High'],'—')}</div></details>
+     <div class="muted">Addresses: ${esc(x.cause||'no cause yet')} · ${esc(x.capability||'no capability')}</div>
+     <div class="row">${x.status==='PROMOTED'?'':`<button data-idea="${n}" data-to="KEPT">Keep</button><button data-idea="${n}" data-to="DISCARDED">Discard</button><button class="primary" data-promote="${n}">Promote</button>`}</div></div>`).join('')
+    +`<div class="row"><button id="combine">Combine selected</button><button id="addidea">+ Idea</button><button class="primary" id="nextm">Opportunities (${S.opps.length})</button></div>`;
+  return[html,()=>{
+    bindFields(true);
+    document.querySelectorAll('[data-idea]').forEach(el=>el.onclick=()=>{S.ideas[+el.dataset.idea].status=el.dataset.to;go({})});
+    document.querySelectorAll('[data-promote]').forEach(el=>el.onclick=()=>{const n=+el.dataset.promote,x=S.ideas[n];if(!x.title.trim())return ask('Add a title first.');
+      x.status='PROMOTED';S.opps.push({idea:n,title:x.title,description:x.description,capability:x.capability,cause:x.cause,outcome:x.benefit,assumptions:x.assumption,who:answer('b3'),status:'DRAFT',scores:{},...(S.sample?{scores:{'Strategic alignment':4,'Potential value':4,'Feasibility':4,'Urgency':4,'Confidence':3},risk:'Moderate',priority:'Medium',why:'Fictional sample scoring. Worth testing, but the evidence is limited.',next:'Trial it on a few projects.'}:{})});go({})});
+    $('#combine').onclick=()=>{const picked=[...document.querySelectorAll('.pick:checked')].map(el=>S.ideas[+el.value]).filter(x=>x.status!=='PROMOTED');
+      if(picked.length<2)return ask('Tick two or more ideas that are not yet promoted.');
+      picked.forEach(x=>x.status='MERGED');const join=k=>[...new Set(picked.map(x=>x[k]).filter(Boolean))].join(' + ');
+      S.ideas.push({title:join('title'),description:join('description'),category:join('category'),capability:join('capability'),cause:join('cause'),benefit:join('benefit'),assumption:join('assumption'),source:'USER_INPUT',status:'KEPT'});go({})};
+    $('#addidea').onclick=()=>{S.ideas.push({title:'',description:'',category:'Your idea',capability:'',benefit:'',assumption:'',source:'USER_INPUT',status:'NEW'});go({})};
+    $('#nextm').onclick=()=>goView('opportunity');
+  }];
+}
+
+const problems=()=>((S.brief&&S.brief.records)||[]).filter(r=>r.status!=='REJECTED'&&r.text).map(r=>r.kind+': '+r.text);
+function opportunityPage(){
+  if(S.results)return reviewPage();
+  if(!S.opps.length)return need('Promote an idea first.','ideation','Go to ideas');
+  const links=problems();
+  const table=S.opps.length>1?`<h2>Compare</h2><div class="scroll"><table><tr><th>Opportunity</th>${CRITERIA.map(c=>`<th>${c}</th>`).join('')}<th>Risk</th><th>Priority</th></tr>${S.opps.map(o=>`<tr><td>${esc(o.title)}</td>${CRITERIA.map(c=>`<td>${o.scores[c]||'—'}</td>`).join('')}<td>${o.risk||'—'}</td><td>${o.priority||'—'}</td></tr>`).join('')}</table></div>`:'';
+  const html=table+S.opps.map((o,n)=>{const k='opps|'+n+'|';return`<div class="card item"><div class="head"><b>${esc(o.title)}</b>${field('Status',k+'status',o.status,['DRAFT','UNDER_REVIEW','PRIORITIZED','DEFERRED','REJECTED'])}</div>
+    <div>${esc(o.description)}</div><details><summary>Links</summary><div class="muted">Cause: ${esc(o.cause||'None')}<br>Capability: ${esc(o.capability||'None')}<br>${links.map(esc).join('<br>')||'No problems linked'}</div></details>
+    ${CRITERIA.map((c,m)=>`<div class="ask"><span>${CRITERIA_HELP[m]}</span>${field(c,k+'scores|'+c,o.scores[c],[1,2,3,4,5],'—')}</div>`).join('')}
+    <div class="row">${field('Risk',k+'risk',o.risk,['Low','Moderate','High'],'—')}${field('Priority',k+'priority',o.priority,['High','Medium','Low'],'—')}</div>
+    ${box('Expected outcome',k+'outcome',o.outcome)}${box('Who is affected',k+'who',o.who)}${box('Assumptions and dependencies',k+'assumptions',o.assumptions)}${box('Why this risk level',k+'riskWhy',o.riskWhy)}${box('Reason and trade-offs',k+'why',o.why)}${box('Next step',k+'next',o.next)}</div>`}).join('')
+    +`<div class="row"><button class="primary" id="res">Review and execute</button></div>`;
+  return[html,()=>{bindFields(true);$('#res').onclick=()=>{go({results:true});scrollTo(0,0)}}];
+}
+const SOLVE_PAGES={capability:capabilityPage,assessment:assessmentPage,ideation:ideationPage,opportunity:opportunityPage};
+
+/* ---- Solve: problem check, MECE and summaries ---- */
+/* cause area, question, capabilities that cover it, sample evidence, sample verdict */
+const CAUSES=[
+ ['People','Do people have the skills and time?',['Workforce Planning','Learning & Development'],'Manager time is limited.','Possible'],
+ ['Process','Is the way of working clear and followed?',['Project/Program Management','Operations Management'],'Reviews are only monthly.','Likely'],
+ ['Data','Is the information timely and accurate?',['Analytics & Reporting','Cost Management','Data Management'],'Cost reports arrive late.','Likely'],
+ ['Technology','Do systems support the work?',['IT Service Management','Data Management'],'Spreadsheets sit outside the finance system.','Possible'],
+ ['Governance','Is someone clearly accountable?',['Portfolio Governance','Performance Management','Cost Management'],'Finance sees the shortfall after delivery.','Likely'],
+ ['External','Are clients, suppliers or the market driving it?',['Pricing & Commercial Management','Supplier Management','Customer Relationship Management'],'Estimating has not been checked.','Not checked']
+];
+const OVERLAPS=[['Cost Management','Financial Planning & Analysis'],['Analytics & Reporting','Data Management'],['Project/Program Management','Portfolio Governance']];
+const VERDICTS=['Not checked','Likely','Possible','Ruled out'];
+const answer=k=>(S.a[k]||'').trim();
+function initCheck(){
+  if(S.check)return;
+  S.check={statement:answer('b2'),belief:answer('SOLVE3'),disprove:S.sample?'Projects with weekly cost reviews still miss margin.':'',
+    verdict:S.sample?'Partly supported':'Not known yet',revised:S.sample?'Project cost problems are seen too late to protect margin.':'',other:'',causes:{}};
+  CAUSES.forEach(c=>S.check.causes[c[0]]={evidence:S.sample?c[3]:'',verdict:S.sample?c[4]:'Not checked'});
+  save();
+}
+const causeState=k=>S.check?S.check.causes[k].verdict:'Not checked';
+function checkPage(){
+  initCheck(); const c=S.check;
+  const html=`<h1>Problem check</h1>
+    <div class="card item">${box('Problem as stated','check|statement',c.statement)}${box('What you think needs doing','check|belief',c.belief)}${box('What would prove that wrong?','check|disprove',c.disprove)}</div>
+    <h2>Possible causes (MECE)</h2>
+    ${CAUSES.map(x=>`<div class="card item"><div class="head"><b>${x[0]}</b>${field('Verdict','check|causes|'+x[0]+'|verdict',c.causes[x[0]].verdict,VERDICTS)}</div>${box(x[1]+' Evidence:','check|causes|'+x[0]+'|evidence',c.causes[x[0]].evidence)}</div>`).join('')}
+    <div class="card item">${box('Any cause that does not fit above?','check|other',c.other)}</div>
+    <h2>Is it the right fix?</h2>
+    <div class="card item">${field('Your proposed fix is','check|verdict',c.verdict,['Supported','Partly supported','Not supported','Not known yet'])}${box('Revised problem statement','check|revised',c.revised)}</div>
+    <div class="row"><button class="primary" id="nextm">Go to capabilities</button><button id="backb">Back to brief</button></div>`;
+  return[html,()=>{bindFields();$('#nextm').onclick=()=>goView('capability');$('#backb').onclick=()=>{go({stage:''});scrollTo(0,0)}}];
+}
+function meceFlags(){
+  const names=accepted().map(c=>c.name), out=[];
+  OVERLAPS.forEach(p=>{if(p.every(x=>names.includes(x)))out.push({id:'o-'+p[0],type:'Possible overlap',text:p.join(' and ')+'. Are the boundaries clear?'})});
+  if(S.check)CAUSES.forEach(c=>{if(['Likely','Possible'].includes(causeState(c[0]))&&!c[2].some(x=>names.includes(x)))
+    out.push({id:'g-'+c[0],type:'Possible gap',text:`${c[0]} is a ${causeState(c[0]).toLowerCase()} cause with no capability. Consider ${c[2][0]}.`})});
+  return out.map(f=>({...f,state:S.flags[f.id]||'Open'}));
+}
+const meceBlock=()=>{const f=meceFlags();return`<h2>MECE check</h2>${f.map(x=>`<div class="notice"><b>${x.type}:</b> ${x.text} ${field('Review','flags|'+x.id,x.state,['Open','Accepted','Dismissed'])}</div>`).join('')||'<p class="muted">No flags in the current scope. This does not prove it is complete.</p>'}`};
+function assessSummary(list){
+  const names=f=>list.filter(c=>f(rating(c.name))).map(c=>c.name).join(', ')||'None';
+  return`<h2>Summary</h2><div class="card item"><div><b>Strengths</b>${names(r=>+r.Performance>=4)}</div><div><b>Priority gaps</b>${names(r=>isGap(r)&&!r.dismissed)}</div><div><b>Not fully assessed</b>${names(r=>DIMS.some(d=>!r[d]))}</div><div><b>Missing evidence</b>${names(r=>!(r.why||'').trim())}</div></div>`;
+}
+function uncovered(){
+  if(!S.check)return[];
+  const covered=(S.ideas||[]).filter(i=>!['DISCARDED','MERGED'].includes(i.status)).map(i=>i.cause).join(' ');
+  return CAUSES.map(c=>c[0]).filter(k=>causeState(k)==='Likely'&&!covered.includes(k));
+}
+function reviewPage(){
+  const c=S.check||{}, rank={High:0,Medium:1,Low:2,'':3};
+  const list=S.opps.filter(o=>!['REJECTED','DEFERRED'].includes(o.status)).sort((a,b)=>rank[a.priority||'']-rank[b.priority||'']);
+  const open=[];
+  const skipped=questions().filter(q=>!answer(q[0])).length; if(skipped)open.push(`${skipped} interview questions unanswered`);
+  if(!S.check)open.push('Problem check not done');
+  else CAUSES.forEach(x=>{if(causeState(x[0])==='Not checked')open.push(x[0]+' cause not checked')});
+  accepted().forEach(x=>{if(DIMS.some(d=>!rating(x.name)[d]))open.push(x.name+' not fully rated')});
+  meceFlags().filter(f=>f.state==='Open').forEach(f=>open.push(f.type+': '+f.text));
+  uncovered().forEach(k=>open.push('No idea addresses the '+k+' cause'));
+  list.forEach(o=>{if(!o.priority)open.push(o.title+': no priority')});
+  const html=`<h2>${esc(S.name)}</h2>${S.sample?'<p><b>Fictional sample data</b></p>':''}
+    <h2>Problem</h2><div class="card item"><div><b>As stated</b>${esc(c.statement||answer('b2')||'Not recorded')}</div><div><b>Proposed fix: ${esc(c.verdict||'Not checked')}</b>${esc(c.belief||'Not recorded')}</div><div><b>Revised</b>${esc(c.revised||'Not recorded')}</div></div>
+    <h2>Causes</h2><p>${CAUSES.map(x=>x[0]+': '+causeState(x[0])).join(' · ')}</p>
+    <h2>Capabilities</h2><div class="scroll"><table><tr><th>Capability</th>${DIMS.map(d=>`<th>${d}</th>`).join('')}</tr>${accepted().map(x=>`<tr><td>${x.name}</td>${DIMS.map(d=>`<td>${rating(x.name)[d]||'—'}</td>`).join('')}</tr>`).join('')}</table></div>
+    <h2>Shortlist</h2>${list.map(o=>`<div class="card item"><b>${esc(o.title)}</b><div>Priority: ${o.priority||'Not set'} · Risk: ${o.risk||'Not set'}</div><div class="muted">${CRITERIA.map(k=>k+': '+(o.scores[k]||'—')).join(' · ')}</div>${o.outcome?`<div>Outcome: ${esc(o.outcome)}</div>`:''}${o.why?`<div>Trade-offs: ${esc(o.why)}</div>`:''}${o.next?`<div>Next: ${esc(o.next)}</div>`:''}</div>`).join('')||'<p>No opportunities yet.</p>'}
+    <h2>Still open</h2>${open.length?'<ul>'+open.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>Nothing flagged.</p>'}
+    <p class="muted">Ratings and verdicts are judgements, not verified evidence.</p>
+    <div class="row noprint"><button class="primary" type="button">Execute</button><button id="print">Print</button><button id="backo">Back</button></div>`;
+  return[html,()=>{$('#print').onclick=()=>print();$('#backo').onclick=()=>{go({results:false});scrollTo(0,0)}}];
+}
+
+const startSample=()=>go({...fresh(),screen:'shell',name:SAMPLES[0].name,context:SAMPLES[0].context,sample:true,a:sampleAnswers(0,'SOLVE')});
+const screens={
+start(){
+  return[`<main><h1>Solve</h1><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
+  ()=>{$('#new').onclick=()=>go({...fresh(),screen:'setup'});$('#demo').onclick=startSample}];
+},
+setup(){
+  return[`<main><h1>New case</h1>
+  <label for="n">Case name</label><input id="n" maxlength="60">
+  <label for="c">Organisation or function (optional)</label><textarea id="c" rows="3" maxlength="1000"></textarea>
+  <div class="row"><button class="primary" id="ok">Start</button><button id="back">Back</button></div></main>`,
+  ()=>{$('#ok').onclick=()=>go({screen:'shell',name:$('#n').value.trim()||'My case',context:$('#c').value.trim(),view:'discovery'});
+    $('#back').onclick=()=>go({screen:'start'})}];
+},
+shell(){
+  const i=ACTIVE.findIndex(m=>m[0]===S.view), p=PATHS[S.path];
+  let body,after=()=>{};
+  if(i===0){[body,after]=discovery();body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div>`+body}
+  else if(i>-1&&S.path==='SOLVE'){const m=ACTIVE[i];const[h,w]=SOLVE_PAGES[m[0]]();after=w;
+    body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><h1>${S.results&&i===4?'Review':m[1]}</h1>${S.sample||i===4&&S.results?'':'<p class="muted">Demo suggestions are based on a project-margin example.</p>'}`+h}
+  else if(i>-1){const m=ACTIVE[i];
+    body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><p class="muted">Step ${i+1} of 5</p>
+    <h1>${m[1]}</h1>    ${i===1&&S.brief&&S.brief.accepted?'<p>✓ Discovery Brief accepted</p>':''}<p class="muted">Coming soon</p>`;
+  }else{const l=LOCKED[+S.view];
+    body=`<h1>🔒 ${l[0]}</h1><p class="muted">${l[1]} tier</p>`;}
+  return[`<div class="shell"><nav aria-label="Modules">
+    <h2>Modules (Light)</h2>${ACTIVE.map(m=>`<button data-v="${m[0]}" ${S.view===m[0]?'aria-current="page"':''}>${m[1]}</button>`).join('')}
+    <h2>Future</h2>${LOCKED.map((l,n)=>`<button class="locked" data-v="${n}" ${S.view===String(n)?'aria-current="page"':''}>🔒 ${l[0]}</button>`).join('')}
+  </nav><main><button id="menu" aria-expanded="false">☰ Modules</button>
+    <p><b>${esc(S.name)}</b> · Solve ${S.sample?`· <b>${PATHS[(SAMPLES.find(x=>x.name===S.name)||S).path][0]} data · Fictional</b>`:''}</p>
+    ${S.context?`<p class="muted">${esc(S.context)}</p>`:''}
+    ${body}</main></div>`,
+  ()=>{after();on('nav button',v=>go({view:v,results:false}));
+    $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))}];
+}};
+
+function render(){
+  const[html,wire]=S.info?infoPage():(screens[S.screen]||screens.start)();
+  $('#app').innerHTML=html;wire();
+  $('#reset').hidden=S.screen==='start';
+}
+$('#info').onclick=()=>go({info:true});
+$('#reset').onclick=()=>ask('Reset? This erases your saved case.',()=>{go(fresh());scrollTo(0,0)});
+if(/[?&]sample/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}if(S.screen==='shell'&&!S.sample){render();ask('Replace your saved case with the sample?',startSample)}else startSample()}else render();
+</script>
+</body>
+</html>
