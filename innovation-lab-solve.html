@@ -50,12 +50,33 @@ dialog{background:var(--panel);color:var(--text);border:1.5px solid var(--teal);
 .ask{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}.card div>b{display:block;font-size:.95rem}
 @media print{th,td{border-color:#999}}
+/* Steady layout: header, module list and content box stay put while you move between modules */
+.shell{grid-template-columns:270px minmax(0,1fr)}
+.shell main{width:100%;max-width:1000px;margin:0;padding:16px 24px}
+nav button[aria-current]{font-weight:400}
+@media screen and (min-width:761px){
+  body:has(.shell){height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:31px;overflow:hidden}
+  body:has(.shell) #app{flex:1;min-height:0}
+  .shell{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .shell nav{overflow-y:auto}
+  .shell main{display:flex;flex-direction:column;min-height:0}
+  .shell main>p{margin:0 0 6px}
+  .panel{flex:1;min-height:0;overflow-y:scroll;border:1.5px solid var(--line);border-radius:17px;padding:4px 20px 20px;margin-top:6px;background:rgba(6,28,44,.45)}
+}
+/* Interview: the answer box and buttons sit in the same spot on every question */
+.qtext{min-height:2.8em;line-height:1.4;margin:8px 0}
+#next{min-width:130px}
+button.off{visibility:hidden}
+#ans{height:130px;resize:none}
+@media(max-width:760px){.qtext{min-height:5.6em}}
+button:disabled{cursor:not-allowed;opacity:.55}
 </style>
 </head>
 <body>
 <header>
   <strong><a class="home" href="https://adcrews360.github.io/">ADCREWS<span>360</span></a> · <a class="home" href="innovation-lab.html">Innovation Lab</a></strong><span>Demo</span><span class="sp"></span>
   <a href="app-suite.html">App suite</a>
+  <button id="ai">✨ Enable AI</button>
   <button id="info">ⓘ Info</button>
   <button id="reset" hidden>Reset</button>
 </header>
@@ -87,7 +108,7 @@ const LOCKED=[
 ];
 
 let S=load();
-function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
+function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)),{depth:'Quick'})}catch(e){return fresh()}}
 function fresh(){return{screen:'start',path:'SOLVE',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function go(change){Object.assign(S,change);save();render()}
@@ -99,14 +120,23 @@ function ask(message,yes){
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 const on=(s,f)=>document.querySelectorAll(s).forEach(el=>el.onclick=()=>f(el.dataset.v));
+function allQuestions(){
+  const list=a=>'<ol>'+a.map(q=>`<li>${q}</li>`).join('')+'</ol>';
+  return`<h2>Main questions (always asked)</h2>${list(BASE.SOLVE)}
+  <h2>Follow-ups always asked</h2>${list(BANK.slice(0,2).map(q=>q[1]))}
+  <h2>Follow-ups picked by topic</h2>${list(BANK.slice(2).filter(q=>q[2]).map(q=>q[1]+' <span class="muted">('+q[0]+')</span>'))}
+  <h2>General follow-ups, to fill places left</h2>${list(BANK.slice(2).filter(q=>!q[2]).map(q=>q[1]))}
+  <p class="muted">Quick asks the 5 main questions and up to 5 follow-ups.</p>`;
+}
 function infoPage(){
   const list=a=>'<ul>'+a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')+'</ul>';
   return[`<main><button id="close">← Back</button><h1>Solve</h1><p>A defined business problem. Test it, then find the right fix.</p>
+  <h2>Questions</h2><button id="allq" aria-expanded="${!!S.allq}">${S.allq?'Hide questions':'Show all possible questions'}</button>${S.allq?allQuestions():''}
   <h2>Modules</h2>${list(ACTIVE.map(m=>[m[1],m[2]]))}
   ${LOCKED.length?'<h2>Future modules</h2>'+list(LOCKED.map(l=>[l[0]+' ('+l[1]+')',l[2]])):''}
   <h2>Your data</h2><p>Your case saves automatically in this browser, on this computer. Reset erases it. Clearing browser data also removes it. On a shared computer, choose Reset when you finish.</p>
-  <h2>Demo</h2><p>No live AI yet. Questions and suggestions are pre-written. Samples are fictional.</p></main>`,
-  ()=>{$('#close').onclick=()=>go({info:false})}];
+  <h2>Demo</h2><p>No live AI yet. Follow-up questions are picked automatically from a question bank, based on your answers. Suggestions are pre-written. Samples are fictional.</p></main>`,
+  ()=>{$('#close').onclick=()=>go({info:false,allq:false});$('#allq').onclick=()=>go({allq:!S.allq})}];
 }
 /* ---- Business Discovery (slice 2) ---- */
 const BASE={
@@ -122,14 +152,52 @@ const SAMPLE_ANSWERS=[
 const STATUS={UNREVIEWED:'Unreviewed',CONFIRMED:'Confirmed',NEEDS_INVESTIGATION:'Needs investigation',REJECTED:'Rejected'};
 const SOURCE={USER_INPUT:'Your input',TEMPLATE_DATA:'Fictional data',AI_SUGGESTION:'Demo suggestion',AI_INFERENCE:'Demo inference'};
 
-const questions=()=>BASE[S.path].map((q,n)=>['b'+n,q]).concat(DEMO[S.path].more.map((q,n)=>[S.path+n,q]));
+/* ---- Follow-up question bank ----
+   [id, question, topic words (null = general), skip if already covered, sample answer]
+   Add or edit questions here. */
+const BANK=[
+ ['SOLVE3','What do you think needs to be done?',null,null,'Buy new project software to get better cost reports.'],
+ ['SOLVE6','What evidence do you have?',null,null,'Late cost reports and margin comparisons.'],
+ /* picked when the main answers mention the topic */
+ ['cost','How soon after money is spent do you see the actual cost?',/cost|margin|profit|budget|spend|expens/i,null,'Usually at month end, sometimes later.'],
+ ['forecast','How are forecasts or estimates built, and are they compared with actuals?',/forecast|estimat|plan(s|ning)?\b/i,null,'Estimates are built in spreadsheets and rarely compared at close.'],
+ ['system','Which system or spreadsheet do people actually rely on?',/system|software|tool|spreadsheet|data|report/i,null,'Project managers keep their own spreadsheets.'],
+ ['owner','Who owns this today, and can they act on it?',/manager|team|staff|owner|people/i,null,'Project managers, but budgets are reviewed by finance.'],
+ ['delay','Where does the work wait the longest?',/late\b|delay|slow|backlog|wait|deadline/i,null,'Waiting for time entry and finance close.'],
+ ['quality','Where are errors found, and how late?',/error|quality|rework|defect|mistake/i,null,'At invoicing or project close.'],
+ ['customer','What are customers telling you, and how do you know?',/customer|complain|churn|retention/i,null,'No formal feedback yet.'],
+ ['skills','Do people have the time and skills to do this? Where is it short?',/skill|training|turnover|hiring|capacity|workload|short.?staff/i,null,'Manager time is limited.'],
+ ['supplier','Which suppliers or stock issues contribute?',/supplier|vendor|inventory|stock|procure/i,null,'Subcontractor bills arrive late.'],
+ ['market','Has demand, pricing or the sales process changed?',/sales|revenue|growth|market|pric|demand/i,null,'Pricing has not been reviewed recently.'],
+ ['risk','What rule or risk is at stake?',/risk|audit|compliance|regulat|legal|safety/i,null,'No regulatory issue known.'],
+ /* general, used to fill the remaining places */
+ ['SOLVE0','Which outcome matters most, and how will you measure it?',null,/measur|target|kpi|\d ?%/i,'Project margin against forecast.'],
+ ['SOLVE8','What has already been tried?',null,/tried|attempted|pilot/i,'Monthly spreadsheet reviews.'],
+ ['SOLVE1','When did it start, and how often does it happen?',null,/since|started|every (day|week|month)|daily|weekly|monthly/i,'Over the past year, on many projects.'],
+ ['SOLVE2','What is the effect on cost, time, quality or customers?',null,null,'Lower profit and rework on forecasts.'],
+ ['SOLVE5','Which processes, systems or handoffs are involved?',null,null,'Time entry, spreadsheets and the finance system.'],
+ ['SOLVE4','What must the business be able to do to fix it?',null,null,'Track and act on project costs early.'],
+ ['SOLVE9','Who or what else might be affected?',null,null,'Estimating and sales may be affected.']
+];
+const FOLLOW_UPS={Quick:5};
+/* Placeholder for live AI. Connect it later: return up to 5 [id, question] pairs. */
+const AI={connected:false,followUps(answers){return[]}};
+function pickFollowUps(){
+  const text=[0,1,2,3,4].map(n=>S.a['b'+n]||'').join(' ');
+  const must=BANK.slice(0,2);
+  const topics=BANK.filter(q=>q[2]&&q[2].test(text));
+  const general=BANK.slice(2).filter(q=>!q[2]&&!(q[3]&&q[3].test(text)));
+  return must.concat(topics,general).slice(0,FOLLOW_UPS[S.depth]||5);
+}
+const followUps=()=>pickFollowUps().map(q=>[q[0],q[1]]).concat(AI.connected?AI.followUps(S.a):[]);
+const questions=()=>BASE[S.path].map((q,n)=>['b'+n,q]).concat(followUps());
 function sampleAnswers(n,path){
-  const a={};SAMPLE_ANSWERS[n][0].forEach((v,i)=>a['b'+i]=v);SAMPLE_ANSWERS[n][1].forEach((v,i)=>a[path+i]=v);return a;
+  const a={};SAMPLE_ANSWERS[n][0].forEach((v,i)=>a['b'+i]=v);BANK.forEach(q=>a[q[0]]=q[4]);return a;
 }
 function buildBrief(){
   const a=k=>(S.a[k]||'').trim(), mine=S.sample?'TEMPLATE_DATA':'USER_INPUT', d=DEMO[S.path];
   const item=(label,text,source)=>({label,text,source,status:'UNREVIEWED'});
-  const extra=d.more.map((q,n)=>a(S.path+n)).filter(Boolean).join('\n');
+  const extra=followUps().map(q=>a(q[0])).filter(Boolean).join('\n');
   const gaps=questions().filter(q=>!a(q[0])).map(q=>q[1]).join('\n');
   const records=[];
   if(a('b2'))records.push({kind:'Problem',text:a('b2'),source:'AI_INFERENCE',status:'UNREVIEWED'});
@@ -163,15 +231,15 @@ function discovery(){
       $('#edit').onclick=()=>ask('Edit answers? Your brief edits will be lost.',()=>go({brief:null,check:null,q:0}));
     }];
   }
-  const qs=questions(), n=Math.min(S.q,qs.length-1), [id,text]=qs[n];
+  const qs=questions(), missing=[0,1,2,3,4].find(i=>!answer('b'+i)), n=Math.min(S.q,qs.length-1,missing??qs.length-1), [id,text]=qs[n];
   const finish=()=>{go({brief:buildBrief()});scrollTo(0,0)};
   const next=()=>n===qs.length-1?finish():go({q:n+1});
   const html=`<p class="muted">${n<5?`Question ${n+1} of 5`:`Follow-up ${n-4} of ${qs.length-5}`}${S.sample?' · Sample answer filled in':''}</p>
-    <h2><label for="ans">${text}</label></h2><textarea id="ans" rows="4" maxlength="1000">${esc(S.a[id]||'')}</textarea>
-    <div class="row"><button class="primary" id="next">${n===qs.length-1?'Create brief':'Next'}</button>${n?'<button id="prev">Back</button>':''}<button id="skip">Don't know</button>${n>=5?'<button id="done">Finish now</button>':''}</div>`;
+    <h2 class="qtext"><label for="ans">${text}</label></h2><textarea id="ans" rows="4" maxlength="1000">${esc(S.a[id]||'')}</textarea>
+    <div class="row"><button class="primary" id="next">${n===qs.length-1?'Create brief':'Next'}</button><button id="skip" class="${n<5?'off':''}">Don't know</button><button id="prev" class="${n?'':'off'}">Back</button><button id="done" class="${n>=5?'':'off'}">Finish now</button></div>`;
   return['<h1>Business Discovery</h1>'+html,()=>{
     $('#ans').oninput=()=>{S.a[id]=$('#ans').value;save()};
-    $('#next').onclick=()=>$('#ans').value.trim()?next():$('#ans').focus();
+    $('#next').onclick=()=>{if($('#ans').value.trim())return next();$('#ans').placeholder='Please answer to continue.';$('#ans').focus()};
     $('#skip').onclick=()=>{delete S.a[id];next()};
     if($('#prev'))$('#prev').onclick=()=>go({q:n-1});
     if($('#done'))$('#done').onclick=finish;
@@ -240,7 +308,7 @@ const isGap=r=>+r.Importance>=4&&[r.Maturity,r.Performance].some(v=>v&&+v<=2);
 function assessmentPage(){
   if(!accepted().length)return need('Accept capabilities first.','capability','Go to capabilities');
   const list=accepted().slice(0,DEPTH[S.depth]);
-  const html=`<div class="row">${Object.keys(DEPTH).map(d=>`<button data-depth="${d}" class="${S.depth===d?'primary':''}">${d}: up to ${DEPTH[d]}, ${{Quick:'3–5',Medium:'7–10',Deep:'25–30'}[d]} min</button>`).join('')}</div>
+  const html=`<p class="muted">Quick: up to ${DEPTH.Quick} capabilities. 🔒 Medium and Deep dive are locked.</p>
     ${S.sample?'<button id="fill">Use sample ratings</button>':''}
     ${list.map(c=>{const r=rating(c.name),k='ratings|'+c.name+'|';return`<div class="card item"><div class="head"><b>${c.name}</b>${isGap(r)?`<span class="flag">Potential priority gap${r.dismissed?' (dismissed)':''}</span><button data-gap="${c.name}">${r.dismissed?'Restore':'Dismiss'}</button>`:''}</div>
       ${DIMS.map(d=>`<div class="ask"><span>${RATING_HELP[d][0]}</span>${field(d,k+d,r[d],anchors(d),'Not assessed')}</div>`).join('')}<div class="row">${field('Confidence',k+'confidence',r.confidence,['Low','Moderate','High'],'—')}</div>${box('Why / evidence',k+'why',r.why)}</div>`}).join('')}
@@ -248,7 +316,6 @@ function assessmentPage(){
     <div class="row"><button class="primary" id="nextm">Go to ideas</button></div>`;
   return[html,()=>{
     bindFields(true);
-    document.querySelectorAll('[data-depth]').forEach(el=>el.onclick=()=>go({depth:el.dataset.depth}));
     document.querySelectorAll('[data-gap]').forEach(el=>el.onclick=()=>{const r=S.ratings[el.dataset.gap];r.dismissed=!r.dismissed;go({})});
     if($('#fill'))$('#fill').onclick=()=>{list.forEach(c=>{const p=PROPOSED.find(x=>x[0]===c.name);if(p)S.ratings[c.name]={Importance:p[4][0],Maturity:p[4][1],Performance:p[4][2],confidence:'Moderate',why:'Fictional sample rating: '+p[1]}});go({})};
     $('#nextm').onclick=()=>goView('ideation');
@@ -380,7 +447,7 @@ function reviewPage(){
 const startSample=()=>go({...fresh(),screen:'shell',name:SAMPLES[0].name,context:SAMPLES[0].context,sample:true,a:sampleAnswers(0,'SOLVE')});
 const screens={
 start(){
-  return[`<main><h1>Solve</h1><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
+  return[`<main><h1>Solve</h1><div class="row" role="group" aria-label="Depth"><button class="primary" aria-pressed="true">Quick</button><button disabled>🔒 Medium</button><button disabled>🔒 Deep dive</button></div><p class="muted">Quick: 5 main questions and up to 5 follow-ups.</p><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
   ()=>{$('#new').onclick=()=>go({...fresh(),screen:'setup'});$('#demo').onclick=startSample}];
 },
 setup(){
@@ -394,11 +461,11 @@ setup(){
 shell(){
   const i=ACTIVE.findIndex(m=>m[0]===S.view), p=PATHS[S.path];
   let body,after=()=>{};
-  if(i===0){[body,after]=discovery();body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div>`+body}
+  if(i===0){[body,after]=discovery()}
   else if(i>-1&&S.path==='SOLVE'){const m=ACTIVE[i];const[h,w]=SOLVE_PAGES[m[0]]();after=w;
-    body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><h1>${S.results&&i===4?'Review':m[1]}</h1>${S.sample||i===4&&S.results?'':'<p class="muted">Demo suggestions are based on a project-margin example.</p>'}`+h}
+    body=`<h1>${S.results&&i===4?'Review':m[1]}</h1>${S.sample||i===4&&S.results?'':'<p class="muted">Demo suggestions are based on a project-margin example.</p>'}`+h}
   else if(i>-1){const m=ACTIVE[i];
-    body=`<div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><p class="muted">Step ${i+1} of 5</p>
+    body=`<p class="muted">Step ${i+1} of 5</p>
     <h1>${m[1]}</h1>    ${i===1&&S.brief&&S.brief.accepted?'<p>✓ Discovery Brief accepted</p>':''}<p class="muted">Coming soon</p>`;
   }else{const l=LOCKED[+S.view];
     body=`<h1>🔒 ${l[0]}</h1><p class="muted">${l[1]} tier</p>`;}
@@ -408,16 +475,22 @@ shell(){
   </nav><main><button id="menu" aria-expanded="false">☰ Modules</button>
     <p><b>${esc(S.name)}</b> · Solve ${S.sample?`· <b>${PATHS[(SAMPLES.find(x=>x.name===S.name)||S).path][0]} data · Fictional</b>`:''}</p>
     ${S.context?`<p class="muted">${esc(S.context)}</p>`:''}
-    ${body}</main></div>`,
+    <div class="steps" aria-hidden="true">${ACTIVE.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div>
+    <div class="panel">${body}</div></main></div>`,
   ()=>{after();on('nav button',v=>go({view:v,results:false}));
     $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))}];
 }};
 
+let shown='';
 function render(){
+  const key=[S.screen,S.view,S.stage,S.results,S.q,!!S.brief,!!S.info].join('|');
+  const old=$('.panel'), top=old&&key===shown?old.scrollTop:0;shown=key;
   const[html,wire]=S.info?infoPage():(screens[S.screen]||screens.start)();
   $('#app').innerHTML=html;wire();
+  if($('.panel'))$('.panel').scrollTop=top;
   $('#reset').hidden=S.screen==='start';
 }
+$('#ai').onclick=()=>ask('AI is not connected yet. For now, follow-up questions are picked automatically from your answers.');
 $('#info').onclick=()=>go({info:true});
 $('#reset').onclick=()=>ask('Reset? This erases your saved case.',()=>{go(fresh());scrollTo(0,0)});
 if(/[?&]sample/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}if(S.screen==='shell'&&!S.sample){render();ask('Replace your saved case with the sample?',startSample)}else startSample()}else render();
