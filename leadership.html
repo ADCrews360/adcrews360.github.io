@@ -11,23 +11,49 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .coming-soon { min-height:calc(100vh - 80px); display:grid; place-items:center; padding:42px 22px; background:radial-gradient(ellipse at 50% 35%,rgba(10,80,104,.22),transparent 52%),linear-gradient(112deg,#041522 0%,#061b2a 52%,#031522 100%); }
-    .coming-card { width:min(880px,100%); padding:clamp(30px,6vw,72px); text-align:center; border:1.5px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(7,35,53,.96),rgba(3,22,36,.98)); box-shadow:0 0 32px rgba(25,205,189,.10),inset 0 1px 0 rgba(255,255,255,.04); }
-    .coming-kicker { color:var(--teal); font:800 13px/1.4 Manrope,sans-serif; letter-spacing:.18em; }
-    .coming-card h1 { margin:18px 0 14px; color:#f6f8fb; font:800 clamp(34px,6vw,62px)/1.08 Manrope,sans-serif; letter-spacing:-1.8px; }
-    .coming-card h1 em { color:var(--teal-soft); font-style:normal; }
-    .coming-tagline { max-width:660px; margin:0 auto; color:#edf4f8; font-size:clamp(16px,2vw,21px); line-height:1.5; }
-    .coming-description { max-width:650px; margin:20px auto 0; color:#b7c8d5; font-size:15px; line-height:1.7; }
-    .coming-rule { width:min(360px,80%); height:3px; margin:30px auto; background:linear-gradient(90deg,transparent,var(--teal),transparent); }
-    .coming-status { display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border:1px solid rgba(54,224,197,.55); border-radius:999px; color:#dffaf5; background:rgba(54,224,197,.07); font:700 12px Manrope,sans-serif; letter-spacing:.08em; }
-    .coming-status:before { content:""; width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal); }
-    .coming-home { margin-top:30px; }
-    @media(max-width:760px) { .coming-soon { min-height:calc(100vh - 70px); } }
+    /* Header: same as index.html, fixed at the top */
+    :root{--t:clamp(14px,1.05vw,17px)}
+    .site-header{gap:0;position:sticky;top:0;z-index:100}
+    .nav a,.brand-descriptor{font-size:var(--t)}
+    .brand-divider{display:block;height:36px;width:1px;flex:0 0 1px;background:#36e0c5;margin:0 18px 0 22px}
+    .button-glow{background:#041a29;color:#f5f8fb;border:2px solid #36e0c5;box-shadow:0 0 0 3px #041a29,0 0 0 4px rgba(54,224,197,.6),0 0 18px 4px rgba(54,224,197,.45);margin:0 4px}
+    .nav .nav-contact.button-glow{border:2px solid #36e0c5;font-weight:700}
+    .nav .nav-contact.button-glow:hover,.nav .nav-contact.button-glow:focus-visible{color:#fff;box-shadow:0 0 0 3px #041a29,0 0 0 4px #36e0c5,0 0 26px 7px rgba(54,224,197,.6)}
+    @media(max-width:1250px){.brand-divider{display:none}}
+    @media(max-width:1100px){
+      .menu-toggle{display:block}
+      .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 22px;background:#061b2a;border-bottom:1px solid rgba(34,213,201,.5);flex-direction:column;align-items:stretch;gap:16px}
+      .nav.open{display:flex}
+      .nav a{font-size:15px}
+      .nav .nav-contact{align-self:flex-start}
+    }
+    .nav a[aria-current="page"]{color:var(--teal)}
+
+    /* Page layout */
+    .page{max-width:1100px;margin:0 auto;padding:34px 22px 60px}
+    .kicker{color:var(--teal);font:800 13px/1.4 Manrope,sans-serif;letter-spacing:.18em;text-align:center}
+    .kicker a{color:inherit;text-decoration:none}.kicker a:hover{text-decoration:underline}
+    .page h1{margin:12px 0 8px;text-align:center;font:800 clamp(30px,4.4vw,46px)/1.12 Manrope,sans-serif;letter-spacing:-1px}
+    .page h1 em{color:var(--teal-soft);font-style:normal}
+    .lead{max-width:720px;margin:0 auto;text-align:center;color:var(--muted);font-size:clamp(16px,1.4vw,19px);line-height:1.6}
+    .rule{width:min(360px,80%);height:3px;margin:24px auto 30px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+    .page h2{margin:36px 0 14px;text-align:center;color:var(--teal);font:800 clamp(19px,1.53vw,24px)/1.2 Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .box{border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(145deg,rgba(7,35,53,.96),rgba(3,22,36,.98))}
+    .box h3{margin:0 0 8px;font:800 18px/1.3 Manrope,sans-serif;color:#f6f8fb}
+    .box p{margin:0;color:var(--muted);line-height:1.6}
+    .box ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:center}
+    .stats strong{display:block;color:var(--teal);font:800 34px/1.2 Manrope,sans-serif}
+    .stats span{color:var(--muted)}
+    .cta{text-align:center;margin-top:38px}
+    .cta .button{margin:4px 6px}
+    @media(min-width:760px){.cards.two{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="ADCREWS360 home">
+    <a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home">
       <span class="brand-mark">360</span>
       <span class="brand-identity" style="display:flex;flex-direction:column;line-height:1.08;white-space:nowrap">
         <span class="brand-name" style="color:var(--teal)">ANDREW CREWS</span>
@@ -38,23 +64,42 @@
     </a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="leadership.html" aria-current="page">Leadership</a>
-      <a href="impact.html">Impact</a>
       <a href="experience.html">Experience</a>
+      <a href="impact.html">Impact</a>
       <a href="capabilities.html">Capabilities</a>
-      <a class="nav-contact" href="contact.html">Contact</a>
+      <a href="leadership.html" aria-current="page">Leadership</a>
+      <a href="app-suite.html">App Suite</a>
+      <a class="nav-contact button-glow" href="contact.html">Let’s Connect</a>
     </nav>
   </header>
-  <main class="coming-soon">
-    <section class="coming-card" aria-labelledby="page-title">
-      <div class="coming-kicker">ADCREWS360 &nbsp; | &nbsp; LEADERSHIP</div>
-      <h1 id="page-title">Leadership Philosophy<br><em>Coming Soon.</em></h1>
-      <p class="coming-tagline">How I align people, priorities, and decisions around a clear business direction.</p>
-      <div class="coming-rule" aria-hidden="true"></div>
-      <p class="coming-description">This section will explore leadership principles, executive communication, organizational alignment, and the approach I use to move complex initiatives forward.</p>
-      <div style="margin-top:28px"><span class="coming-status">PAGE UNDER CONSTRUCTION</span></div>
-      <div class="coming-home"><a class="button button-primary" href="index.html">Return to Executive Overview</a></div>
-    </section>
+  <main class="page">
+    <div class="kicker"><a href="index.html">ADCREWS360</a> &nbsp;|&nbsp; LEADERSHIP</div>
+    <h1>Leadership <em>Philosophy</em></h1>
+    <p class="lead">Clear direction, shared ownership and results people can see.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <h2>What I believe</h2>
+    <div class="cards">
+      <article class="box"><h3>Start with the real problem</h3><p>I ask what is happening, who it affects and what evidence we have before choosing a solution.</p></article>
+      <article class="box"><h3>Clarity beats complexity</h3><p>People move faster when the goal, the priorities and the decision owner are plain.</p></article>
+      <article class="box"><h3>Own the outcome</h3><p>Every result needs a named owner with the authority to act on it.</p></article>
+      <article class="box"><h3>People make change work</h3><p>A good plan fails without the people who carry it out, so I bring them in early.</p></article>
+      <article class="box"><h3>Evidence over opinion</h3><p>Data informs the decision. Judgment and experience make it.</p></article>
+      <article class="box"><h3>Deliver value early</h3><p>Small, visible wins build trust and momentum for the larger change.</p></article>
+    </div>
+    <h2>How I lead change</h2>
+    <div class="cards two">
+      <article class="box"><h3>1. Listen and assess</h3><p>Understand the business, the pressure points and what has already been tried.</p></article>
+      <article class="box"><h3>2. Frame the decision</h3><p>Turn what we learn into clear choices, with trade-offs stated openly.</p></article>
+      <article class="box"><h3>3. Align the team</h3><p>Agree on priorities, roles and how success will be measured.</p></article>
+      <article class="box"><h3>4. Deliver and adjust</h3><p>Work from a roadmap, review progress often and change course when the facts change.</p></article>
+    </div>
+    <h2>How I communicate</h2>
+    <div class="cards">
+      <article class="box"><h3>With executives</h3><p>Lead with the decision needed, the value at stake and the risk.</p></article>
+      <article class="box"><h3>With teams</h3><p>Explain why the work matters, what changes and what support they will have.</p></article>
+      <article class="box"><h3>Across functions</h3><p>Use one set of facts and plain language, so groups solve the same problem.</p></article>
+    </div>
+    <div class="cta"><a class="button button-primary" href="contact.html">Let’s Connect</a><a class="button button-secondary" href="index.html">Executive Overview</a></div>
   </main>
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
@@ -63,10 +108,6 @@
       const open = nav.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(open));
     });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
   </script>
 </body>
 </html>
