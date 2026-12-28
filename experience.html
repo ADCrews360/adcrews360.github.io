@@ -14,7 +14,6 @@
     /* Header: same as index.html, fixed at the top */
     :root{--t:clamp(14px,1.05vw,17px)}
     .site-header{gap:0;position:sticky;top:0;z-index:100}
-    .nav a,.brand-descriptor{font-size:var(--t)}
     .brand-divider{display:block;height:36px;width:1px;flex:0 0 1px;background:#36e0c5;margin:0 18px 0 22px}
     .button-glow{background:#041a29;color:#f5f8fb;border:2px solid #36e0c5;box-shadow:0 0 0 3px #041a29,0 0 0 4px rgba(54,224,197,.6),0 0 18px 4px rgba(54,224,197,.45);margin:0 4px}
     .nav .nav-contact.button-glow{border:2px solid #36e0c5;font-weight:700}
@@ -27,7 +26,7 @@
       .nav a{font-size:15px}
       .nav .nav-contact{align-self:flex-start}
     }
-    .nav a[aria-current="page"]{color:var(--teal)}
+    .nav a,.brand-descriptor{font-size:var(--t)}
 
     /* Page layout */
     .page{max-width:1100px;margin:0 auto;padding:34px 22px 60px}
@@ -48,7 +47,19 @@
     .stats span{color:var(--muted)}
     .cta{text-align:center;margin-top:38px}
     .cta .button{margin:4px 6px}
-    .orgs strong{font-size:22px}
+    .stats strong{font-size:36px}
+    .role{margin-bottom:12px}.role summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;position:relative;padding-right:30px}
+    .role summary::-webkit-details-marker{display:none}
+    .role summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--teal);font:700 26px Manrope,sans-serif}
+    .role[open] summary::after{content:"–"}
+    .role h3{grid-column:1;grid-row:1;margin:0;font-size:21px}
+    .role .when{grid-column:2;grid-row:1;color:var(--teal);font-weight:700;white-space:nowrap}
+    .role .title,.role .head{grid-column:1/-1}.role .title{color:#f6f8fb}.role .head{color:var(--teal-soft);font-size:15px}
+    .role h4{margin:18px 0 0;font:800 16px/1.4 Manrope,sans-serif}.role h4 span{color:var(--teal);font-weight:600;white-space:nowrap;margin-left:8px}
+    .role ul{margin-top:10px}.role p.about{margin-top:12px;color:#dbe6ee}.role li{margin-bottom:6px}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.chips span{padding:8px 14px;border:1px solid rgba(54,224,197,.5);border-radius:999px;font-size:15px}
+    .all{display:block;margin:0 auto 14px;background:none;border:1px solid var(--line);border-radius:9px;color:var(--white);padding:8px 16px;cursor:pointer;font:600 14px "DM Sans",sans-serif}
+    @media(max-width:600px){.role summary{grid-template-columns:1fr}.role .when{grid-column:1;grid-row:auto}}
   </style>
 </head>
 <body>
@@ -74,18 +85,58 @@
   </header>
   <main class="page">
     <div class="kicker"><a href="index.html">ADCREWS360</a> &nbsp;|&nbsp; EXPERIENCE</div>
-    <h1>Executive <em>Summary</em></h1>
-    <p class="lead">Enterprise Strategy, Business Architecture &amp; Transformation Leader</p>
+    <h1>Professional <em>Experience</em></h1>
+    <p class="lead">Enterprise Strategy&nbsp; | &nbsp;Strategic Insights &amp; Performance&nbsp; | &nbsp;Innovation</p>
     <div class="rule" aria-hidden="true"></div>
-    <div class="box"><p>20+ years turning complex challenges into measurable business growth. I connect strategy, business architecture, analytics and delivery: assessing where value is, framing the decisions, aligning people and priorities, and seeing the work through to financial results.</p></div>
-    <h2>Selected results</h2>
-    <div class="stats box"><div><strong>$73M</strong><span>Gross profit impact from formulary optimization and data innovation</span></div><div><strong>$48M</strong><span>Gross profit growth from NDC expansion</span></div><div><strong>$27M</strong><span>Incremental profit from distribution analytics</span></div><div><strong>$25M</strong><span>Gross profit from a market insights platform</span></div><div><strong>$21M</strong><span>Gross profit through pricing insights</span></div><div><strong>$12M</strong><span>Strategic cost savings from SCM optimization</span></div><div><strong>96%</strong><span>Reporting reduction through analytics</span></div><div><strong>67%</strong><span>Lower inventory overstock costs</span></div></div>
-    <h2>Organizations</h2>
-    <div class="stats box orgs"><div><strong>Sandoz</strong><span>A Novartis company</span></div><div><strong>AmerisourceBergen</strong><span></span></div><div><strong>Fibonacci</strong><span></span></div></div>
-    <h2>Detailed resume</h2>
-    <div class="box" style="text-align:center"><p>My full resume, with roles, dates and responsibilities, is available on request.</p></div>
+    <div class="box"><p>Enterprise strategy, transformation, and operational excellence leader with 20+ years of experience driving business intelligence, analytics, business architecture, and strategic execution across complex organizations. I combine strategic leadership with hands-on analytical capabilities to translate business challenges into measurable results. My work has delivered business growth, operational efficiencies, cost reductions, and improved organizational performance through the alignment of strategy, processes, data, and technology.</p>
+    <p style="margin-top:12px">I help organizations translate strategy into business capabilities, operating models, processes, data, and technology. I remain hands-on in defining KPI frameworks, shaping reporting logic, analyzing performance, and translating insights into action, using a disciplined, data-driven approach grounded in Lean Six Sigma and enterprise transformation.</p></div>
+    <div class="stats box" style="margin-top:14px"><div><strong>20+</strong><span>Years of experience</span></div><div><strong>$73M+</strong><span>Gross profit impact</span></div><div><strong>$12M</strong><span>Strategic cost savings</span></div><div><strong>67%</strong><span>Lower overstock costs</span></div></div>
+    <h2>Career</h2>
+    <button type="button" class="all" id="all">Expand all</button>
+      <details class="box role" open>
+        <summary><span class="when">2026 – Present</span><h3>MYR Group</h3><span class="title">Project Manager | Operations, Business Architecture &amp; Analytics</span><span class="head">$60M+ active project portfolio</span></summary>
+        <p class="about">Lead strategic initiatives, business architecture, and enterprise transformation across a large project portfolio. Partner with operational and functional leaders to align business strategy, operating models, processes, data, technology, and governance while advancing financial performance and strategic execution.</p><ul><li>Manage a $60M+ active project portfolio, overseeing financial performance, resources, schedules, and risks while supporting project margins above 10%.</li><li>Architect PATHWAY, a multi-year business transformation roadmap spanning 5 workstreams and aligning enterprise priorities, operating models, processes, technology, data, and governance.</li><li>Develop Project360, a three-phase portfolio intelligence initiative integrating project, financial, forecast, and operational data to strengthen enterprise performance management.</li><li>Design 5 executive reporting views and 18 major KPIs to improve visibility into financial performance, project execution, workforce productivity, and portfolio risk.</li><li>Develop 17 operational workflows and 9 standardized process templates, incorporating AI-enabled solutions, workflow automation, and aggregated data intake to improve consistency and operational efficiency.</li><li>Establish a quarterly C-suite performance review cadence, translating financial results, portfolio performance, and strategic initiatives into executive presentations, leadership discussions, and actionable decisions.</li></ul>
+      </details>
+      <details class="box role">
+        <summary><span class="when">2021 – 2026</span><h3>Fibonacci Footwear</h3><span class="title">Managing Director, Strategy &amp; Operations</span><span class="head">67% lower overstock costs · 38% lower cost of goods sold</span></summary>
+        <p class="about">Led business strategy, operations, product development, supply chain, manufacturing, and go-to-market execution for a consumer products business. Built and scaled the business from concept through commercialization, driving growth and operational performance through strategic planning, process optimization, analytics, and data-driven decision-making.</p><ul><li>Generated $250K in revenue during the first three months through strategic product launches and go-to-market execution.</li><li>Cut inventory overstock costs 67% by pairing analytics-driven forecasting with inventory controls.</li><li>Reduced cost of goods sold 38% through sourcing strategy and supply chain redesign.</li><li>Launched a product portfolio that exceeded first-month sales targets by 52%.</li><li>Built business intelligence dashboards and forecasting processes to strengthen performance visibility, inform business planning, and support data-driven decisions.</li></ul>
+      </details>
+      <details class="box role">
+        <summary><span class="when">2018 – 2021</span><h3>AmerisourceBergen</h3><span class="title">Strategic Business Architect | Enterprise Data &amp; Analytics, Innovation Solutions</span><span class="head">$73M+ gross profit impact</span></summary>
+        <p class="about">Selected to join the Innovation Solutions workstream within Enterprise Data &amp; Analytics as an internal business architect and strategic consultant. Partnered with executives and business leaders across the enterprise to assess operating models, architect scalable business capabilities, and translate strategic opportunities into data-driven solutions and measurable financial outcomes.</p><ul><li>Generated more than $73M in gross profit impact through formulary optimization, customer insights, product analytics, and portfolio strategy.</li><li>Enabled $48M in gross profit growth through NDC expansion and data-informed pricing.</li><li>Generated $27M in incremental gross profit through distribution and supply chain analytics.</li><li>Designed and deployed a market-insights platform that generated $25M in gross profit through improved product and customer visibility.</li><li>Supported 100+ brand and generic product launches through demand forecasting and sell-through analytics, optimizing product movement, inventory levels, and holding costs.</li><li>Led two analysts and two interns; automated claims and rebate validation and strengthened product-launch analytics, improving financial accuracy and reducing manual effort.</li></ul>
+      </details>
+      <details class="box role">
+        <summary><span class="when">2007 – 2018</span><h3>Sandoz (Novartis Division)</h3><span class="title">Head of MIS &amp; Analytics, and earlier leadership roles</span><span class="head">$21M pricing gross profit · $12M savings · 96% fewer queries</span></summary>
+        <p class="about">Directed business intelligence modernization, analytics enablement, governance, enterprise reporting, and information platform initiatives that improved organizational visibility and strengthened operating discipline.</p><h4>Head of MIS &amp; Analytics <span>2017 – 2018</span></h4><ul><li>Built and led a high-performing analytics function; managed a multimillion-dollar analytics budget aligned with business priorities.</li><li>Developed a five-year roadmap spanning data governance, portfolio alignment, and analytics modernization.</li><li>Consolidated 5,000+ SAP BI queries into 200 QlikSense reports, reducing query volume by approximately 96%, streamlining enterprise reporting, and improving information consistency.</li><li>Implemented a TM1 financial reporting layer, improving reporting accuracy by 40% and accelerating month-end close.</li><li>Led two direct reports and coordinated a Hyderabad-based functional team supporting 7 business units, with monthly prioritization reviews and 98% satisfaction across ticket resolution and project performance.</li><li>Delivered DART (Data, Analytics &amp; Reporting Transformation), an enterprise data lake initiative integrating 100+ data sources.</li><li>Owned executive-facing performance reporting, synthesizing financial results, KPI trends, technology investments, risks, and roadmap progress into decision-ready narratives and recommendations.</li></ul><h4>Associate Director, Business Planning &amp; Analysis <span>2014 – 2017</span></h4><ul><li>Directed financial strategy and performance analytics for a $361M portfolio ($325M anti-infectives and $36M OTC).</li><li>Generated $21M in gross profit through pricing optimization, customer segmentation, and targeted commercial strategies.</li><li>Built ROI analyses and investment models; framed trade-offs and resource-allocation recommendations for portfolio leadership decisions.</li><li>Developed executive dashboards and financial performance reviews that improved customer visibility and accelerated decision-making.</li><li>Streamlined sales compensation and portfolio review processes, strengthening alignment between finance, sales, and marketing.</li><li>Integrated financial, commercial, pricing, and market data to surface performance trends, growth opportunities, and risks, informing executive performance reporting and strategic recommendations across the portfolio.</li></ul><h4>Associate Director, Process Improvement &amp; Analytics, Commercial Operations &amp; Supply Chain <span>2011 – 2014</span></h4><ul><li>Led operational transformation across regulated pharmaceutical commercial operations and supply chain, redesigning processes and operating controls to strengthen quality, compliance, and governance across functions.</li><li>Delivered $12M in savings and reduced backorders 43% through analytics-led process redesign.</li><li>Led efficiency initiatives and Lean Six Sigma workshops, improving operational performance by 15%.</li><li>Optimized demand planning and supply chain workflows, increasing service levels by 20% and strengthening supplier performance.</li><li>Established KPI frameworks, operating controls, and performance-governance routines that strengthened accountability and visibility, improving forecast accuracy 25%.</li></ul>
+      </details>
+      <details class="box role">
+        <summary><span class="when">2003 – 2010</span><h3>Earlier experience</h3><span class="title">Operations, logistics, supplier and commercial IT roles</span><span class="head">SAP ERP implementation and supply chain operations</span></summary>
+        <ul><li>Business Process Specialist, Global SAP ERP Implementation, Sandoz (2010)</li><li>Business Information Manager, Commercial IT, Sandoz (2007 – 2010): managed SAP, EDI and Siebel applications supporting commercial operations; gathered requirements, led user acceptance testing and reduced manual work through system enhancements.</li><li>Operations &amp; Logistics Consultant, Cephalon (2006 – 2007)</li><li>Operations &amp; Logistics Manager, TruePosition (2004 – 2006)</li><li>Supplier Manager, PSGA (Co-op), Johnson &amp; Johnson (2003)</li></ul>
+      </details>
+    <h2>Core Competencies</h2>
+    <div class="chips"><span>Enterprise Strategy &amp; Planning</span><span>Business Transformation</span><span>Business Architecture &amp; Operating Models</span><span>Strategic Roadmaps</span><span>Enterprise Enablement</span><span>Organizational &amp; Operational Effectiveness</span><span>Governance &amp; Performance Frameworks</span><span>Executive Advisory &amp; Presentations</span><span>Investment Prioritization &amp; Business Cases</span><span>Financial Strategy &amp; ROI</span><span>Quality, Compliance &amp; Regulated Operations</span><span>AI-Enabled Innovation</span></div>
+    <h2>Education &amp; Certifications</h2>
+    <div class="cards">
+      <article class="box"><h3>Education</h3><ul><li>MBA, AI Business Strategy (Expected 2027), Eastern University</li><li>Graduate Coursework, Data Analytics (2019), University of Maryland Global Campus</li><li>Master’s Certificate, IT Project Management (2011), Villanova University</li><li>BS, Supply Chain Management &amp; Information Systems (2004), Pennsylvania State University</li></ul></article>
+      <article class="box"><h3>Certifications</h3><ul><li>Lean Six Sigma Black Belt</li><li>PMP</li><li>QuickBase App Foundations</li></ul></article>
+    </div>
+    <h2>Technology &amp; Delivery</h2>
+    <div class="cards">
+      <article class="box"><h3>Business Intelligence &amp; Analytics</h3><p>Power BI, Tableau, QlikSense, Cognos, Alteryx</p></article>
+      <article class="box"><h3>Enterprise Systems &amp; Data</h3><p>SAP (SD, FI, MM), TM1, SQL, JD Edwards E1, Salesforce, Microsoft Access</p></article>
+      <article class="box"><h3>Program &amp; Governance</h3><p>PMO Governance, Agile Delivery, Portfolio Oversight, Primavera P6, Jira</p></article>
+      <article class="box"><h3>Automation &amp; Apps</h3><p>Quickbase, Power Apps, Power Automate</p></article>
+      <article class="box"><h3>Operational Excellence</h3><p>Lean Six Sigma Black Belt</p></article>
+      <article class="box"><h3>Productivity &amp; Collaboration</h3><p>Excel (Advanced), PowerPoint, SharePoint, Microsoft 365</p></article>
+    </div>
     <div class="cta"><a class="button button-primary" href="contact.html">Let’s Connect</a><a class="button button-secondary" href="index.html">Executive Overview</a></div>
   </main>
+  <script>
+    const roles = [...document.querySelectorAll('.role')], all = document.getElementById('all');
+    const label = () => all.textContent = roles.every(r => r.open) ? 'Collapse all' : 'Expand all';
+    all.addEventListener('click', () => { const open = !roles.every(r => r.open); roles.forEach(r => r.open = open); label(); });
+    roles.forEach(r => r.addEventListener('toggle', label));
+  </script>
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
