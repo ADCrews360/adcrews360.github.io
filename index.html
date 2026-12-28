@@ -40,7 +40,7 @@
     /* Slim profile bar and matching slim impact bar. */
     .top-bar{position:relative;z-index:1;max-width:1900px;margin:0 auto 14px;display:flex;align-items:center;gap:18px;padding:8px 22px;border:1.5px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#062738,#041c2d)}
     .bar-photo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:2px solid #36e0c5}
-    .bar-role{margin-right:auto;font:700 16px/1.35 Manrope,sans-serif}
+    .bar-role{margin-right:auto;font:800 clamp(17px,1.42vw,23px)/1.35 Manrope,sans-serif}
     .top-bar a{color:#36e0c5;font-weight:700;font-size:14px;text-decoration:none}
     .hero{padding-top:16px}
     .hero .hero-card{min-height:480px}
@@ -50,9 +50,20 @@
     .hero .impact-metric strong{font-size:36px !important}
     .hero .impact-metric span{font-size:clamp(13px,1.05vw,17px)}
     .results-context{position:relative;z-index:1;margin:7px 0 0;text-align:center;font-size:13px;color:#b7c8d5}
-    @media(max-width:760px){.hero .hero-card{min-height:0}.top-bar{gap:12px;padding:10px 14px;flex-wrap:wrap}.bar-role{flex:1;font-size:13px}}
-    .bar-sub{display:block;font:500 14px/1.4 "DM Sans",sans-serif;color:#b7c8d5}
-    @media(max-width:760px){.bar-sub{font-size:12px}}
+    @media(max-width:760px){.hero .hero-card{min-height:0}.top-bar{gap:12px;padding:10px 14px;flex-wrap:wrap}.bar-role{flex:1;font-size:18px}}
+    .bar-sub{display:block;font:500 clamp(15px,1.2vw,19px)/1.4 "DM Sans",sans-serif;color:#b7c8d5}
+    @media(max-width:760px){.bar-sub{font-size:15px}}
+    /* One type scale for the whole page: headings, body text, numbers */
+    :root{--h:clamp(19px,1.53vw,24px);--s:clamp(16px,1.25vw,20px);--t:clamp(14px,1.05vw,17px);--n:36px}
+    .framework-card h2,.summary-section h2,.hero .impact-heading,.bar-role{font-size:var(--h)}
+    .step-copy strong{font-size:var(--s)}
+    @media(min-width:1251px){.hero .impact-band{grid-template-columns:1fr repeat(4,1fr)}.hero .impact-heading{padding-left:6px;padding-right:6px}}
+    .hero-kicker,.hero-lead,.bar-sub,.step-copy span,.summary-two span,.summary-three span,.hero .impact-metric span,.top-bar a,.results-context,.nav a,.brand-descriptor,.button{font-size:var(--t)}
+    .summary-two strong,.summary-three strong,.hero .impact-metric strong{font-size:var(--n) !important}
+    /* Kicker breaks between the two phrases when the panel is narrow */
+    .hero-kicker{flex-wrap:wrap;column-gap:8px;row-gap:2px;white-space:normal;max-width:100%}
+    .hero-kicker span{white-space:nowrap}
+    .hero-kicker:before,.hero-kicker:after{display:none}
   </style>
 </head>
 <body>
@@ -72,7 +83,7 @@
       <a href="impact.html">Impact</a>
       <a href="capabilities.html">Capabilities</a>
       <a href="leadership.html">Leadership</a>
-      <a href="app-suite.html">Apps</a>
+      <a href="app-suite.html">App Suite</a>
       <a class="nav-contact button-glow" href="contact.html">Let’s Connect</a>
     </nav>
   </header>
@@ -86,7 +97,7 @@
       </div>
       <div class="hero-grid">
         <section class="hero-card hero-copy" aria-label="Professional positioning">
-          <p class="hero-kicker">BUSINESS ARCHITECTURE | STRATEGIC INNOVATION</p>
+          <p class="hero-kicker"><span>BUSINESS ARCHITECTURE |</span><span>STRATEGIC INNOVATION</span></p>
           <div class="headline-wrap">
             <h1>See the opportunity.<br><em>Shape the strategy.</em><br>Deliver the value.</h1>
             <div class="headline-rule" aria-hidden="true"></div>
