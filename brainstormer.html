@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brainstormer | ADCREWS360</title>
+<meta name="description" content="Turn a rough business problem or goal into ranked ideas and a one-page brief.">
+<meta name="theme-color" content="#03101b">
+<meta name="apple-mobile-web-app-title" content="Brainstormer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03101b;--line:#1f7f78;--teal:#36e0c2;--soft:#64d9c4;--ink:#f7fbff;--mut:#a9bfcc;--h:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% 0,#06243a,transparent) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+a{color:var(--teal)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 30px;background:#03101b;border-bottom:1px solid #1d7f78;position:sticky;top:0;z-index:20}
+.brand{display:flex;gap:15px;align-items:center;text-decoration:none;color:var(--ink);white-space:nowrap}.mark{width:60px;height:60px;border:2px solid var(--teal);border-radius:50%;display:grid;place-items:center;font:800 20px var(--h)}
+.brand b{display:block;font:800 22px/1.1 var(--h);color:var(--teal)}.brand small{font-size:10.5px;font-weight:500;letter-spacing:.7px}
+nav{display:flex;gap:28px;align-items:center;font-size:14.5px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--teal)}
+.glow{background:#04121e;border:2px solid var(--soft);border-radius:11px;padding:10px 20px;font:700 15px var(--h);box-shadow:0 0 0 3px #04121e,0 0 0 4px #2bb5a3aa,0 0 16px #36e0c255}
+#menu{display:none;background:none;border:1px solid var(--soft);border-radius:8px;width:44px;height:40px;font-size:22px;line-height:1}
+main{width:100%;max-width:820px;margin:0 auto;padding:18px 16px 40px;flex:1}
+.eye{font:700 13px var(--h);letter-spacing:3px;color:var(--teal)}.eye a{text-decoration:none}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ai{display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 0;min-height:44px;font-weight:700}.sw{width:46px;height:26px;border-radius:13px;border:1px solid var(--line);background:#0a2435;position:relative}.sw:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#8da3b0;top:3px;left:3px;transition:transform .15s}
+[aria-checked=true] .sw{background:#13705f}[aria-checked=true] .sw:after{transform:translateX(20px);background:var(--teal)}.ai small{color:var(--mut);font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 24px;padding:0;list-style:none;font-size:13.5px;color:var(--mut)}.steps li{border-top:5px solid #0f4a50;padding-top:5px;border-radius:2px}.steps li.on{border-color:var(--teal);color:var(--ink)}
+h1{font:800 clamp(26px,5vw,36px)/1.2 var(--h);margin:0 0 8px;letter-spacing:-.4px}h1:focus,h2:focus{outline:none}h2{font:800 20px/1.3 var(--h);margin:26px 0 10px}h3{font:700 18px/1.35 var(--h);margin:0}
+.mut{color:var(--mut)}p{margin:0 0 12px}label{font-weight:700;display:block;margin:0 0 7px}
+textarea,input[type=text],input[type=url]{width:100%;background:#0a2438;border:1px solid #2a6d78;border-radius:10px;padding:12px}textarea{min-height:120px;resize:vertical}::placeholder{color:#8199a8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chip{background:#061d2d;border:1px solid #27566b;border-radius:10px;padding:9px 14px;min-height:44px;text-align:left}.chip:hover{border-color:var(--soft)}.chip[aria-pressed=true]{background:#0d4650;border-color:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{background:none;border:1px solid #2a6d78;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:700}.btn:hover{border-color:var(--teal)}.pri{background:var(--teal);color:#03101b;border-color:var(--teal)}.btn:disabled{opacity:.5;cursor:default}
+.hmw{border-left:4px solid var(--teal);padding:4px 0 4px 14px;font:600 18px/1.45 var(--h);margin:0 0 16px}
+.msg{background:#0b3040;border-radius:10px;padding:10px 14px;margin:0 0 14px}.msg.warn{background:#3a2a10;color:#ffdc9d}
+.idea{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#07253a,#03111d);padding:16px;margin:0 0 12px}.idea.kept{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.lens{font-size:14px;color:var(--teal);font-weight:700}
+.keep{flex:none;background:none;border:1px solid #2a6d78;border-radius:10px;min-height:44px;padding:6px 12px;font-weight:700}.keep[aria-pressed=true]{background:var(--teal);color:#03101b;border-color:var(--teal)}
+.idea p{margin:8px 0}.fit{font-size:14px;color:var(--mut)}.fit b{color:var(--ink)}
+.more{background:none;border:0;color:var(--teal);padding:8px 0;min-height:44px;font-weight:700}
+dl{margin:4px 0 0}dt{font-weight:700;color:var(--soft);margin-top:10px}dd{margin:0}
+.push{border-top:1px solid #174055;margin-top:14px;padding-top:4px}
+.own{display:flex;gap:8px}.own input{flex:1;min-width:0}
+.bar{position:sticky;bottom:0;background:#03101bf5;border-top:1px solid var(--line);margin:16px -16px 0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}
+.seg{display:inline-flex;border:1px solid #2a6d78;border-radius:9px;overflow:hidden}.seg button{background:none;border:0;border-right:1px solid #2a6d78;padding:8px 12px;min-height:44px}.seg button:last-child{border:0}.seg [aria-pressed=true]{background:#0d5a5a;font-weight:700}
+.rate{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.rate span{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#03101b;font:800 14px var(--h);flex:none}
+.map{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;max-width:460px;font-size:13.5px}.map>div{min-height:56px;border-radius:8px;background:#0a2435;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:4px}.map .ax{background:none;color:var(--mut);min-height:0;justify-content:flex-end;padding-right:6px}.map .ax.x{justify-content:center}.map .win{background:#0d4f4c}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #ffffff33;border-top-color:var(--teal);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes s{to{transform:rotate(1turn)}}
+footer{border-top:1px solid var(--line);padding:12px 16px;text-align:center;font-size:13.5px;color:var(--mut)}
+dialog{background:#061d2d;color:var(--ink);border:1px solid var(--teal);border-radius:16px;max-width:440px;width:calc(100% - 32px);padding:20px}dialog::backdrop{background:#000a}
+@media(max-width:1100px){.tag{display:none}#menu{display:block}header{height:70px;padding:0 18px}.brand{gap:10px}.mark{width:46px;height:46px;font-size:15px}.brand b{font-size:18px}.brand small{font-size:9.5px}
+nav{display:none;position:absolute;top:69px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 22px 18px;background:#051b28;border-bottom:1px solid #1d7f78}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.head,.steps,.row,.rate,.noprint,.ai{display:none!important}body{background:#fff;color:#000}.idea,.map>div,.map .win{background:#fff;border:1px solid #999;color:#000}.idea{break-inside:avoid}.mut,.fit,.lens,dt,.fit b,.map .ax{color:#222}main{padding:0;max-width:none}.num{border:1px solid #000;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<!-- Site header: matches the home page. -->
+<header>
+<a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home"><span class="mark">360</span><span><b>ANDREW CREWS</b><small>EXECUTIVE WEBFOLIO</small></span></a>
+<button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button>
+<nav id="nav" aria-label="Main navigation"><span class="tag">Enterprise Strategy &amp; Transformation</span><a href="experience.html">Experience</a><a href="impact.html">Impact</a><a href="capabilities.html">Capabilities</a><a href="leadership.html">Leadership</a><a href="app-suite.html">App Suite</a><a class="glow" href="contact.html">Let’s Connect</a></nav>
+</header>
+<main>
+<div class="head"><div class="eye"><a href="index.html">ADCREWS360</a> | BRAINSTORMER</div><button class="ai" id="ai" type="button" role="switch" aria-checked="false"><span>AI</span><span class="sw"></span><small id="aiT">Off</small></button></div>
+<div style="text-align:right"><button class="more" id="nm" type="button" hidden style="min-height:36px;padding:0"></button></div>
+<ol class="steps" id="steps"><li>Describe</li><li>Ideas</li><li>Brief</li></ol>
+<div id="view"></div>
+<section id="connect" hidden style="border-top:1px solid var(--line);margin-top:40px"><h2>Site owner: connect the AI</h2><p>Paste your Cloudflare Worker address and test it. This saves on this device only.</p><label for="url">Worker address</label><input type="url" id="url" placeholder="https://brainstormer-ai.yourname.workers.dev"><label for="un" style="margin-top:14px">One of your names</label><input type="text" id="un" maxlength="40" autocomplete="off"><div class="row"><button class="btn pri" id="test" type="button">Test connection</button><button class="btn" id="forget" type="button">Remove</button></div><p id="tmsg" role="status" style="margin-top:14px"></p></section>
+</main>
+<footer>Prototype only. Do not enter confidential, personal, regulated, or commercially sensitive client information.</footer>
+<dialog id="dlg"><h3 id="dh"></h3><p id="dp" style="margin-top:10px"></p><div class="row"><button class="btn pri" id="dy" type="button"></button><button class="btn" id="dn" type="button">Cancel</button></div></dialog>
+<dialog id="nd" aria-labelledby="nh"><form id="nf"><h3 id="nh">Enter your name to use AI</h3><p class="mut" style="margin-top:8px">Use the name Andrew gave you. It’s remembered on this device.</p><label for="ni">Name</label><input type="text" id="ni" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="ne" role="alert" style="margin:10px 0 0;color:#ffdc9d"></p><p class="mut" style="margin:10px 0 0;font-size:14px">What you type is sent to an AI model hosted by Cloudflare. Leave out confidential or personal information, and check ideas before acting on them.</p><div class="row"><button class="btn pri" id="ny">Turn on AI</button><button class="btn" id="nx" type="button">Cancel</button></div></form></dialog>
+<script>
+/* ================= AI CONNECTION =================
+   Paste your Cloudflare Worker address between the quotes to turn the AI switch on for visitors. */
+const AI_URL='';
+
+/* ================= YOUR IDEA LIBRARY =================
+   Edit, add or delete lines here. Each line is one idea:
+   [approach, problems it suits, impact 1-3, effort 1-3, needs, title, the idea, why it could work,
+    assumption to challenge, first small test, how to measure it, watch out for]
+   {step} and {who} are filled in from the person's answers.
+   Problems: slow cost error blind manual uneven grow morale   Needs: sys (new system), money, time (people's time), or '' */
+const LIBRARY=[
+['simplify','slow manual cost',3,1,'','Remove a step entirely','List every step in {step} and take out the one that adds the least.','Most processes collect steps over time, and few are ever taken away.','Is every step there for a reason that still applies today?','Skip one low-value step for a week and see who notices.','Steps removed and time saved per item','Check that the step is not a legal or safety requirement.'],
+['simplify','slow blind',3,2,'time','Find where the work waits','Follow one real item through {step} from start to finish, and time the waiting separately from the working.','Waiting is usually far longer than the work itself, and it is rarely tracked.','Are people slow, or is the work just sitting in a queue?','Track five items by hand this week.','Waiting time as a share of total time','A few unusual cases can mislead you, so pick typical ones.'],
+['simplify','slow manual',3,1,'','Give small decisions a fast lane','Let low-risk items in {step} go straight through, and save the full review for the exceptions.','A small share of items usually carries most of the risk.','Does everything really need the same level of review?','Set one simple limit and try it with one team.','Share of items that go straight through','Agree on what counts as low risk before you start.'],
+['simplify','error uneven',2,1,'','Get it right at the start','Agree on the few things that must be complete before {step} can begin.','Many errors begin with missing information, not poor work.','Do errors happen here, or do they arrive here?','Use a five-item checklist for two weeks.','Items sent back for missing information','Keep the list short, or people will work around it.'],
+['simplify','uneven error morale',2,2,'time','Copy your best performer','Find who handles {step} best today, write down what they do differently, and make it the standard.','The answer often already exists inside the organization.','Is the gap about skill, or about the way the work is done?','Shadow your best performer for half a day.','Gap between best and average results','Give credit openly so it does not feel like an audit.'],
+['simplify','slow uneven',2,2,'time','Cut the hand-offs','Have one person or team own {step} from start to finish instead of passing it along.','Every hand-off adds a wait and a chance to lose information.','Why does more than one group need to touch this?','Try one owner for one type of request.','Hand-offs per item','The new owner needs the authority as well as the work.'],
+['simplify','manual cost',2,1,'','Stop doing it for a month','Pause the parts of {step} that nobody can clearly explain, and see what is missed.','It is the fastest way to learn what people truly need.','Who would complain if this stopped tomorrow?','Pause one report, meeting, or form for 30 days.','Requests to bring it back','Tell people in advance and keep a way to restart.'],
+
+['customer','slow blind morale',3,2,'','Show people where things stand','Give {who} a simple status view of {step}, so they never have to ask.','Not knowing often frustrates people more than the wait itself.','Do people want it faster, or do they want to know when?','Send a short update at two key points for two weeks.','Number of "where is it?" questions','A status nobody updates is worse than none.'],
+['customer','manual slow',3,2,'sys','Let people help themselves','Let {who} handle the simplest part of {step} on their own, at any time.','People often prefer a quick self-service option for routine needs.','Which requests truly need a person?','Offer one self-service form for the most common request.','Share handled without staff help','Keep an easy way to reach a person.'],
+['customer','grow uneven blind',2,1,'time','Ask five people this week','Interview five {who} about the last time {step} let them down.','Five honest stories usually show a pattern that reports miss.','When did you last hear this directly from them?','Book five 15-minute calls.','Themes that come up three times or more','Ask what happened, not what they would like you to build.'],
+['customer','error uneven morale',2,1,'','Fix the worst moment first','Find the single most frustrating moment in {step} for {who} and improve only that.','People remember the low point more than the average.','Is the whole experience poor, or is it one moment?','Ask ten people for the most frustrating part.','Complaints about that one moment','Avoid turning it into a full redesign.'],
+['customer','grow',3,2,'','Serve one group really well','Design {step} around your most valuable group of {who} instead of everyone.','Trying to suit everyone tends to produce something average.','Who would we choose if we could only serve one group?','Create one tailored version for ten people.','Repeat business or use from that group','Be clear about what others will still receive.'],
+['customer','grow cost',2,2,'','Offer good, better, and best','Give {who} three clear service levels for {step} instead of a single one.','Some people want speed and others want a lower price, so choice helps both.','Does everyone value the same thing?','Describe three levels to ten people and ask which they would pick.','Choice by level and revenue per customer','Keep the differences easy to explain.'],
+['customer','grow morale',2,1,'','Make a promise you can keep','Set one clear promise for {step}, such as a reply time, and publish it.','A clear promise builds trust and focuses the team.','What would we be nervous to promise, and why?','Keep the promise privately for two weeks before announcing it.','How often the promise is kept','Start with a promise you already meet most of the time.'],
+
+['value','cost blind',3,2,'time','Find the few that cost the most','Rank the costs in {step} and work only on the top 20 percent.','A small number of items usually drives most of the cost.','Are we saving pennies while missing the big item?','Pull last quarter\'s costs and sort them.','Share of cost covered by the top items','Include staff time, not only invoices.'],
+['value','cost error',3,2,'time','Put a price on mistakes','Work out what each error in {step} costs in time, money, and lost goodwill.','A real number makes it much easier to get support for a fix.','What are we paying for that nobody has ever added up?','Cost out ten recent errors.','Total cost of errors per month','Use careful estimates that people will believe.'],
+['value','grow cost',3,2,'','Price what people value','Look at whether prices tied to {step} match the value {who} receive.','Prices often stay put long after the value has changed.','When did we last test our prices?','Review the ten most and ten least profitable accounts.','Margin per customer or product','Plan how to explain any change before making it.'],
+['value','cost',2,2,'','Buy it together','Combine what different teams spend on {step} and negotiate it once.','Split spending hides your buying power.','Do teams know they are buying the same thing?','List every supplier used across three teams.','Number of suppliers and price paid','Keep a backup supplier for anything critical.'],
+['value','cost slow',2,2,'','Match effort to value','Give your most valuable work in {step} full attention, and use a lighter version for the rest.','Equal treatment quietly takes time from what matters most.','Would we spend this much time if we saw the cost?','Sort last month\'s work into high and low value.','Hours spent on high-value work','Lighter should still mean reliable.'],
+['value','grow blind',3,3,'time','Turn what you know into an offer','Package the knowledge you have built in {step} into something {who} would pay for or choose you for.','Expertise that feels ordinary inside can be valuable outside.','What do people already ask us for informally?','Offer a simple version to three friendly customers.','People who say yes to paying','Test demand before building anything.'],
+
+['insight','blind slow',3,2,'','Track one number everyone can see','Choose the single number that best shows whether {step} is working, and post it daily.','One shared number focuses people better than a long dashboard.','If we could only see one number, what would it be?','Write it on a shared page for ten days.','Movement in that one number','Pick a number people can influence.'],
+['insight','error uneven blind',3,2,'time','Look for the pattern in the misses','Sort the last 50 problems in {step} by cause, time, and place.','A few causes tend to explain most problems.','Are these really random?','Tag 50 past cases in a simple sheet.','Share explained by the top three causes','Tag causes, not people.'],
+['insight','slow cost blind',3,3,'time','Spot trouble early','Find the early signs that {step} is about to go off track, and flag them.','Small warnings are far cheaper to act on than late surprises.','What did we notice last time, before it went wrong?','Review five past problems and list the first sign of each.','Problems caught early compared with late','Too many alerts get ignored.'],
+['insight','manual blind',2,1,'','Retire the reports nobody uses','Ask who acts on each report linked to {step}, and drop the rest.','Teams often maintain reports long after the need has passed.','What decision does this report change?','Ask readers to name one decision per report.','Reports removed and hours returned','Check for reports needed for audits.'],
+['insight','error manual uneven',2,2,'sys','Keep one version of the truth','Choose one trusted source for the information behind {step}, and point everything to it.','Many arguments about results are really arguments about data.','How many places hold this same information?','Compare one figure across every place it appears.','Mismatches found per month','Name an owner, or it will drift again.'],
+['insight','grow blind',2,2,'','Study the ones that go well','Compare your best and worst results in {step} and find what is different.','We study failure closely and often ignore success.','Do we know why our best results happen?','Compare five best and five worst cases side by side.','Common factors found in the best cases','Similar timing does not prove a cause.'],
+
+['digital','manual error',3,2,'sys','Automate the copy and paste','Have software move information in {step} instead of people retyping it.','Retyping is slow, dull, and a steady source of mistakes.','Why does a person need to touch this at all?','Automate one form or spreadsheet first.','Minutes saved and errors avoided','Fix the process before you automate it.'],
+['digital','slow manual',3,2,'sys','Let AI write the first draft','Use AI to prepare a first version for {step}, with a person checking and approving it.','Editing is usually faster than starting from a blank page.','Which part is thinking, and which part is typing?','Try it on ten past examples and compare.','Time to finish and edits needed','Keep confidential data out until you have approval.'],
+['digital','slow blind uneven',2,2,'sys','Sort requests automatically','Use simple rules or AI to sort incoming work for {step} and send it to the right place.','Quick sorting stops urgent work from hiding in the pile.','How much time goes into deciding who should do it?','Sort one day of requests by hand using draft rules.','Time to reach the right person','Leave an easy way to correct a wrong turn.'],
+['digital','blind morale manual',2,2,'sys','Put answers where people work','Give {who} one searchable place for the common questions about {step}.','People lose time asking the same questions again and again.','Which questions do we answer every week?','Write up the ten most common answers.','Repeat questions per week','Someone must own keeping it current.'],
+['digital','cost slow',2,1,'','Use more of what you already own','Check which features in your current tools could improve {step} before buying anything.','Many teams use only a small part of the software they pay for.','Do we have a tool problem or a habit problem?','Spend one hour with a tool expert.','New features in regular use','Avoid bending a tool too far from its purpose.'],
+['digital','grow blind',3,3,'sys money','Predict what people need next','Use past activity to suggest the next best step for {who} in {step}.','Being early with the right offer beats being loud.','What do people usually do right before they need us?','Hand-pick suggestions for 20 people first.','Suggestions accepted','Be open about how information is used.'],
+
+['people','morale uneven',2,1,'','Ask the people who do it','Ask those closest to {step} for one fix they would make tomorrow, then do one.','They already know what is broken and seldom get asked.','When did an idea from the front line last get used?','Run a 30-minute session and choose one idea.','Ideas used, not ideas collected','Asking without acting does more harm than not asking.'],
+['people','uneven slow',2,1,'','Make it clear who decides','Name one person who makes the final call in {step}, and tell everyone.','Unclear ownership slows work more than hard decisions do.','Could three people each name the same decision maker?','Write one line on who decides, and share it.','Days from question to decision','Name a backup for time off.'],
+['people','morale error',2,2,'time','Train on real mistakes','Turn recent problems in {step} into short, blame-free lessons.','Real examples stick better than general training.','Do people know what good looks like?','Hold one 15-minute review of a recent case.','Repeat errors of the same type','Keep names out of it.'],
+['people','morale slow manual',2,1,'','Protect time for focused work','Block set hours for {step} with no meetings or interruptions.','Constant switching makes simple work take much longer.','What would we finish with two quiet hours a day?','Protect two mornings for two weeks.','Items finished in protected time','Agree on what counts as urgent.'],
+['people','grow uneven morale',2,1,'','Reward the result you want','Check whether goals and praise around {step} encourage the outcome you are after.','People do what is noticed and measured.','What does our current target quietly encourage?','Change one measure for one team for a month.','Change in the result, not just activity','Watch for people working to the number.'],
+['people','uneven blind',2,1,'time','Mix the team for a day','Pair people from both sides of {step} so they see each other\'s work.','Many problems between teams come from not seeing the whole picture.','What does the other team wish we knew?','Swap two people for half a day.','Changes suggested by each pair','Set one clear question to bring back.'],
+
+['bold','slow cost manual morale',3,3,'time','Start from a blank page','Design {step} as if it had never existed, then compare it with today.','Starting fresh reveals which rules are only habits.','If we were a new competitor, would we do it this way?','Sketch the ideal version in one hour, with no limits.','Rules you find that no longer apply','Pick two pieces to bring back to reality first.'],
+['bold','slow',3,3,'','Ask for ten times faster','Ask what would have to be true for {step} to take a tenth of the time.','A huge target forces a different approach, not just harder work.','What are we treating as fixed that is not?','Run a one-hour session on this question alone.','New approaches found','Use it to find ideas, not to set a target.'],
+['bold','grow cost',3,3,'','Borrow from another industry','Study how a hospital, airline, or online store would handle {step}.','Someone else has often already solved the same basic problem.','Who is world-class at this, outside our field?','Pick one company and list three things it does differently.','Outside ideas tested','Copy the principle, not the exact method.'],
+['bold','error uneven morale',2,1,'','Plan how to make it worse','List every way to make {step} fail for {who}, then reverse each one.','People find it easier to spot what is wrong than to invent what is right.','How many of these are we already doing?','Spend 20 minutes listing, then reverse the top five.','Reversed ideas worth testing','Keep it light so people stay honest.'],
+['bold','cost grow',3,3,'money','Let someone else do it','Hand {step} to a partner who does it better, and focus on what makes you different.','Not everything you do sets you apart.','Is this the reason people choose us?','Get two outside quotes for a small part.','Total cost and quality compared with today','Keep enough knowledge to manage the partner.'],
+['bold','grow blind morale',3,2,'','Remove the need for it','Look for a way that {who} would never need {step} in the first place.','The best fix for a problem is sometimes preventing it.','What happens earlier that causes this?','Trace five cases back to the first cause.','Drop in demand for this step','The real cause may sit in another team.']
+];
+/* ================= YOUR APPROACHES AND CHOICES ================= */
+const LENS={simplify:'Simplify the work',customer:'Start with the customer',value:'Follow the money',insight:'Use the data',digital:'Digital and AI',people:'Help the people',bold:'Challenge the assumptions'};
+const PAIN={slow:['It takes too long','speed up {step}',/slow|late|delay|wait|long|backlog|bottleneck|behind|out of date|faster|speed|quick|overdue/i],
+cost:['It costs too much','lower the cost of {step}',/cost|expens|margin|budget|spend|waste|profit|saving|overrun/i],
+error:['Too many mistakes','get {step} right the first time',/error|mistake|wrong|rework|defect|quality|inaccura|return/i],
+blind:['We can’t see what’s happening','see what is really happening with {step}',/visib|unclear|unknown|track|find out|no idea|don.t know|out of date|insight|surprise/i],
+manual:['Too much manual work','take the manual work out of {step}',/manual|spreadsheet|paper|retyp|copy|by hand|automat|excel/i],
+uneven:['Results vary too much','make {step} consistent every time',/inconsisten|varies|vary|different|standard|uneven|depends/i],
+grow:['We need to grow','use {step} to win more business',/grow|sales|revenue|customers|leads|market|new product|launch|win |sell/i],
+morale:['People are frustrated','take the frustration out of {step}',/frustrat|unhappy|burn|morale|turnover|stress|complain|quit|engage/i]};
+const AREA={ops:['Operations',['daily operations','scheduling','approvals','hand-offs between teams','quality checks'],/operation|schedul|production|warehouse|field|crew|process/i],
+sales:['Sales and marketing',['finding new customers','quotes and proposals','following up on leads','renewals','promotions'],/sale|lead|quote|proposal|market|prospect|renew/i],
+service:['Customer service',['customer requests','complaints','order updates','onboarding new customers','returns'],/customer|client|service|support|call|complain|patient/i],
+finance:['Finance',['invoicing','budgeting and forecasting','month-end close','expense approvals','pricing'],/financ|invoice|budget|margin|forecast|billing|pricing|payment/i],
+projects:['Projects',['project planning','cost tracking','change requests','status updates','project closeout'],/project|program|portfolio|milestone|scope/i],
+data:['Data and reporting',['reporting','data entry','finding the right data','data quality','sharing results'],/data|report|dashboard|analytic|kpi|metric/i],
+people:['People and hiring',['hiring','new employee onboarding','training','performance reviews','internal communication'],/hiring|hire|employee|staff|training|team|recruit/i],
+supply:['Supply chain',['ordering','inventory','supplier management','deliveries','demand planning'],/supply|inventory|supplier|vendor|deliver|stock|purchas|order/i]};
+const WHO=['customers','front-line employees','managers','project teams','suppliers','executives'];
+const LIMIT={money:'Tight budget',time:'Small, busy team',sys:'No new systems'};
+const START=['A problem','A goal','A need','Just exploring'];
+const EXAMPLES=['Our monthly reports take too long and are out of date when people get them.','We want to win more repeat business from existing customers.','Project costs often go over budget and we find out late.'];
+
+/* ================= APP ================= */
+const $=i=>document.getElementById(i),V=$('view');
+const E=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='on')e.onclick=v;else if(a==='cls')e.className=v;else if(v!=null&&v!==false)e.setAttribute(a,v===true?'':v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+const mem={get(k){try{return JSON.parse(localStorage.getItem('bs.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bs.'+k,JSON.stringify(v))}catch{}}};
+const blank=()=>({at:'start',text:'',type:'A problem',area:'',pains:[],step:'',who:'',limits:[],ideas:[],own:0});
+let S=Object.assign(blank(),mem.get('session')||{}),busy=false,note=null,open=new Set();
+const url=()=>AI_URL||mem.get('url')||'';let aiOn=!!(url()&&mem.get('ai')&&mem.get('name'));
+const save=()=>mem.set('session',S);
+const clean=(s,n=60)=>String(s||'').replace(/\s+/g,' ').trim().replace(/[.!?,;:]+$/,'').slice(0,n);
+const step=()=>S.step||'this work',who=()=>S.who||'the people affected';
+const fill=t=>t.replaceAll('{step}',step()).replaceAll('{who}',who());
+const hmw=()=>{const p=S.pains[0];return`How might we ${p?fill(PAIN[p][1]):'improve '+step()}${S.who&&p!=='grow'?' for '+S.who:''}?`};
+function go(at){S.at=at;note=null;save();render(true)}
+function render(focus){V.textContent='';({start,pain,where,who:whoQ,limits,ideas,brief}[S.at]||start)();
+ const n=S.at==='ideas'?1:S.at==='brief'?2:0;[...$('steps').children].forEach((l,i)=>{l.classList.toggle('on',i<=n);i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
+ $('ai').setAttribute('aria-checked',aiOn);$('aiT').textContent=aiOn?'On':'Off';$('nm').hidden=!aiOn;$('nm').textContent=nm()+(left==null?'':` · ${left} left today`);
+ if(focus){scrollTo(0,0);const h=V.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+const btn=(t,on,p)=>E('button',{cls:'btn'+(p?' pri':''),type:'button',on},t);
+const chip=(t,sel,on)=>E('button',{cls:'chip',type:'button','aria-pressed':String(!!sel),on},t);
+function detect(){const t=S.text,hit=(o,i)=>Object.keys(o).map(k=>[k,(t.match(new RegExp(o[k][i].source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ S.pains=hit(PAIN,2).slice(0,2);S.area=hit(AREA,2)[0]||'ops';S.step='';S.who=WHO.find(w=>t.toLowerCase().includes(w.replace(/s$/,'')))||''}
+function start(){
+ const t=E('textarea',{id:'t',maxlength:600,placeholder:'For example: our approvals take too long…'});t.value=S.text;t.oninput=()=>{S.text=t.value;nx.disabled=clean(t.value).length<8;save()};
+ const nx=btn('Next',()=>{if(S.text!==S.seen){detect();S.seen=S.text;S.ideas=S.ideas.filter(x=>x.keep)}go('pain')},true);nx.disabled=clean(S.text).length<8;
+ V.append(E('h1',{},'What do you want to make better?'),E('p',{cls:'mut'},'Start rough. A few quick questions will sharpen it, then you’ll get ideas to choose from.'),
+  E('div',{cls:'chips',role:'group','aria-label':'What kind of starting point is this?'},START.map(x=>chip(x,S.type===x,()=>{S.type=x;save();render()}))),
+  E('label',{for:'t'},'In a sentence or two'),t,E('div',{cls:'row'},nx,S.ideas.length?btn('Back to my ideas',()=>go('ideas')):null),
+  E('h2',{},'Or try an example'),E('div',{cls:'chips'},EXAMPLES.map(x=>chip(x,false,()=>{S.text=x;save();render()}))))}
+function q(n,title,hint,body,back,next){V.append(E('p',{cls:'mut'},`Question ${n} of 4`),E('h1',{},title),E('p',{cls:'mut'},hint),...body,E('div',{cls:'row'},btn(n===4?'Get ideas':'Next',next,true),btn('Back',back),n<4?btn('Skip to ideas',toIdeas):null))}
+const custom=(id,l,val,known,set)=>{const i=E('input',{type:'text',id,maxlength:60});i.value=known.includes(val)?'':val;i.oninput=()=>{const c=clean(i.value);set(c?c[0].toLowerCase()+c.slice(1):'');save();if(c)V.querySelectorAll('[data-k] .chip').forEach(b=>b.setAttribute('aria-pressed','false'))};return[E('label',{for:id},l),i]};
+function pain(){q(1,'What bothers you most about it?','Pick one or two. We’ve guessed from what you wrote.',[E('div',{cls:'chips'},Object.entries(PAIN).map(([k,p])=>chip(p[0],S.pains.includes(k),()=>{S.pains=S.pains.includes(k)?S.pains.filter(x=>x!==k):[...S.pains,k].slice(-2);save();render()})))],()=>go('start'),()=>go('where'))}
+function where(){const L=AREA[S.area||'ops'][1];q(2,'Where does it happen?','Choose the area, then the closest match.',[E('div',{cls:'chips',role:'group','aria-label':'Business area'},Object.entries(AREA).map(([k,a])=>chip(a[0],S.area===k,()=>{S.area=k;if(!Object.values(AREA).every(z=>!z[1].includes(S.step)))S.step='';save();render()}))),
+ E('h2',{},'Which part?'),E('div',{cls:'chips','data-k':1},L.map(x=>chip(x[0].toUpperCase()+x.slice(1),S.step===x,()=>{S.step=S.step===x?'':x;save();render()}))),custom('cs','Or name it yourself',S.step,L,v=>S.step=v)],()=>go('pain'),()=>go('who'))}
+function whoQ(){q(3,'Who feels it most?','Ideas will be written with them in mind.',[E('div',{cls:'chips','data-k':1},WHO.map(x=>chip(x[0].toUpperCase()+x.slice(1),S.who===x,()=>{S.who=S.who===x?'':x;save();render()}))),custom('cw','Or someone else',S.who,WHO,v=>S.who=v)],()=>go('where'),()=>go('limits'))}
+function limits(){q(4,'Any limits to work within?','Choose all that apply, or none.',[E('div',{cls:'chips'},Object.entries(LIMIT).map(([k,t])=>chip(t,S.limits.includes(k),()=>{S.limits=S.limits.includes(k)?S.limits.filter(x=>x!==k):[...S.limits,k];save();render()})))],()=>go('who'),toIdeas)}
+/* ----- built-in idea engine ----- */
+function builtIn(n){const used=new Set(S.ideas.map(x=>x.src)),kept=S.ideas.filter(x=>x.keep).map(x=>x.lens);
+ const sc=LIBRARY.map((r,i)=>{const p=r[1].split(' '),need=r[4].split(' ');let s=r[2]*.6-r[3]*.3+Math.random()*1.3;S.pains.forEach((x,j)=>{if(p.includes(x))s+=j?2:3});for(const l of S.limits)if(need.includes(l))s-=3;if(S.limits.length&&r[3]===3)s-=1.5;if(kept.includes(r[0]))s+=.4;return{r,i,s}}).filter(x=>!used.has(x.i)).sort((a,b)=>b.s-a.s);
+ const out=[],cnt={};for(const cap of[1,2,9])for(const x of sc){if(out.length>=n)break;if(out.includes(x)||(cnt[x.r[0]]||0)>=cap)continue;cnt[x.r[0]]=(cnt[x.r[0]]||0)+1;out.push(x)}
+ return out.map(({r,i})=>({src:i,lens:r[0],title:fill(r[5]),idea:fill(r[6]),why:fill(r[7]),assume:fill(r[8]),test:fill(r[9]),measure:fill(r[10]),risk:fill(r[11]),impact:r[2],effort:r[3]}))}
+const pushIn=x=>({smaller:`Try “${x.title}” with one team, for one week, using only what you already have.`,bolder:`Imagine “${x.title}” across the whole organization. What would have to change first?`,flip:`What if ${who()} led this instead of having it done for them?`});
+/* ----- AI connection ----- */
+let left=null;const nm=()=>mem.get('name')||'';
+async function askAI(body,to=url()){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);try{const r=await fetch(to,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm(),...body}),signal:c.signal});const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;if(!r.ok){if(j.error==='name'){mem.set('name',null);aiOn=false;mem.set('ai',false)}throw Error(j.error||'error')}return j}finally{clearTimeout(t)}}
+const briefFor=()=>({type:S.type,text:S.text.slice(0,600),area:AREA[S.area||'ops'][0],problems:S.pains.map(p=>PAIN[p][0]),where:S.step,who:S.who,limits:S.limits.map(l=>LIMIT[l]),question:hmw()});
+const lv=v=>Math.max(1,Math.min(3,Math.round(+v)||2)),str=(v,n=400)=>typeof v==='string'?v.trim().slice(0,n):'';
+const WHYNOT={busy:'That’s a lot of requests in one minute. ',used:'You’ve used all of today’s AI runs for this name. ',name:'That name doesn’t have AI access anymore. ',limit:'The AI has reached its free limit for today. '};
+async function addIdeas(){if(busy)return;busy=true;note=null;const id=S.id=(S.id||0)+1;render();let got=[];
+ if(aiOn){try{const j=await askAI({mode:'ideas',brief:briefFor(),avoid:S.ideas.map(x=>x.title).slice(-24)});got=(Array.isArray(j.ideas)?j.ideas:[]).map(x=>({lens:LENS[x.lens]?x.lens:'bold',title:str(x.title,90),idea:str(x.idea),why:str(x.why),assume:str(x.assume),test:str(x.test),measure:str(x.measure,200),risk:str(x.risk),impact:lv(x.impact),effort:lv(x.effort),ai:true})).filter(x=>x.title&&x.idea).slice(0,8);if(!got.length)throw Error('empty')}
+  catch(e){note=(WHYNOT[e.message]||'The AI didn’t answer. ')+'Here are ideas from the built-in library instead.'}}
+ if(id!==S.id)return;if(!got.length)got=builtIn(6);busy=false;
+ const from=S.ideas.length;got.forEach(x=>{x.id='i'+Date.now().toString(36)+(S.own++)});S.ideas.push(...got);if(!got.length)note=(note&&aiOn?note.replace(/Here are.*/,''):'')+'That’s everything in the built-in library for now. Try changing your answers, or add your own idea.';
+ save();if(S.at==='ideas'){render();const el=V.querySelectorAll('.idea')[from];if(from&&el)el.scrollIntoView({block:'start',behavior:'smooth'})}}
+function toIdeas(){const sig=JSON.stringify([S.text,S.pains,S.step,S.who,S.limits]);if(sig!==S.sig){S.ideas=S.ideas.filter(x=>x.keep);S.sig=sig}go('ideas');if(!S.ideas.some(x=>!x.keep))addIdeas()}
+const fit=x=>x.impact>=2&&x.effort===1?'Quick win':x.impact===3&&x.effort===2?'Strong option':x.impact===3?'Big bet':x.effort===3?'Think twice':'Worth a look';
+const up=s=>s&&s[0].toUpperCase()+s.slice(1);
+const LV=['','Low','Medium','High'];
+function detail(x){const d=E('dl',{});for(const[k,l]of[['why','Why it could work'],['assume','Assumption to challenge'],['test','First small test'],['measure','How you’d measure it'],['risk','Watch out for']])if(x[k])d.append(E('dt',{},l),E('dd',{},x[k]));return d}
+function pushBox(x){if(!x.push)return btn(x.pb?'Thinking…':'Push it further',async()=>{if(x.pb)return;x.pb=true;render();let p=null;if(aiOn){try{const j=await askAI({mode:'push',brief:briefFor(),idea:{title:x.title,idea:x.idea}});p={smaller:str(j.smaller),bolder:str(j.bolder),flip:str(j.flip)};if(!p.smaller||!p.bolder||!p.flip)p=null}catch{}}
+  delete x.pb;x.push=p||pushIn(x);save();render()});
+ return E('div',{cls:'push'},E('dl',{},E('dt',{},'Make it smaller'),E('dd',{},x.push.smaller),E('dt',{},'Make it bolder'),E('dd',{},x.push.bolder),E('dt',{},'Flip it'),E('dd',{},x.push.flip)))}
+function card(x){const o=open.has(x.id);return E('article',{cls:'idea'+(x.keep?' kept':'')},E('div',{cls:'top'},E('div',{},E('div',{cls:'lens'},x.mine?'Your idea':LENS[x.lens]+(x.ai?' · AI':'')),E('h3',{},x.title)),E('button',{cls:'keep',type:'button','aria-pressed':String(!!x.keep),'aria-label':(x.keep?'Remove ':'Keep ')+x.title,on:()=>{x.keep=!x.keep;save();render()}},x.keep?'★ Kept':'☆ Keep')),
+ x.idea?E('p',{},x.idea):null,E('div',{cls:'fit'},E('b',{},fit(x)),` · ${LV[x.impact]} impact, ${LV[x.effort].toLowerCase()} effort`),
+ E('button',{cls:'more',type:'button','aria-expanded':String(o),on:()=>{o?open.delete(x.id):open.add(x.id);render()}},o?'Show less':'Go deeper'),o?detail(x):null,o?pushBox(x):null)}
+function ideas(){const kept=S.ideas.filter(x=>x.keep).length;
+ V.append(E('h1',{},'Your ideas'),E('p',{cls:'hmw'},hmw()));if(note)V.append(E('p',{cls:'msg warn',role:'status'},note));
+ V.append(E('p',{cls:'mut'},'Keep the ones worth a closer look. Impact and effort are starting guesses that you can change in your brief.'),...S.ideas.map(card));
+ if(busy)V.append(E('p',{cls:'msg',role:'status'},E('span',{cls:'spin'}),aiOn?'The AI is thinking. This can take up to 30 seconds.':'Finding ideas…'));
+ const i=E('input',{type:'text',id:'own',maxlength:90,placeholder:'What did this make you think of?'}),add=()=>{const t=clean(i.value,90);if(!t)return;S.ideas.push({id:'m'+Date.now().toString(36),mine:true,lens:'bold',title:t[0].toUpperCase()+t.slice(1),idea:'',assume:'What would have to be true for this to work?',test:'What is the smallest version you could try this week?',impact:2,effort:2,keep:true});save();render();$('own').focus()};
+ i.onkeydown=e=>{if(e.key==='Enter')add()};const mb=btn('More ideas',addIdeas);mb.disabled=busy;
+ V.append(E('div',{cls:'row',style:'margin:0 0 22px'},mb,btn('Change my answers',()=>go('pain'))),E('label',{for:'own'},'Add your own idea'),E('div',{cls:'own'},i,btn('Add',add)));
+ const b=btn('Build my brief',()=>go('brief'),true);b.disabled=!kept;V.append(E('div',{cls:'bar'},E('span',{'aria-live':'polite'},kept?`${kept} kept`:'Keep at least one idea'),b))}
+/* ----- brief ----- */
+const ranked=()=>S.ideas.filter(x=>x.keep).sort((a,b)=>(b.impact*2-b.effort)-(a.impact*2-a.effort)||b.impact-a.impact);
+const seg=(x,k)=>E('div',{},E('span',{},k==='impact'?'Impact':'Effort'),E('div',{cls:'seg',role:'group','aria-label':(k==='impact'?'Impact of ':'Effort for ')+x.title},[1,2,3].map(n=>E('button',{type:'button','aria-pressed':String(x[k]===n),on:()=>{x[k]=n;save();render()}},LV[n]))));
+function brief(){const R=ranked();if(!R.length)return go('ideas');const facts=[['Starting point',S.type+': '+S.text.trim()],['What bothers us most',S.pains.map(p=>PAIN[p][0]).join('; ')],['Where it happens',up(S.step)],['Who feels it',up(S.who)],['Limits',S.limits.map(l=>LIMIT[l]).join(', ')]].filter(x=>x[1]);
+ const m=E('div',{cls:'map',role:'img','aria-label':'Ideas placed by impact and effort: '+R.map((x,i)=>`${i+1}, ${LV[x.impact]} impact and ${LV[x.effort]} effort`).join('; ')});
+ for(const im of[3,2,1]){m.append(E('div',{cls:'ax'},LV[im]+' impact'));for(const ef of[1,2,3])m.append(E('div',{cls:im===3&&ef<3||im===2&&ef===1?'win':''},R.map((x,i)=>x.impact===im&&x.effort===ef?E('span',{cls:'num'},String(i+1)):null)))}
+ m.append(E('div',{cls:'ax'}),...[1,2,3].map(e=>E('div',{cls:'ax x'},LV[e]+' effort')));
+ const st=E('p',{role:'status',style:'margin-top:12px'});
+ V.append(E('h1',{},'Your idea brief'),E('p',{cls:'hmw'},hmw()),E('dl',{},facts.flatMap(([a,b])=>[E('dt',{},a),E('dd',{},b)])),
+  E('h2',{},'Start here'),E('div',{cls:'idea kept'},E('div',{cls:'lens'},fit(R[0])),E('h3',{},R[0].title),R[0].idea?E('p',{},R[0].idea):null,R[0].test?E('p',{},E('b',{},'First small test: '),R[0].test):null),
+  E('h2',{},'Impact and effort'),m,E('h2',{},R.length>1?'Your shortlist, in order':'Your shortlist'),
+  ...R.map((x,i)=>E('article',{cls:'idea'},E('div',{style:'display:flex;gap:10px;align-items:center'},E('span',{cls:'num'},String(i+1)),E('h3',{},x.title)),x.idea?E('p',{},x.idea):null,detail(x),E('div',{cls:'rate'},seg(x,'impact'),seg(x,'effort')))),
+  E('div',{cls:'row'},btn('Copy brief',async()=>{const t=asText();try{await navigator.clipboard.writeText(t);st.textContent='Copied.'}catch{const a=E('textarea',{readonly:true,'aria-label':'Your brief'});a.value=t;st.replaceChildren('Select and copy the text:',a);a.select()}},true),btn('Print or save as PDF',()=>print()),btn('Back to ideas',()=>go('ideas'))),st,
+  E('div',{cls:'row noprint'},E('a',{href:'innovation-lab.html'},'Take your top idea to Innovation Lab'),btn('Start over',()=>ask('Start over?','This clears your answers and ideas from this device.','Start over',()=>{S=blank();open.clear();go('start')}))))}
+function asText(){return['IDEA BRIEF',hmw(),'','Starting point: '+S.text.trim(),...ranked().flatMap((x,i)=>['',...[`${i+1}. ${x.title} (${fit(x)}: ${LV[x.impact]} impact, ${LV[x.effort].toLowerCase()} effort)`,x.idea,x.why&&'Why it could work: '+x.why,x.assume&&'Assumption to challenge: '+x.assume,x.test&&'First small test: '+x.test,x.measure&&'Measure: '+x.measure,x.risk&&'Watch out for: '+x.risk].filter(Boolean)]),'','Made with the ADCREWS360 Brainstormer'].join('\n')}
+/* ----- dialogs, AI switch, owner setup ----- */
+function ask(h,p,y,cb){$('dh').textContent=h;$('dp').textContent=p;$('dy').textContent=y;$('dn').hidden=!cb;$('dy').onclick=()=>{$('dlg').close();cb&&cb()};$('dn').onclick=()=>$('dlg').close();$('dlg').showModal()}
+const setAI=v=>{aiOn=v;mem.set('ai',v);render()};
+$('ai').onclick=()=>{if(aiOn)return setAI(false);if(!url())return ask('AI is not connected yet','You can still use the built-in idea library, which works without AI.','OK');
+ nm()?check(nm()):askName()};
+/* The name is remembered on this device after it works once. */
+async function check(v){try{const j=await askAI({mode:'name',name:v});mem.set('name',j.name);setAI(true);return''}catch(e){if(e.message==='name'&&!$('nd').open)askName();return e.message==='name'?'That name isn’t on the list. Check the spelling and try again.':e.message==='busy'?'Too many tries. Wait a minute, then try again.':'Couldn’t reach the AI. Try again in a moment.'}}
+function askName(){$('ne').textContent='';$('ni').value=nm();$('nd').showModal();$('ni').select()}
+$('nm').onclick=askName;$('nx').onclick=()=>$('nd').close();
+$('nf').onsubmit=async e=>{e.preventDefault();const v=clean($('ni').value,40);if(!v){$('ne').textContent='Enter your name first.';return}$('ny').disabled=true;$('ne').textContent='Checking…';const m=await check(v);$('ny').disabled=false;$('ne').textContent=m;if(!m)$('nd').close();else $('ni').focus()};
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+const own=()=>{$('connect').hidden=location.hash!=='#setup';$('url').value=url()};own();addEventListener('hashchange',own);
+$('test').onclick=async()=>{const u=$('url').value.trim(),m=$('tmsg'),n=clean($('un').value,40);if(!/^https:\/\/\S+$/.test(u)){m.textContent='Enter the full address, starting with https://';return}if(!n){m.textContent='Enter one of your names, so the test can sign in.';return}m.textContent='Step 1 of 2: finding your Worker…';
+ try{const r=await fetch(u),j=await r.json();if(j.app!=='brainstormer')throw 0;if(!j.counter){m.textContent='Your Worker is running, but the daily counter isn’t attached. In Cloudflare, add a KV namespace binding named USES.';return}if(!j.ai){m.textContent='Your Worker is running, but the AI isn’t attached. In Cloudflare, add a Workers AI binding named AI.';return}}catch{m.textContent='No answer from that address. Check that you deployed the Brainstormer code, and that the address is exact.';return}
+ m.textContent='Step 2 of 2: asking the AI for a test idea…';
+ try{const j=await askAI({mode:'ideas',name:n,brief:{text:'Monthly reports take too long',type:'A problem'},avoid:[]},u);if(!j.ideas?.length)throw Error('');mem.set('url',u);mem.set('name',n);render();m.textContent=`Connected. Test idea: “${j.ideas[0].title}.” The AI switch now works on this device. To turn it on for visitors, put this address in the AI_URL line of brainstormer.html.`}
+ catch(e){render();m.textContent=e.message==='name'?'That name isn’t on your list. Add it to the names entry in your Cloudflare KV namespace.':(WHYNOT[e.message]||'The Worker answered, but the AI didn’t. ')+(e.message==='limit'||e.message==='used'?'Try again tomorrow.':'Wait a minute and test again.')}};
+$('forget').onclick=()=>{mem.set('url',null);$('url').value=AI_URL;aiOn=aiOn&&!!url();render();$('tmsg').textContent='Removed from this device.'};
+if(S.at==='ideas'&&!S.ideas.length)S.at='start';S.ideas.forEach(x=>delete x.pb);render();
+if(aiOn)check(nm());
+</script>
+</body>
+</html>

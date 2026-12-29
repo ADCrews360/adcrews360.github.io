@@ -50,6 +50,8 @@ dialog{background:var(--panel);color:var(--text);border:1.5px solid var(--teal);
 .ask{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}.card div>b{display:block;font-size:.95rem}
 @media print{th,td{border-color:#999}}
+/* locked paths and tours */
+.card.locked{border-color:#31566a;background:#051a28;color:#a5b9c5;cursor:default}.card.locked b{color:#8fadb9}.card.locked .soon{display:block;margin-top:6px;font-size:.85rem;font-weight:700}
 a.card{color:var(--text);text-decoration:none;display:block}a.card:hover{border-color:var(--teal)}
 </style>
 </head>
@@ -66,10 +68,13 @@ a.card{color:var(--text);text-decoration:none;display:block}a.card:hover{border-
 <noscript><p style="padding:20px">This app needs JavaScript.</p></noscript>
 <script>
 const PATHS={EXPLORE:['Explore','Brainstorming stage'],DISCOVER:['Discover','Find opportunities'],SOLVE:['Solve','Fix a problem']};
+/* Locked paths, and their guided tours. To open one, take its name out of this list. */
+const LOCKED=['EXPLORE','DISCOVER'];
+const tile=(k,href,title,text,cls='')=>LOCKED.includes(k)?`<div class="card locked"><b>🔒 ${title}</b>${text}<span class="soon">Coming soon</span></div>`:`<a class="card ${cls}" href="${href}"><b>${title}</b>${text}</a>`;
 const SAMPLES=[['Northstar Components','EXPLORE'],['Harborline Field Services','DISCOVER'],['SummitWorks Projects','SOLVE']];
 const $=s=>document.querySelector(s);
 const page=k=>'innovation-lab-'+k.toLowerCase()+'.html';
-const cards=()=>'<div class="grid">'+Object.entries(PATHS).map(([k,p])=>`<a class="card" href="${page(k)}"><b>${p[0]}</b>${p[1]}</a>`).join('')+'</div>';
+const cards=()=>'<div class="grid">'+Object.entries(PATHS).map(([k,p])=>tile(k,page(k),p[0],p[1])).join('')+'</div>';
 /* Demo stand-in for the AI path recommendation: simple keyword matching */
 function recommend(t){
   t=t.toLowerCase();
@@ -81,11 +86,11 @@ function recommend(t){
 const views={
   start:()=>`<main><h1>Start business case</h1><p class="select">SELECT YOUR PATH</p>${cards()}
     <div class="row"><button class="primary" id="help">Help me choose</button></div>
-    <h2>Samples: A guided tour</h2><div class="grid">${SAMPLES.map(s=>`<a class="card sample" href="${page(s[1])}?sample=1"><b>${s[0]}</b>${PATHS[s[1]][0]} data · Fictional</a>`).join('')}</div></main>`,
+    <h2>Samples: A guided tour</h2><div class="grid">${SAMPLES.map(s=>tile(s[1],page(s[1])+'?sample=1',s[0],PATHS[s[1]][0]+' data · Fictional','sample')).join('')}</div></main>`,
   help:()=>`<main><h1>What do you want to improve or solve?</h1><label for="q">One or two sentences</label><textarea id="q" rows="3" maxlength="1000"></textarea>
     <div class="row"><button class="primary" id="rec">Suggest a path</button><button id="back">Back</button></div><div id="out"></div></main>`,
   info:()=>`<main><button id="back">← Back</button><h1>Info</h1><p>Innovation Lab takes you from a concern to a short list of opportunities. Each path has its own page and process.</p>
-    <ul><li><b>Explore:</b> You have a broad idea or concern.</li><li><b>Discover:</b> You know the business area, but not what needs to change.</li><li><b>Solve:</b> You have a defined problem.</li></ul>
+    <ul><li><b>Explore (coming soon):</b> You have a broad idea or concern.</li><li><b>Discover (coming soon):</b> You know the business area, but not what needs to change.</li><li><b>Solve:</b> You have a defined problem.</li></ul>
     <p>Demo: no live AI yet. "Help me choose" uses simple keyword matching.</p></main>`
 };
 function show(v){
@@ -93,7 +98,7 @@ function show(v){
   if($('#help'))$('#help').onclick=()=>show('help');
   if($('#back'))$('#back').onclick=()=>show('start');
   if($('#rec'))$('#rec').onclick=()=>{const t=$('#q').value.trim();if(!t)return $('#q').focus();const r=recommend(t);
-    $('#out').innerHTML=`<div class="card"><b>Suggested: ${PATHS[r[0]][0]}</b>${r[1]} <span class="muted">(Demo)</span></div><p>Choose a path:</p>${cards()}`};
+    $('#out').innerHTML=`<div class="card"><b>Suggested: ${PATHS[r[0]][0]}</b>${r[1]} <span class="muted">(Demo)</span>${LOCKED.includes(r[0])?`<p style="margin:8px 0 0">${PATHS[r[0]][0]} is coming soon. For now, use <a href="brainstormer.html" style="color:var(--teal)">Brainstormer</a> to find ideas, or start with Solve.</p>`:''}</div><p>Choose a path:</p>${cards()}`};
 }
 $('#info').onclick=()=>show('info');
 show('start');

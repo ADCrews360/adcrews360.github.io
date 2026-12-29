@@ -209,10 +209,10 @@ const GUIDE={
   rules:["Opens with suggestions once the brief is accepted.", "\"Open standard\" shows the 30 standard capabilities.", "Suggestions come from your words, not AI. The sample uses written examples."]},
  assessment:{you:'Rate what happens today, not what should happen. Ask someone who does the work.',link:'Weak areas are where ideas should focus.',makes:'A "Start here" list of weak areas.',what:'A quick check of where the business is struggling.',process:["Rate each item from 1 to 5.", "Note where it could improve."],why:'So effort goes where it is needed most.',
   rules:["Opens once the brief is accepted or a capability is selected, or with \"Open standard\".", "Nine standard items are always listed. Your capabilities appear under them.", "1 is struggling and 5 is strong. Blank is fine."]},
- ideation:{you:'Include simple fixes and ones without technology.',link:'Shortlisted ideas become opportunities.',makes:'A shortlist of ideas.',what:'Develops ways to close the gaps.',process:["Review the ideas carried over from the assessment.", "Add your own.", "Use the Idea Generator for more.", "Pick the best."],why:'Comparing options beats settling on the first one.',
+ ideation:{you:'Include simple fixes and ones without technology.',link:'Shortlisted ideas become opportunities.',makes:'A shortlist of ideas.',what:'Develops ways to close the gaps.',process:["Review the ideas carried over from the assessment.", "Add your own.", "Add ideas from Brainstormer.", "Pick the best."],why:'Comparing options beats settling on the first one.',
   rules:["Opens once the brief is accepted, or with \"Open standard\".", "Every assessment note, and every item rated 1 or 2, becomes an idea.", "Picked ideas appear first in the Innovation Summary."]},
 };
-const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong.", "Becomes the objective in the Innovation Summary."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from the Idea Generator, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Idea Generator", "Five quick choices that add one new idea at a time.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Change a choice and generate again.", "New ideas join the list above."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
+const SECTIONS={"discovery": [["Discovery Brief", "A summary of your answers, sorted into sections you can edit.", "It lets you check what was understood.", "An agreed statement of the situation.", "Correct anything wrong.", "Becomes the objective in the Innovation Summary."]], "capability": [["AI generated capabilities", "Abilities the business may need for this problem, with a reason for each.", "It focuses attention before anyone picks a solution.", "Which abilities are involved.", "Does the reason match what you meant?", "Accepted ones are assessed next."], ["Add more assessments", "30 common capabilities in 10 areas.", "Catches what the suggestions miss.", "A complete enough set for this case.", "Choose abilities, not departments or software.", "Adds to your capability list."], ["Gaps and overlaps", "Flags for possible missing or duplicate capabilities.", "Gaps hide causes. Overlaps count them twice.", "Whether the list is sensible.", "A flag is a prompt, not a finding.", "Shown in the capability report."]], "assessment": [["Standard items", "Nine common trouble spots, from process efficiency to customer experience.", "They catch issues that a capability list can miss.", "A 1 to 5 rating where you can judge.", "Rate what happens now, not what should.", "Rated items appear in the Innovation Summary."], ["Capabilities", "The capabilities you selected, rated the same way.", "Shows which abilities are letting you down.", "A 1 to 5 rating for each.", "Weak ones show where ideas should focus.", "Come from Capability Intelligence."], ["Where could it improve", "A short note on each capability.", "A number alone does not say what to change.", "The improvement you can see.", "One practical sentence is enough.", "Appears in the Innovation Summary."]], "ideation": [["AI generated ideas", "One list: ideas from your assessment, from Brainstormer, and your own.", "Keeps every option in one place.", "Which ideas are worth pursuing.", "Pick the best. Remove the rest.", "Picked ideas appear in the summary."], ["Add ideas from Brainstormer", "Brings in the ideas you kept in the Brainstormer app.", "A blank page is the hardest part.", "Ideas aimed at your goal and weak spots.", "Keep only the ones worth a closer look.", "They join the list above, ready to pick."], ["Innovation Summary", "The objective, ratings, best ideas and open questions.", "It is what you hand on.", "A clear frame: what to pursue and why.", "Check the open questions before sharing.", "Goes to Architecture Studio. That connection is not built yet."]]};
 const explain=x=>`<details><summary>${x[0]}</summary>${['What is it?','Why does it matter?','What are we trying to establish?','What should you consider?','How does it connect?'].map((h,n)=>`<p><b>${h}</b> ${x[n+1]}</p>`).join('')}</details>`;
 const sectionGuide=key=>`<h3>Sections</h3>${SECTIONS[key].map(explain).join('')}`;
 function infoPage(){
@@ -385,7 +385,7 @@ const MODES=Object.keys(FOLLOW_UPS), PER_CATEGORY={Quick:2,Medium:3,Deep:4};
 /* Gaps worth asking about even when no word points to them */
 const CORE=['cause','evidence','measure','process','accountability','consequence','tried','barrier','trend'];
 /* Placeholder for live AI. Connect it later; return a question id from pickNext to override the rules. */
-const AI={ready:false,connected:false,connect(){/* add the live connection here; set connected=true only when it works */},pickNext(answers,asked){return null},generate(selection){return null}};
+const AI={ready:false,connected:false,connect(){/* add the live connection here; set connected=true only when it works */},pickNext(answers,asked){return null}};
 const bankItem=id=>BANK.find(q=>q.id===id);
 const unknown=v=>/^\s*(not sure|unsure|i?\s*(do not|don.?t) know|unknown|n\/?a)?\s*[.!]?\s*$/i.test(v||'');
 const known=()=>['b0','b1','b2','b3','b4'].concat(S.asked).map(k=>S.a[k]||'').filter(v=>!unknown(v)).join(' \n ');
@@ -635,145 +635,80 @@ function assessmentPage(){
   }];
 }
 
-const IDEA_QUESTIONS=[
- ['challenge','What should the ideas achieve?','Margins often fall below forecast.'],
- ['first','What should improve first?','Earlier sight of cost overruns.'],
- ['avoid','What is off the table?','Replacing the finance system.'],
- ['adopt','Who has to use the change?','Project managers and finance.']
-];
-const GOALS={money:'Make more money or margin',costs:'Lower costs',sales:'Increase sales',newcust:'Win new customers',keep:'Keep current customers',capacity:'Use spare capacity',speed:'Deliver faster',quality:'Improve quality',offer:'Create a new offer',work:'Improve how we work'};
-/* Built-in idea templates, used until live AI is connected. Each entry: [quick win, bigger change], each [title, what it means] */
-const GOAL_IDEAS={
- money:[[['Sell more to current customers','Offer a related product or service to people who already buy.'],['Launch a new offer','Package what you do well for a new kind of customer.']],
-        [['Review prices and discounts','Find where you undercharge or discount too easily.'],['Shift the mix','Put effort into the most profitable products and services, and less into the rest.']]],
- capacity:[[['Offer spare capacity to current customers','Ask which of them need more of it now.'],['Find new customers for it','Look for businesses with the opposite peaks or a shortage of what you have.']],
-        [['Sell it as a service','Turn the unused space, time or skill into something people can buy.'],['Partner to fill it','Team up with a company that brings the demand.']]],
- costs:[[['Cut one avoidable cost','Find spend that adds no value and stop it.'],['Redesign how spending is approved','Put budgets, owners and checks on the biggest costs.']],
-  [['Renegotiate top supplier terms','Ask your largest suppliers for better price or timing.'],['Combine suppliers','Buy more from fewer suppliers to get better rates.']]],
- sales:[[['Follow up on open quotes','Contact people who showed interest and have not bought.'],['Build a repeatable sales process','Set clear steps, owners and targets from lead to sale.']],
-  [['Offer an add-on','Suggest a related product or service at the point of sale.'],['Open a new sales channel','Sell online, through resellers or in a new area.']]],
- newcust:[[['Ask for referrals','Ask happy customers to introduce you.'],['Target a new market','Choose one new type of customer and shape an offer for them.']],
-  [['Offer a starter option','Give new buyers a small, low-risk first purchase.'],['Partner to reach new buyers','Team up with a business that already serves them.']]],
- keep:[[['Check in with top customers','Find problems before they leave.'],['Create a customer success role','Give someone ownership of keeping customers.']],
-  [['Fix the top complaint','Ask customers what frustrates them and fix that first.'],['Offer a loyalty or service plan','Give a reason to stay, such as a plan with extra benefits.']]],
- speed:[[['Remove one delay','Pick the slowest step and take out the wait or the repeat.'],['Redesign the flow','Map the work end to end and rebuild it with fewer handoffs.']],
-  [['Prepare common items in advance','Use templates and ready-made parts for frequent requests.'],['Automate the whole workflow','Let requests, checks and updates move without manual steps.']]],
- quality:[[['Add a final check','Use one short checklist before work goes out.'],['Build quality into each step','Set the standard and the owner at every stage.']],
-  [['Track repeat mistakes','Record errors and fix the most common cause.'],['Set up a quality review','Measure results monthly and act on the trends.']]],
- offer:[[['Bundle what you have','Package existing products or services together.'],['Create a new product or service','Design an offer around an unmet need.']],
-  [['Test an idea with five customers','Describe it and see who would pay.'],['Run a paid pilot','Build a small version and sell it to a few customers.']]],
- work:[[['Write down who does what','One page of roles, with a named owner for each result.'],['Redesign roles around outcomes','Group work so fewer people do fewer, clearer things.']],
-        [['Set decision limits','Say which decisions each level can make without asking.'],['Remove approval layers','Move routine decisions to the people doing the work.']]]
-};
-const AREA_IDEAS={
- eff:[['Remove one delay','Pick the slowest step and take out the wait or the repeat.'],['Redesign the flow','Map the work end to end and rebuild it with fewer handoffs.']],
- auto:[['Automate one repeat task','Start with the task people retype or chase most.'],['Automate the whole workflow','Let requests, checks and updates move without manual steps.']],
- integ:[['Share data between two systems','Stop copying by hand between the two used most.'],['Replace the weakest system','Move off the tool that limits the work.']],
- report:[['Agree one report','One shared view with the same numbers for everyone.'],['Build a live dashboard','Show current results as the work happens.']],
- account:[['Name one owner','Give each key result one accountable person.'],['Reorganize around ownership','Set up teams that own a result from start to finish.']],
- cost:[['Cut one avoidable cost','Find spend that adds no value and stop it.'],['Rework how costs are managed','Set budgets with owners and check them often.']],
- track:[['Add a weekly check-in','Review open actions and results every week.'],['Track work in one place','Use one list for actions, owners and due dates.']],
- visib:[['Flag problems early','Agree the warning signs and who is told.'],['Give everyone live status','Show progress and risks without having to ask.']],
- cx:[['Fix the top complaint','Ask customers what frustrates them and fix that first.'],['Redesign the customer journey','Rework each step from the customer\u2019s side.']]
-};
-const capIdea=(name,big)=>big?[`Rebuild ${name}`,'Rethink its roles, steps and tools together.']:[`Strengthen ${name}`,'Give it one owner, one measure and a monthly review.'];
-const SIZES={quick:'Quick wins',big:'Bigger changes'};
-const TYPES={people:'People',process:'Process',tech:'Technology',offer:'New offer'};
-const LIMITS={hires:'No new hires',budget:'Low budget',systems:'Keep current systems',soon:'Results in 90 days',vendors:'No new vendors'};
-const TYPE_IDEAS={
- people:[['Cross-train the team','So work does not wait on one person.'],['Bring in missing skills','Add the roles or expertise the work needs.']],
- process:[['Write the standard way','One short checklist for the most common work.'],['Rebuild one process end to end','Start from what the customer needs and drop the rest.']],
- tech:[['Use more of your current tools','Turn on features you already pay for.'],['Move to one platform','Bring the work into one connected system.']],
- offer:[['Bundle what you have','Package existing products or services together.'],['Create a new product or service','Design an offer around an unmet need.']]
-};
-/* template ideas that a limit rules out */
-const RULED_OUT={soon:['Replace the weakest system','Move to one platform','Automate the whole workflow','Redesign the flow','Rebuild one process end to end','Reorganize around ownership','Create a new product or service','Launch a new offer','Redesign the customer journey','Target a new market','Open a new sales channel','Run a paid pilot','Build a repeatable sales process','Build quality into each step','Create a customer success role','Shift the mix'],
- vendors:['Replace the weakest system','Move to one platform','Partner to fill it','Partner to reach new buyers'],
- hires:['Bring in missing skills'],systems:['Replace the weakest system','Move to one platform'],
- budget:['Create a customer success role','Open a new sales channel','Target a new market','Replace the weakest system','Move to one platform','Build a live dashboard','Automate the whole workflow','Bring in missing skills','Create a new product or service','Launch a new offer']};
-const focusOptions=()=>STANDARDS.map(a=>[a[0],a[1]]).concat(accepted().map(c=>['cap:'+c.name,c.name]));
-/* weak items from the assessment are preselected; the user can change them */
-const focusNow=()=>S.focusPick||focusOptions().map(o=>o[0]).filter(k=>{const r=k.startsWith('cap:')?rating(k.slice(4)):area(k);return r.score&&+r.score<=2}).slice(0,3);
-const chosen=(key,all)=>(S[key]||[]).filter(k=>all[k]);
-function generateIdeas(goal){
-  const size=S.size==='big'?1:0, focus=focusNow().filter(k=>focusOptions().some(o=>o[0]===k));
-  const types=chosen('types',TYPES), limits=chosen('limits',LIMITS);
-  const fromAI=AI.connected&&AI.generate({goal,size,focus,types,limits,answers:S.a});
-  if(fromAI)return fromAI;
-  const out=limits.flatMap(k=>RULED_OUT[k]);
-  if(limits.includes('soon'))focus.forEach(k=>{if(k.startsWith('cap:'))out.push('Rebuild '+k.slice(4))});
-  /* take one from each choice in turn, so every choice shows up */
-  const groups=[focus.map(k=>k.startsWith('cap:')?capIdea(k.slice(4),size):AREA_IDEAS[k][size]),types.map(k=>TYPE_IDEAS[k][size]),GOAL_IDEAS[goal].map(g=>g[size])].map(g=>g.filter(x=>!out.includes(x[0])));
-  const list=[];for(let n=0;n<Math.max(...groups.map(g=>g.length));n++)groups.forEach(g=>{if(g[n])list.push({title:g[n][0],description:g[n][1]})});
-  return list;
+/* short idea used when a weak item has no note */
+const AREA_IDEA={eff:'Remove one delay',auto:'Automate one repeat task',integ:'Share data between two systems',report:'Agree one report',account:'Name one owner',cost:'Cut one avoidable cost',track:'Add a weekly check-in',visib:'Flag problems early',cx:'Fix the top complaint'};
+/* ---- Ideas from Brainstormer ----
+   Brainstormer saves in this browser under bs.session. It can also save a file, for use on another device. */
+const BS_APP='ADCREWS360 Brainstormer';
+const bsText=(v,n)=>typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,n):'';
+function bsSaved(){
+  try{const x=JSON.parse(localStorage.getItem('bs.session'));const all=((x&&x.ideas)||[]).filter(i=>i&&i.title), kept=all.filter(i=>i.keep);
+    return{ideas:kept.length?kept:all,kept:!!kept.length}}catch(e){return{ideas:[],kept:false}}
+}
+/* adds ideas to the list, set up like the AI generated ones; skips any already there */
+function importIdeas(list){
+  let added=0,skipped=0;
+  list.slice(0,100).forEach(x=>{
+    const title=bsText(x&&x.title,120);if(!title)return;
+    const old=S.ideas.find(i=>i.title.toLowerCase()===title.toLowerCase());
+    if(old&&old.status!=='DISCARDED'){skipped++;return}
+    const data=newIdea(title,bsText(x.idea,400),{bs:true,benefit:bsText(x.why,400),assumption:bsText(x.risk,400),test:bsText(x.test,400),measure:bsText(x.measure,200)});
+    if(old)Object.assign(old,data,{from:undefined});else S.ideas.push(data);
+    added++;
+  });
+  const n=(k,w)=>k+' '+w+(k===1?'':'s');
+  S.bsNote=added?`Added ${n(added,'idea')}.${skipped?` ${n(skipped,'idea')} already in your list.`:''}`:skipped?'Those ideas are already in your list.':'No ideas were found.';
+  S.openIdea=null;save();render();
+  const el=$('#ideaTop');if(added&&el)el.scrollIntoView({block:'start'});
 }
 const newIdea=(title,description,extra)=>({title,description,category:'',capability:'',cause:'',benefit:'',assumption:'',status:'NEW',source:'AI_SUGGESTION',...extra});
 /* ideas carried over from the assessment: every note, and every item rated 1 or 2 */
 function syncIdeas(){
   const ideas=S.ideas||(S.ideas=[]);
-  const rows=STANDARDS.map(a=>[a[0],a[1],area(a[0]),()=>AREA_IDEAS[a[0]][0][0]]).concat(accepted().map(c=>['cap:'+c.name,c.name,rating(c.name),()=>capIdea(c.name,0)[0]]));
+  const rows=STANDARDS.map(a=>[a[0],a[1],area(a[0]),()=>AREA_IDEA[a[0]]]).concat(accepted().map(c=>['cap:'+c.name,c.name,rating(c.name),()=>'Strengthen '+c.name]));
   const wanted=new Map(rows.filter(([,,r])=>(r.why||'').trim()||(r.score&&+r.score<=2)).map(([k,name,r,fallback])=>[k,[(r.why||'').trim()||fallback(),'From assessment: '+name]]));
   for(let n=ideas.length-1;n>=0;n--){const x=ideas[n];if(x.from&&x.status==='NEW'&&!wanted.has(x.from))ideas.splice(n,1)}
   wanted.forEach(([title,description],from)=>{const x=ideas.find(i=>i.from===from);
     if(!x)ideas.push(newIdea(title,description,{from}));else if(x.status!=='DISCARDED')Object.assign(x,{title,description});
     else if(x.title!==title)Object.assign(x,{title,description,status:'NEW'})}); /* a new note brings a removed idea back */
 }
-/* preselect a goal from the user's own words; they can change it */
-function guessGoal(){
-  const t=[S.a.b1,S.a.b2,briefText('Problem or Need')].join(' ');
-  return /\brole|responsib|decision|hand.?off/i.test(t)?'work':/capacity|warehouse|under.?used|\bidle|\bspare/i.test(t)?'capacity':/revenue|margin|money|sales|profit|pric|formulary|grow/i.test(t)?'money':'work';
-}
 function ideationPage(){
   syncIdeas();
-  const std=!briefOk();
-  const goal=GOALS[S.goal]?S.goal:guessGoal(), focus=focusNow(), size=SIZES[S.size]?S.size:'quick';
-  const chips=(list,attr,isOn)=>list.map(([k,v])=>`<button ${attr}="${esc(k)}" class="${isOn(k)?'primary':''}" aria-pressed="${isOn(k)}">${v}</button>`).join('');
-  const group=(title,hint,list,attr,isOn)=>`<p><b>${title}</b>${hint?` <span class="muted">${hint}</span>`:''}</p><div class="row" role="group" aria-label="${title.slice(3)}">${chips(list,attr,isOn)}</div>`;
-  const many=(key,all)=>[Object.entries(all),'data-multi="'+key+'" data-k2',k=>chosen(key,all).includes(k)];
   const shown=S.ideas.map((x,n)=>[x,n]).filter(([x])=>x.title.trim()&&!['DISCARDED','MERGED'].includes(x.status));
-  shown.sort((a,b)=>(b[0].title===S.latest)-(a[0].title===S.latest)||(a[0].source==='USER_INPUT')-(b[0].source==='USER_INPUT'));
+  shown.sort((a,b)=>!!b[0].bs-!!a[0].bs||(a[0].source==='USER_INPUT')-(b[0].source==='USER_INPUT'));
   const picks=shown.filter(([x])=>x.status==='PROMOTED').length;
-  const current=S.brief&&S.brief.items.find(x=>x.label==='Problem or Need');
-  const goals=`<details id="goals" ${S.goalsOpen?'open':''}><summary>Add goals and limits (optional)</summary>${IDEA_QUESTIONS.map(q=>box(q[1],'idea|'+q[0],(S.idea||{})[q[0]]??(S.sample&&!std?q[2]:q[0]==='challenge'&&current&&!std?current.text:''))).join('')}</details>`;
-  const card=([x,n])=>{const on=x.status==='PROMOTED', open=S.openIdea===n;return`<div class="card item idea" data-idea-card><div class="txt"><b>${esc(x.title)}</b><span class="muted">${esc([x.title===S.latest?'New':'',x.source==='USER_INPUT'?'Added by you':x.description].filter(Boolean).join(' · '))}</span></div>
+  const saved=bsSaved(), count=saved.ideas.length;
+  const card=([x,n])=>{const on=x.status==='PROMOTED', open=S.openIdea===n;return`<div class="card item idea" data-idea-card><div class="txt"><b>${esc(x.title)}</b><span class="muted">${esc([x.bs?'From Brainstormer':'',x.source==='USER_INPUT'?'Added by you':x.description].filter(Boolean).join(' · '))}</span></div>
       <div class="acts"><button data-pick="${n}" class="${on?'primary':''}" aria-pressed="${on}">${on?'★ Picked':'☆ Pick'}</button><button data-open-idea="${n}" aria-expanded="${open}">Detail</button><button data-gone="${n}">Remove</button></div>
-      ${open?`<div class="more">${box('How would it help?','ideas|'+n+'|benefit',x.benefit)}${box('What could get in the way?','ideas|'+n+'|assumption',x.assumption)}</div>`:''}</div>`};
-  const html=`<h2 id="ideaTop">AI generated ideas</h2><p class="muted">Pick the ones worth a closer look.${AI.connected?'':' AI is not connected yet. These come from your assessment and built-in templates.'}</p>
-    ${shown.map(card).join('')||'<p class="muted">None yet. Rank the business, or use the Idea Generator below.</p>'}
+      ${open?`<div class="more">${box('How would it help?','ideas|'+n+'|benefit',x.benefit)}${box('What could get in the way?','ideas|'+n+'|assumption',x.assumption)}${x.test?`<p><b>First small test:</b> ${esc(x.test)}</p>`:''}${x.measure?`<p><b>How to measure it:</b> ${esc(x.measure)}</p>`:''}</div>`:''}</div>`};
+  const html=`<h2 id="ideaTop">AI generated ideas</h2><p class="muted">Pick the ones worth a closer look.${AI.connected?'':' AI is not connected yet. These come from your assessment and from Brainstormer.'}</p>
+    ${shown.map(card).join('')||'<p class="muted">None yet. Rank the business, or add ideas from Brainstormer below.</p>'}
     <label for="newIdea">Add your own idea</label>
     <div class="row"><input id="newIdea" maxlength="80" autocomplete="off" placeholder="Type an idea" style="flex:1;min-width:0"><button id="addidea">Add</button></div>
-    <h2>Idea Generator</h2><div class="card item">
-      ${group('1. Your goal','',Object.entries(GOALS),'data-goal',k=>goal===k)}
-      ${group('2. Where to look','Weak ratings are preselected.',focusOptions(),'data-focus',k=>focus.includes(k))}
-      ${group('3. Type of change','Optional.',...many('types',TYPES))}
-      ${group('4. How big a change','',Object.entries(SIZES),'data-size',k=>size===k)}
-      ${group('5. Limits','Optional.',...many('limits',LIMITS))}
-      <div class="row"><button class="primary" id="gen">Generate an idea</button></div></div>
-    ${goals}<p class="muted">${picks} picked</p><div class="row"><button class="primary" data-report="all">View summary</button><button id="docs">Create documents for Architecture Studio</button><span class="muted" id="docsNote" role="status"></span></div>`;
+    <h2>Add ideas from Brainstormer</h2><div class="card item">
+      <p>${count?`${saved.kept?`${count} kept ${count===1?'idea is':'ideas are'}`:`${count} ${count===1?'idea is':'ideas are'}`} saved on this device.`:'No Brainstormer ideas are saved on this device yet.'}</p>
+      <div class="row">${count?`<button class="primary" id="bsAdd">Add saved ideas</button>`:''}<button id="bsUp" class="${count?'':'primary'}">Upload ideas file</button><input type="file" id="bsFile" accept=".json,application/json" hidden></div>
+      <p class="muted" style="margin:0">Need more? <a href="brainstormer.html" style="color:var(--teal)">Open Brainstormer</a>, keep the ideas you like, then come back here. Use a file to bring them from another device.</p>
+      <p id="bsMsg" role="status" style="margin:8px 0 0">${esc(S.bsNote||'')}</p></div>
+    <p class="muted">${picks} picked</p><div class="row"><button class="primary" data-report="all">View summary</button><button id="docs">Create documents for Architecture Studio</button><span class="muted" id="docsNote" role="status"></span></div>`;
   return[html,()=>{
     bindFields();
     const keepTyped=change=>{const t=$('#newIdea').value;go(change);$('#newIdea').value=t};
     const add=()=>{const t=$('#newIdea').value.trim();if(!t)return ask('Type an idea first.');
       S.ideas.push(newIdea(t,'',{source:'USER_INPUT'}));go({});$('#newIdea').focus()};
     $('#addidea').onclick=add;$('#newIdea').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
-    document.querySelectorAll('[data-goal]').forEach(el=>el.onclick=()=>keepTyped({goal:el.dataset.goal}));
-    document.querySelectorAll('[data-size]').forEach(el=>el.onclick=()=>keepTyped({size:el.dataset.size}));
-    document.querySelectorAll('[data-focus]').forEach(el=>el.onclick=()=>{const k=el.dataset.focus, now=focusNow();keepTyped({focusPick:now.includes(k)?now.filter(x=>x!==k):now.concat(k)})});
-    document.querySelectorAll('[data-multi]').forEach(el=>el.onclick=()=>{const key=el.dataset.multi,k=el.getAttribute('data-k2'),now=S[key]||[];keepTyped({[key]:now.includes(k)?now.filter(x=>x!==k):now.concat(k)})});
-    $('#gen').onclick=()=>{
-      /* one new idea per click; earlier ones stay */
-      const have=new Set(S.ideas.map(x=>x.title.toLowerCase()));
-      const next=generateIdeas(goal).find(x=>!have.has(x.title.toLowerCase()));
-      if(!next)return ask('No new ideas for these choices. Try changing one.');
-      S.ideas.push(newIdea(next.title,next.description,{stuck:true}));
-      keepTyped({openIdea:null,latest:next.title});
-      $('[data-idea-card]').scrollIntoView({block:'center'});
+    if($('#bsAdd'))$('#bsAdd').onclick=()=>importIdeas(bsSaved().ideas);
+    $('#bsUp').onclick=()=>$('#bsFile').click();
+    $('#bsFile').onchange=async e=>{
+      const f=e.target.files[0];e.target.value='';if(!f)return;
+      let d=null;try{if(f.size<1e6)d=JSON.parse(await f.text())}catch(x){}
+      if(!d||d.app!==BS_APP||!Array.isArray(d.ideas))return ask('That is not a Brainstormer ideas file. In Brainstormer, open your brief and choose "Save ideas file".');
+      importIdeas(d.ideas);
     };
     document.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{const x=S.ideas[+el.dataset.pick];x.status=x.status==='PROMOTED'?'NEW':'PROMOTED';go({})});
     document.querySelectorAll('[data-gone]').forEach(el=>el.onclick=()=>{S.ideas[+el.dataset.gone].status='DISCARDED';go({openIdea:null})});
     document.querySelectorAll('[data-open-idea]').forEach(el=>el.onclick=()=>{const n=+el.dataset.openIdea;keepTyped({openIdea:S.openIdea===n?null:n})});
     $('#docs').onclick=()=>{$('#docsNote').textContent='Not available yet.'};
-    $('#goals').ontoggle=e=>{S.goalsOpen=e.target.open;save()};
   }];
 }
 
@@ -838,7 +773,7 @@ const objective=()=>bullets([['Problem or need',problemNow()],['Result wanted',f
 const scoreRow=(name,r)=>`<tr><td>${name}</td><td class="s${r.score||0}">${r.score?r.score+' · '+SCALE[r.score-1]:'Not rated'}</td><td>${esc(r.why||'')||'—'}</td></tr>`;
 const capTable=()=>tbl(['Item','Rating','Where it could improve'],STANDARDS.filter(a=>area(a[0]).score||area(a[0]).why).map(a=>scoreRow(a[1],area(a[0]))).concat(accepted().map(c=>scoreRow(c.name,rating(c.name)))));
 const picked=()=>liveIdeas().filter(x=>x.status==='PROMOTED');
-const ideaList=()=>bullets(picked().map(x=>`<b>${esc(x.title)}</b>${x.benefit?'<br>How it helps: '+esc(x.benefit):''}${x.assumption?'<br>Could get in the way: '+esc(x.assumption):''}`));
+const ideaList=()=>bullets(picked().map(x=>`<b>${esc(x.title)}</b>${x.bs&&x.description?'<br>'+esc(x.description):''}${x.benefit?'<br>How it helps: '+esc(x.benefit):''}${x.assumption?'<br>Could get in the way: '+esc(x.assumption):''}${x.test?'<br>First small test: '+esc(x.test):''}`));
 function openQuestions(){
   const out=[], skipped=questions().filter(q=>unknown(S.a[q[0]])).length;
   if(skipped)out.push(`${skipped} interview ${skipped===1?'question':'questions'} unanswered`);
@@ -885,10 +820,10 @@ function startSample(){
   S.caps=PROPOSED.map(p=>({name:p[0],reason:p[1],confidence:p[2],check:p[3],source:'AI_SUGGESTION',status:'ACCEPTED'}))
     .concat({name:SAMPLE_OWN_CAP.name,reason:SAMPLE_OWN_CAP.reason,source:'USER_INPUT',status:'ACCEPTED'});
   sampleRatings();
-  Object.assign(S,{goal:'money',size:'quick',types:['people','process','tech'],limits:['hires','systems']});
   syncIdeas();
-  const have=new Set(S.ideas.map(x=>x.title.toLowerCase()));
-  S.ideas.push(...generateIdeas('money').filter(x=>!have.has(x.title.toLowerCase())).slice(0,3).map(x=>newIdea(x.title,x.description,{stuck:true})));
+  S.ideas.push(newIdea('Remove one delay','Pick the slowest step and take out the wait or the repeat.'),
+    newIdea('Cross-train the team','So work does not wait on one person.'),
+    newIdea('Sell more to current customers','Offer a related product or service to people who already buy.'));
   S.ideas.push(newIdea('Hold a 15-minute margin check every Friday','',{source:'USER_INPUT',benefit:'Keeps cost on the agenda with no new system.'}),
     newIdea('Add a change-request form to every fixed-price job','',{source:'USER_INPUT',benefit:'Extra work gets approved and billed.'}));
   SAMPLE_PICKS.concat([['Hold a 15-minute margin check every Friday'],['Add a change-request form to every fixed-price job']]).forEach(([title,benefit,assumption])=>{
@@ -897,7 +832,7 @@ function startSample(){
 }
 const screens={
 start(){
-  return[`<main><h1>Solve</h1><p class="muted">For when you know the direction: a problem to fix or a need to meet.</p><div class="row" role="group" aria-label="Depth">${MODES.map(m=>`<button data-depth="${m}" class="${S.depth===m?'primary':''}" aria-pressed="${S.depth===m}" ${m==='Quick'?'':'disabled title="Locked for now"'}>${m==='Quick'?'':'🔒 '}${m==='Deep'?'Deep dive':m}</button>`).join('')}</div><p class="muted">${S.depth}: 5 main questions and up to ${FOLLOW_UPS[S.depth]} follow-ups.${AI.connected?'':` Up to ${AI_EXTRA[S.depth]} AI follow-ups will be added once AI is connected.`}</p><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
+  return[`<main><h1>Solve</h1><p class="muted">For when you know the direction: a problem to fix or a need to meet.</p>${S.fromBs&&bsSaved().ideas.length?'<div class="notice">Your Brainstormer ideas are ready. Start a case, then add them in Innovation &amp; Ideation.</div>':''}<div class="row" role="group" aria-label="Depth">${MODES.map(m=>`<button data-depth="${m}" class="${S.depth===m?'primary':''}" aria-pressed="${S.depth===m}" ${m==='Quick'?'':'disabled title="Locked for now"'}>${m==='Quick'?'':'🔒 '}${m==='Deep'?'Deep dive':m}</button>`).join('')}</div><p class="muted">${S.depth}: 5 main questions and up to ${FOLLOW_UPS[S.depth]} follow-ups.${AI.connected?'':` Up to ${AI_EXTRA[S.depth]} AI follow-ups will be added once AI is connected.`}</p><div class="grid"><button class="card" id="new"><b>New case</b>Start from your own</button><button class="card sample" id="demo"><b>${SAMPLES[0].name}</b>Solve data · Fictional</button></div></main>`,
   ()=>{document.querySelectorAll('[data-depth]').forEach(el=>el.onclick=()=>go({depth:el.dataset.depth}));
     $('#new').onclick=()=>go({...fresh(),depth:S.depth,screen:'setup'});$('#demo').onclick=startSample}];
 },
@@ -1056,6 +991,8 @@ aiLabel();
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-report]');if(b){go({report:b.dataset.report});scrollTo(0,0)}});
 $('#info').onclick=()=>go({info:true});
 $('#reset').onclick=()=>ask('Reset? This erases your saved case.',()=>{go(fresh());scrollTo(0,0)});
+/* arriving from Brainstormer: go straight to the ideas module if a case is open */
+if(/[?&]ideas/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}if(S.screen==='shell')S.view='ideation';else S.fromBs=true}
 if(/[?&]sample/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}if(S.screen==='shell'&&!S.sample){render();ask('Replace your saved case with the sample?',startSample)}else startSample()}else render();
 </script>
 </body>

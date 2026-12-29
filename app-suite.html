@@ -294,6 +294,34 @@
       .suite-back:hover,
       .suite-back:focus-visible { transform: none; }
     }
+    /* Brainstormer: wide first section above the three apps */
+    .suite-feature { max-width: 1640px; margin: clamp(30px, 3.4vw, 50px) auto 0; }
+    .suite-feature + .suite-cards { margin-top: clamp(26px, 3vw, 44px); }
+    .suite-feature .suite-card-link { min-height: 0; padding-bottom: 28px; }
+    .suite-feature .suite-launch { margin-top: 22px; }
+    .suite-feature .suite-card-title span { display: inline; }
+    .suite-cards .suite-card-description { margin-bottom: 20px; }
+    @media (min-width: 761px) {
+      .suite-feature .suite-card-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 48px); text-align: left; padding: clamp(22px, 2.2vw, 34px) clamp(24px, 3vw, 48px); }
+      .suite-feature .suite-icon { margin: 0; }
+      .suite-feature .suite-rule { margin: 14px 0 12px; background: linear-gradient(90deg, rgba(25, 227, 208, .8), transparent); }
+      .suite-feature .suite-card-description { max-width: none; margin: 0; }
+      .suite-feature .suite-launch { margin: 0; min-width: 0; white-space: nowrap; }
+    }
+    @media (max-width: 760px) { .suite-feature { max-width: 480px; } }
+
+    /* Locked apps: not clickable. To unlock one, change its <div class="suite-card-link suite-locked">
+       back to <a class="suite-card-link" href="..."> and its button text back to LAUNCH APP. */
+    .suite-locked { border-color: #3f6674; box-shadow: none; background: linear-gradient(145deg, #06212f, #031824); cursor: default; }
+    .suite-locked::before { display: none; }
+    .suite-locked:hover { transform: none; box-shadow: none; }
+    .suite-locked .suite-icon, .suite-locked .suite-card-title span { color: #7fa3ae; filter: none; }
+    .suite-locked .suite-card-title, .suite-locked .suite-card-category { color: #c3d2da; }
+    .suite-locked .suite-card-description { color: #aabdc7; }
+    .suite-locked .suite-rule { background: linear-gradient(90deg, transparent, #3f6674, transparent); }
+    .suite-locked .suite-launch { border-color: #3f6674; color: #c3d2da; box-shadow: none; gap: 12px; }
+    .suite-locked .suite-launch svg { width: 1.1em; height: 1.1em; }
+    .suite-card-wrap.is-locked .suite-step { color: #7fa3ae; text-shadow: none; }
   </style>
 </head>
 <body>
@@ -304,6 +332,27 @@
     <p class="suite-eyebrow">ENTERPRISE APPLICATION SUITE</p>
     <h1 class="suite-title" id="suite-title">EXPERIENCE TRUE <span>INNOVATION</span></h1>
     <p class="suite-intro">Explore how strategy, business architecture, and integrated transformation come together to solve real business challenges.</p>
+
+    <section class="suite-feature" aria-label="Start with an idea">
+      <div class="suite-step">IDEATE</div>
+      <a class="suite-card-link" href="brainstormer.html" aria-label="Launch Brainstormer">
+        <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 84C43 73 30 67 30 49a30 30 0 0 1 60 0c0 18-13 24-14 35Z" fill="rgba(25,227,208,.13)"/>
+            <path d="M46 96h28M52 108h16"/>
+            <path d="M65 34 52 53h16L55 72"/>
+            <path d="M60 6v-1M18 20l5 5M102 20l-5 5M9 52h7M104 52h7"/>
+          </g>
+        </svg>
+        <div>
+          <h2 class="suite-card-title">BRAIN<span>STORMER</span></h2>
+          <div class="suite-rule"></div>
+          <p class="suite-card-category">Rapid Idea Generation</p>
+          <p class="suite-card-description">Turn a rough problem or goal into ranked ideas and a one-page brief.</p>
+        </div>
+        <span class="suite-launch">LAUNCH APP <span class="suite-launch-arrow">→</span></span>
+      </a>
+    </section>
 
     <section class="suite-cards" aria-label="Enterprise applications">
       <div class="suite-card-wrap">
@@ -325,9 +374,9 @@
         </a>
       </div>
 
-      <div class="suite-card-wrap">
+      <div class="suite-card-wrap is-locked">
         <div class="suite-step">DESIGN</div>
-        <a class="suite-card-link" href="architecture-studio.html" aria-label="Launch Architecture Studio">
+        <div class="suite-card-link suite-locked">
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <path d="m60 12 48 23-48 23L12 35 60 12Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="rgba(25,227,208,.13)"/>
             <path d="m16 52 44 22 44-22M16 70l44 22 44-22M16 88l44 22 44-22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -336,13 +385,13 @@
           <div class="suite-rule"></div>
           <p class="suite-card-category">Business Architecture</p>
           <p class="suite-card-description">Design connected people, processes, data, and technology solutions.</p>
-          <span class="suite-launch">LAUNCH APP <span class="suite-launch-arrow">→</span></span>
-        </a>
+          <span class="suite-launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>COMING SOON</span>
+        </div>
       </div>
 
-      <div class="suite-card-wrap">
+      <div class="suite-card-wrap is-locked">
         <div class="suite-step">TRANSFORM</div>
-        <a class="suite-card-link" href="transformation-engine.html" aria-label="Launch Transformation Engine">
+        <div class="suite-card-link suite-locked">
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16.8 44.3A46 46 0 0 1 101.7 40.6M90.4 34.1L101.7 40.6L103.9 27.8M103.2 75.7A46 46 0 0 1 18.3 79.4M29.6 85.9L18.3 79.4L16.1 92.2"/>
@@ -354,8 +403,8 @@
           <div class="suite-rule"></div>
           <p class="suite-card-category">Integrated Transformation</p>
           <p class="suite-card-description">Turn strategic priorities into coordinated execution and measurable results.</p>
-          <span class="suite-launch">LAUNCH APP <span class="suite-launch-arrow">→</span></span>
-        </a>
+          <span class="suite-launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>COMING SOON</span>
+        </div>
       </div>
     </section>
 
