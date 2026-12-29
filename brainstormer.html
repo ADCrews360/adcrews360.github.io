@@ -18,15 +18,25 @@
 <style>
 :root{color-scheme:dark;--bg:#050f18;--field:#0f1e2a;--sheet:#122330;--rule:#2b4150;--teal:#36e0c2;--ink:#f5f8fa;--mut:#a7b7c2;--h:Manrope,system-ui,sans-serif;--vh:100dvh}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0 auto;max-width:560px;min-height:var(--vh);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 "DM Sans",system-ui,sans-serif;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));overflow-x:hidden}
+body{margin:0 auto;max-width:560px;min-height:var(--vh);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 "DM Sans",system-ui,sans-serif;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));overflow-x:clip}
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}h1:focus{outline:none}
 p,h1,h2,h3{margin:0}
-/* top */
-.top,.brand{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(14px,env(safe-area-inset-top))}
-.top{margin:0 -12px;display:flex;align-items:center;gap:14px;padding-bottom:6px}.top button{width:44px;height:44px;flex:none;display:grid;place-items:center}
-#bar{flex:1;height:3px;border-radius:2px;background:#20323f}#bar div{height:3px;border-radius:2px;background:var(--teal);transition:width .4s ease}
-.brand{display:flex;justify-content:space-between;align-items:center}.brand a{min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none}.brand .name{font:700 15px var(--h);letter-spacing:1.4px}.brand .suite{font-size:15px;color:var(--mut)}
+/* App header: the same one in every ADCREWS360 app */
+header.app{display:block;position:sticky;top:0;z-index:6;padding:0;border:0;box-shadow:none;min-height:0;background:linear-gradient(90deg,#072231,#050f18 62%)}
+header.app [hidden]{display:none!important}
+.hrow{display:flex;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left))}
+.hrow button{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:0;border-radius:0;padding:0;margin:0;color:#f5f8fa}
+#back{margin-left:-12px}
+.hmark{width:46px;height:46px;flex:none;border:2px solid #36e0c2;border-radius:50%;display:grid;place-items:center;font:800 15px Manrope,sans-serif;color:#f5f8fa;text-decoration:none}
+.hname{flex:1;min-width:0;margin-left:12px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.hname a{font:700 11.5px Manrope,sans-serif;letter-spacing:.16em;color:#36e0c2;text-decoration:none;padding:3px 0}
+.hname b{font:800 clamp(17px,5.1vw,22px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:#f5f8fa}.hname em{font-style:normal;color:#36e0c2}
+.hname button{display:block;width:auto;height:auto;padding:2px 0 6px;margin:0 0 -6px;cursor:pointer;text-align:left}@media(hover:hover){.hname a:hover,.hname button:hover b{text-decoration:underline;text-underline-offset:4px}}
+.hsuite{display:none;font-size:15px;color:#a7b7c2;text-decoration:none;padding:12px}@media(min-width:620px){.hsuite{display:block}}
+@media(max-width:359px){.hmark{width:38px;height:38px;font-size:13px}.hname{margin-left:9px}.hname b{font-size:15px}.hname a{font-size:10px}.hrow{padding-left:14px}.hrow button{width:40px}}
+#bar{height:3px;background:#20323f}#bar div{height:3px;background:#36e0c2;transition:width .4s ease}#bar.full div{transition:none}
+header.app{margin:0 calc(50% - 50vw);width:100vw}
 .ring{width:40px;height:40px;flex:none;border:1.5px solid var(--teal);border-radius:50%;display:grid;place-items:center;font:800 13px var(--h)}
 /* screens */
 main{flex:1;display:flex;flex-direction:column;gap:26px;padding:38px 0 30px}[data-at=start] main{justify-content:center;gap:18px;padding:28px 0}
@@ -48,7 +58,7 @@ textarea,input[type=text],input[type=url]{width:100%;background:var(--field);bor
 .others{display:flex;flex-direction:column;gap:10px;padding-top:14px;scroll-margin-top:70px}.others h2{margin-bottom:4px}.other{background:var(--field);border-radius:18px;padding:16px 18px}.tools{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.pill{background:var(--field);border-radius:22px;padding:0 17px;min-height:44px;font-size:15px;font-weight:500}.pill[aria-pressed=true]{background:#14503f;background:color-mix(in srgb,var(--teal) 30%,var(--field));font-weight:700}
 .wait{margin:auto 0;display:flex;flex-direction:column;gap:26px}.pulse{height:3px;border-radius:2px;background:#20323f;overflow:hidden}.pulse i{display:block;width:34%;height:3px;background:var(--teal);animation:p 1.5s ease-in-out infinite}@keyframes p{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
-.ai{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500}.ai i{width:51px;height:31px;border-radius:16px;background:#4a5c69;position:relative;flex:none;transition:background .2s}.ai i:after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s}.ai[aria-checked=true] i{background:#1c9c86}.ai[aria-checked=true] i:after{transform:translateX(20px)}.ai small{color:var(--mut);font-size:15px}
+.ai{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500}.ai i{width:51px;height:31px;border-radius:16px;background:#4a5c69;position:relative;flex:none;transition:background .2s}.ai i:after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s}.ai[aria-checked=true] i{background:#1c9c86}.ai[aria-checked=true] i:after{transform:translateX(20px)}.ai.off{cursor:default;color:var(--mut)}.ai.off i{background:#0a2236;border:1px solid var(--teal)}.ai.off i:after{top:1px;left:1px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 11V7.5a4 4 0 0 1 8 0V11' fill='none' stroke='%2303111e' stroke-width='2.6'/%3E%3Crect x='5' y='10.5' width='14' height='10.5' rx='2' fill='%2303111e'/%3E%3C/svg%3E") center/17px no-repeat}.ai small{color:var(--mut);font-size:15px}
 /* brief */
 .paper{background:#f8fafa;color:#13202a;border-radius:22px;padding:30px 24px 24px;margin:0 -12px;display:flex;flex-direction:column;gap:19px;font-size:16px}[data-at=brief] main{padding-top:14px}
 .paper h1{font:700 29px/1.16 var(--h);letter-spacing:-.8px;text-wrap:pretty}.paper h2{font:700 14px "DM Sans",sans-serif;color:#0b5f54;margin-bottom:3px}.kind{font-size:14px;color:#566872;margin-bottom:-10px}
@@ -56,6 +66,7 @@ textarea,input[type=text],input[type=url]{width:100%;background:var(--field);bor
 /* sheets */
 dialog{background:var(--sheet);color:var(--ink);border:0;padding:0}dialog::backdrop{background:#02080dcc}
 #sheet{width:100%;max-width:560px;margin:auto auto 0;border-radius:28px 28px 0 0;max-height:88dvh;overflow:auto;overscroll-behavior:contain}#sheet[open]{animation:sh .28s ease-out}@keyframes sh{from{transform:translateY(60px);opacity:0}}
+@media(min-width:620px){#sheet{margin:auto;max-width:500px;border-radius:24px;max-height:calc(100vh - 48px)}#sheet.drop{margin:78px 14px auto auto;width:330px;border-radius:20px;max-height:calc(100vh - 94px);box-shadow:0 18px 60px #000a}#sheet[open]{animation-name:dr}}@keyframes dr{from{transform:translateY(-10px);opacity:0}}
 #sb{padding:26px 24px max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}#sb>h2{padding-right:50px}#sx{position:absolute;right:12px;top:14px;width:44px;height:44px;display:grid;place-items:center;color:var(--mut)}
 .row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;text-decoration:none;font-weight:500}.links{display:flex;flex-direction:column;padding-bottom:10px;border-bottom:1px solid var(--rule)}.links .row{font:700 20px var(--h);min-height:58px}
 .msg{background:#0b1a25;border-radius:18px;padding:16px 18px}#sb input,#sb textarea{background:#0b1a25}#sb .pill{background:#0b1a25}#sb .pill[aria-pressed=true]{background:#1b5a58}
@@ -64,12 +75,14 @@ dialog{background:var(--sheet);color:var(--ink);border:0;padding:0}dialog::backd
 #connect{border-top:1px solid var(--rule);padding:26px 0;display:flex;flex-direction:column;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pulse i{width:100%}}
 @page{size:letter;margin:.6in .75in}
-@media print{:root{color-scheme:light;--bg:#fff}html,body{background:#fff!important;color:#13202a;min-height:0;max-width:none;padding:0;display:block}.top,.brand,#foot,#connect,dialog{display:none!important}main{padding:0!important;display:block;animation:none}.paper{margin:0;padding:0;border-radius:0;background:#fff;font-size:11pt;line-height:1.38;gap:10pt}.paper h1{font-size:22pt}.paper h2{font-size:10pt;margin-bottom:1pt}.paper section{break-inside:avoid}.paper footer{padding-top:10pt}  .paper.tight{font-size:10pt;line-height:1.3;gap:6pt}.paper.tight h1{font-size:18pt}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{:root{color-scheme:light;--bg:#fff}html,body{background:#fff!important;color:#13202a;min-height:0;max-width:none;padding:0;display:block}header,#foot,#connect,dialog{display:none!important}main{padding:0!important;display:block;animation:none}.paper{margin:0;padding:0;border-radius:0;background:#fff;font-size:11pt;line-height:1.38;gap:10pt}.paper h1{font-size:22pt}.paper h2{font-size:10pt;margin-bottom:1pt}.paper section{break-inside:avoid}.paper footer{padding-top:10pt}  .paper.tight{font-size:10pt;line-height:1.3;gap:6pt}.paper.tight h1{font-size:18pt}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header class="brand" id="brand"><a href="https://adcrews360.github.io/" aria-label="ADCREWS360 home"><span class="ring" aria-hidden="true">360</span><span class="name">ADCREWS360</span></a><a class="suite" href="app-suite.html">App Suite</a></header>
-<header class="top" id="top" hidden><button id="back" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="bar" role="img" aria-label="Step 1 of 5"><div></div></div><button id="menu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></header>
+<header class="app">
+  <div class="hrow"><button id="back" type="button" aria-label="Back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="hmark" href="https://adcrews360.github.io/" aria-label="ADCREWS360 home">360</a><div class="hname"><a href="https://adcrews360.github.io/">ADCREWS360</a><button id="home" type="button" aria-label="Brainstormer, back to start"><b>Brain<em>stormer</em></b></button></div><a class="hsuite" href="app-suite.html">App Suite</a><button id="info" type="button" aria-label="Info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button><button id="menu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div id="bar" class="full" role="img" aria-label="Start"><div style="width:100%"></div></div>
+</header>
 <main id="view"></main>
 <div id="foot"></div>
 <section id="connect" hidden><h2>Connect your AI</h2><p class="mut">Only you see this. Paste your Cloudflare Worker address, then test.</p><label for="url" class="lab">Worker address</label><input type="url" id="url" placeholder="https://"><button class="main" id="test" type="button">Connect and test</button><button class="quiet" id="forget" type="button">Remove from this device</button><p id="tmsg" role="status" class="fine"></p></section>
@@ -360,8 +373,8 @@ const main=(t,on,o={})=>E('button',{cls:'main',type:'button',on,disabled:o.off},
 const h=t=>E('h1',{cls:'ask'},t),big=t=>E('p',{cls:'big'},t),pair=(l,...t)=>E('div',{cls:'pair'},E('div',{cls:'lab'},l),...t.map(x=>typeof x==='string'?E('p',{},x):x));
 const grow=t=>{const f=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};t.addEventListener('input',f);requestAnimationFrame(f);document.fonts&&document.fonts.ready.then(f);return t};
 const edit=(id,label,k,cls='')=>{const t=E('textarea',{id,rows:1,maxlength:240,cls:'edit '+cls});t.maxLength=200;t.value=S[k];t.oninput=()=>{S[k]=t.value;save()};t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}};return E('div',{cls:'pair'},E('label',{cls:'lab',for:id},label),grow(t))};
-function render(focus){V.textContent='';F.textContent='';document.body.dataset.at=at;const s=STEP[at];$('top').hidden=at==='start';$('brand').hidden=at!=='start';
- if(s!=null){$('bar').firstElementChild.style.width=PCT[at]+'%';$('bar').setAttribute('aria-label',`Step ${s+1} of 5: ${STEPS[s]}`)}
+function render(focus){V.textContent='';F.textContent='';document.body.dataset.at=at;const s=STEP[at];$('back').hidden=at==='start';if(at==='start')$('bar').className='full';if(at==='start'){$('bar').firstElementChild.style.width='100%';$('bar').setAttribute('aria-label','Start')}
+ if(s!=null){$('bar').firstElementChild.style.width=PCT[at]+'%';void $('bar').firstElementChild.offsetWidth;$('bar').className='';$('bar').setAttribute('aria-label',`Step ${s+1} of 5: ${STEPS[s]}`)}
  V.className=focus?(back?'in back':'in'):'';void V.offsetWidth;SCREENS[at]();
  if(focus){scrollTo(0,0);const e=V.querySelector('h1');if(e&&at!=='start'){e.tabIndex=-1;e.focus({preventScroll:true})}}}
 const waiting=()=>{V.append(E('div',{cls:'wait',role:'status'},E('p',{cls:'big'},busy+'…'),E('div',{cls:'pulse'},E('i'))))};
@@ -380,13 +393,13 @@ start(){const saved=mem.get('session'),mine=saved&&saved.v===2&&saved.text?saved
  const t=E('textarea',{id:'q',maxlength:600,rows:4,placeholder:'Change orders get approved late, so our crews wait and we lose margin.'});t.value=draft;
  const m=main('Begin',()=>{const x=clean(t.value,600);if(x.length<8)return;const run=()=>{token++;S=blank();S.id=Date.now().toString(36);S.text=x;draft='';if(!mine)mem.set('session',null);read();mem.set('session',null);go('q1');preAsk()};run()},{off:clean(draft).length<8});
  t.oninput=()=>{draft=t.value;m.disabled=clean(t.value).length<8};
- V.append(E('div',{cls:'hero'},E('div',{cls:'app'},'Brainstormer'),E('h1',{cls:'hug'},'What needs to be better?')),
+ V.append(E('div',{cls:'hero'},E('h1',{cls:'hug'},'What’s your next win?')),
   mine?E('button',{type:'button',cls:'resume',on:()=>resume(mine)},E('span',{},E('b',{},due?'How did your test go?':waits?'Your test ends '+date(mine):mine.sample?'Continue the example':'Continue'),E('small',{},clean(mine.text,74)+(mine.text.length>74?'…':''))),arrow()):'',
-  E('label',{for:'q',cls:'mut'},mine?'Or start something new.':'Describe it the way you’d tell a colleague.'),t,E('p',{cls:'fine'},aiOn?'What you type goes to an AI service. Leave out anything confidential.':'Please leave out anything confidential.'),
+  E('label',{for:'q',cls:'mut'},mine?'Or start something new.':'A problem or a goal. One sentence is enough.'),t,E('p',{cls:'fine'},aiOn?'AI reads what you type. Nothing confidential, please.':'Nothing confidential, please.'),
   E('div',{cls:'line'},quiet('See an example',example),shelf().length?quiet('My work',briefSheet):aiSwitch('AI')));
  F.append(m);if(canAdd())F.append(quiet('Add to your iPhone',addHelp))},
 q1(){question('good','What would good look like?',P().good.map(fill),()=>go('q2'))},
-q2(){question('ev','How do you know it’s a problem?',EVIDENCE,()=>go('q3'),'Any answer is fine. It shapes what to check.')},
+q2(){question('ev','How do you know it’s a problem?',EVIDENCE,()=>go('q3'))},
 q3(){question('dec','Who makes the final call?',P().dec,()=>go('q4'))},
 q4(){const f=S.aiQ||{q:fill(P().follow.q),o:P().follow.o.map(x=>fill(x[0]))};S.folQ=f.q;question('fol',f.q,f.o,getFrame)},
 frame(){if(busy)return waiting();V.append(h('Is this the real problem?'),big(S.problem),said()||'',pair('What you told me',S.text),pair('Worth questioning',S.challenge));F.append(main('Yes, that’s it',()=>getIdeas()),quiet('Not quite',()=>go('fix')))},
@@ -445,9 +458,12 @@ function saveFile(){const L=[pick(),...considered()],data={app:'ADCREWS360 Brain
 /* ----- sheets ----- */
 const svg=d=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const[k,v]of Object.entries({width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true}))s.setAttribute(k,v);const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);s.append(p);return s},arrow=()=>svg('M9 5l7 7-7 7');
 const row=(t,on)=>E('button',{type:'button',cls:'row',on},t),lnk=(t,href)=>E('a',{cls:'row',href},t);
-function sheet(title,body,name){$('sb').replaceChildren(title&&!name?E('h2',{},title):'',...body);$('sheet').setAttribute('aria-label',title);$('sheet').showModal()}
+function sheet(title,body,name){$('sb').replaceChildren(title&&!name?E('h2',{},title):'',...body);$('sheet').className=name?'drop':'';$('sheet').setAttribute('aria-label',title);$('sheet').showModal()}
 const closeSheet=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};$('sx').onclick=closeSheet;
-function menuSheet(){sheet('Menu',[E('nav',{'aria-label':'Menu',cls:'links'},row('Back to start',()=>{closeSheet();token++;busy='';go('start',true)}),lnk('App Suite','app-suite.html'),lnk('ADCREWS360',HOME)),E('div',{cls:'small'},aiSwitch('AI ideas',true),row('About this app',about),E('p',{cls:'fine'},'Your work is saved on this device.'))],true)}
+function menuSheet(){sheet('Menu',[E('nav',{'aria-label':'Menu',cls:'links'},at==='start'?'':row('Back to start',()=>{closeSheet();token++;busy='';go('start',true)}),lnk('App Suite','app-suite.html'),lnk('ADCREWS360',HOME)),E('div',{cls:'small'},aiSwitch('AI ideas',true)||E('div',{cls:'ai row off'},E('span',{},'AI ideas',E('small',{},' Coming soon')),E('i')),canReset()?row('Reset',reset):'',E('p',{cls:'fine'},'Your work is saved on this device.'))],true)}
+/* Reset erases only the one they're working on. The rest of My work stays. */
+const canReset=()=>at==='start'?!!(mem.get('session')||{}).text:!!S.text;
+function reset(){closeSheet();ask('Reset?','This erases the one you’re working on. Anything else in My work stays.','Erase it',()=>{const c=at==='start'?mem.get('session')||{}:S;token++;busy='';if(c.id)mem.set('briefs',shelf().filter(x=>x.id!==c.id));if(!S.sample||(mem.get('session')||{}).sample)mem.set('session',null);S=blank();draft='';go('start',true)})}
 function about(){const n=STEP[at];sheet('About Brainstormer',[E('p',{},'Brainstormer turns a rough problem into one clear next step that a leader could act on. It follows the same five steps Andrew Crews uses in his own work.'),E('ol',{cls:'five'},[['Assess','Say what’s going on.'],['Frame','Find the real problem.'],['Align','Choose an idea and win people over.'],['Deliver','Set a small test and write the brief.'],['Optimize','Come back with what happened.']].map(([a,b],i)=>E('li',{'aria-current':i===n?'step':null},E('b',{},a),' '+b))),
  E('h3',{},'Who does what'),E('p',{},E('b',{},'You'),' confirm the problem, choose the idea, and make the final call.'),E('p',{},E('b',{},'Andrew’s method'),' sets the order of thinking and the rules every idea must pass.'),url()?E('p',{},E('b',{},'AI'),', when it’s on, reads your words and drafts ideas for your exact situation. When it’s off, ideas come from Andrew’s built-in problem patterns.'):'',E('p',{cls:'fine'},'This is a prototype. Don’t enter confidential, personal, or regulated information.'),E('p',{},E('a',{href:HOME},'ADCREWS360'))])}
 function ownSheet(){const i=E('input',{type:'text',id:'oi',maxlength:80,'aria-label':'Your idea',placeholder:'What would you try?'}),d=E('textarea',{id:'od',rows:3,maxlength:240,'aria-label':'How it would work',placeholder:'How it would work'}),add=()=>{const t=clean(i.value,80);if(!t)return i.focus();S.ideas.push({...wide({title:up(t),idea:dot(up(clean(d.value,240))),why:'',gives:'',test:'Try it with one team for two weeks.',measure:clean(S.good)||'One number that should change'}),mine:true});choose(S.ideas.length-1);save();closeSheet();more=false;render(true)};sheet('Add my own idea',[i,d,main('Use this idea',add)])}
@@ -469,7 +485,7 @@ $('test').onclick=async()=>{const u=$('url').value.trim(),m=$('tmsg');if(!/^http
  try{const j=await askAI({mode:'frame',brief:{text:'Monthly reports take too long and nobody reads them'}},u);if(!j.problem)throw Error('');mem.set('url',u);render();m.textContent=`Connected. The AI said: “${str(j.problem)}” The AI switch now works on this device. To turn it on for visitors, put this address in the AI_URL line of brainstormer.html.`}
  catch(e){render();m.textContent=(WHYNOT[e.message]||'The Worker answered, but the AI didn’t.')+(e.message==='limit'||e.message==='used'?' Try again tomorrow.':' Wait a minute and test again.')}};
 $('forget').onclick=()=>{mem.set('url',null);$('url').value=AI_URL;aiOn=aiOn&&!!url();render();$('tmsg').textContent='Removed from this device.'};
-$('back').onclick=()=>{token++;busy='';go(BACK[at]||'start',true)};$('menu').onclick=menuSheet;
+$('back').onclick=()=>{token++;busy='';go(BACK[at]||'start',true)};$('home').onclick=()=>{if(at==='start')return scrollTo(0,0);token++;busy='';go('start',true)};$('menu').onclick=menuSheet;$('info').onclick=about;
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* keep the main button above the iPhone keyboard */
 if(window.visualViewport){const vv=visualViewport,fit=()=>document.documentElement.style.setProperty('--vh',vv.height*vv.scale+'px');vv.addEventListener('resize',fit);fit()}

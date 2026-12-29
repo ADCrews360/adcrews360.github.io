@@ -130,6 +130,7 @@ header.app [hidden]{display:none!important}
 .hname{flex:1;min-width:0;margin-left:12px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .hname a{font:700 11.5px Manrope,sans-serif;letter-spacing:.16em;color:#36e0c2;text-decoration:none;padding:3px 0}
 .hname b{font:800 clamp(17px,5.1vw,22px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:#f5f8fa}.hname em{font-style:normal;color:#36e0c2}
+.hname button{display:block;width:auto;height:auto;padding:2px 0 6px;margin:0 0 -6px;cursor:pointer;text-align:left}@media(hover:hover){.hname a:hover,.hname button:hover b{text-decoration:underline;text-underline-offset:4px}}
 .hsuite{display:none;font-size:15px;color:#a7b7c2;text-decoration:none;padding:12px}@media(min-width:620px){.hsuite{display:block}}
 @media(max-width:359px){.hmark{width:38px;height:38px;font-size:13px}.hname{margin-left:9px}.hname b{font-size:15px}.hname a{font-size:10px}.hrow{padding-left:14px}.hrow button{width:40px}}
 #bar{height:3px;background:#20323f}#bar div{height:3px;background:#36e0c2;transition:width .4s ease}#bar.full div{transition:none}
@@ -141,7 +142,8 @@ header.app [hidden]{display:none!important}
 #sheet .row2{display:flex;align-items:center;width:100%;min-height:52px;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;color:#f5f8fa;text-decoration:none;font:500 17px "DM Sans",sans-serif}
 #sheet .big2{min-height:58px;font:700 20px Manrope,sans-serif}#sheet .line2{height:1px;background:#2b4150;margin:10px 0}#sheet p{margin:8px 0 0;font-size:15px;color:#a7b7c2}
 #sheet #mx{position:absolute;right:12px;top:14px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;margin:0;color:#a7b7c2}
-@media(prefers-reduced-motion:reduce){#bar div{transition:none}}
+@media(min-width:620px){#sheet{margin:auto;max-width:500px;border-radius:24px;max-height:calc(100vh - 48px)}#sheet.drop{margin:78px 14px auto auto;width:330px;border-radius:20px;max-height:calc(100vh - 94px);box-shadow:0 18px 60px #000a}#sheet[open]{animation-name:dr}}@keyframes dr{from{transform:translateY(-10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#bar div{transition:none}#sheet[open]{animation:none}}
 @media print{header{display:none!important}}
 a.card{color:var(--text);text-decoration:none;display:block}a.card:hover{border-color:var(--teal)}
 </style>
@@ -188,10 +190,10 @@ main.dr{max-width:8.5in;margin:0 auto;padding:0 10px 40px}
 </head>
 <body>
 <header class="app">
-  <div class="hrow"><button id="hback" type="button" aria-label="Back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="hmark" href="https://adcrews360.github.io/" aria-label="ADCREWS360 home">360</a><div class="hname"><a href="https://adcrews360.github.io/">ADCREWS360</a><b>Innovation <em>Lab</em></b></div><a class="hsuite" href="app-suite.html">App Suite</a><button id="info" type="button" aria-label="Info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button><button id="hmenu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="hrow"><button id="hback" type="button" aria-label="Back" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="hmark" href="https://adcrews360.github.io/" aria-label="ADCREWS360 home">360</a><div class="hname"><a href="https://adcrews360.github.io/">ADCREWS360</a><button id="home" type="button" aria-label="Innovation Lab, back to start"><b>Innovation <em>Lab</em></b></button></div><a class="hsuite" href="app-suite.html">App Suite</a><button id="info" type="button" aria-label="Info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button><button id="hmenu" type="button" aria-label="Menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <div id="bar" class="full" role="img" aria-label="Start"><div style="width:100%"></div></div>
 </header>
-<dialog id="sheet" aria-label="Menu"><button id="mx" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="in">
+<dialog id="sheet" class="drop" aria-label="Menu"><button id="mx" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="in">
   <button class="row2 big2" id="tostart" type="button">Back to start</button><a class="row2 big2" href="app-suite.html">App Suite</a><a class="row2 big2" href="https://adcrews360.github.io/">ADCREWS360</a><div class="line2"></div>
   <label class="aisw row2"><span class="lbl">AI ideas</span><input type="checkbox" role="switch" id="ai" disabled><span id="aiState">Off</span></label>
   <button class="row2" id="reset" type="button">Reset</button><p>Your work is saved on this device.</p>
@@ -1043,6 +1045,7 @@ $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-report]')
 const sheet=$('#sheet');
 $('#hmenu').onclick=()=>sheet.showModal();$('#mx').onclick=()=>sheet.close();sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 $('#tostart').onclick=()=>{sheet.close();go({screen:'start',info:false,dr:false,report:null});scrollTo(0,0)};
+$('#home').onclick=()=>$('#tostart').onclick();
 $('#hback').onclick=()=>{const n=ACTIVE.findIndex(m=>m[0]===S.view);
   if(S.info)go({info:false,allq:false});else if(S.dr)go({dr:false});else if(S.report)go({report:null});
   else if(S.screen==='shell'&&S.view==='discovery'&&!S.brief&&S.q>0)go({q:S.q-1});
