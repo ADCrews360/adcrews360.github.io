@@ -111,6 +111,46 @@ td.s1,td.s2{background:#7a2e2e;color:#fff}td.s3{background:#6e5a1e;color:#fff}td
 .idea .acts{display:flex;gap:6px;flex-wrap:wrap}.idea .acts button{padding:4px 10px;font-size:.85rem}
 .idea .more{flex:1 0 100%}
 </style>
+<style>
+/* Business Discovery report: white paper on screen, US Letter in print */
+main.dr{max-width:8.5in;margin:0 auto;padding:0 10px 40px}
+.drbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.dr .sheet{background:#fff;color:#22323f;border-radius:4px;padding:.65in .75in;margin:0 0 18px;font:400 14px/1.55 'DM Sans',sans-serif;overflow-wrap:break-word}
+.dr .sheet h1,.dr .sheet h2,.dr .sheet h3,.dr .sheet th,.dr .sheet b{color:#061b2a}
+.dr .sheet h2{font:800 25px/1.25 Manrope,sans-serif;margin:4px 0 16px;text-align:left;text-transform:none;letter-spacing:0}
+.dr .sheet h3{font:700 15px/1.4 Manrope,sans-serif;margin:22px 0 8px}
+.dr .sheet p{margin:0 0 10px;color:inherit}.dr .sheet ul{margin:0;padding-left:18px}.dr .sheet li{margin-bottom:5px}
+.dr .eyebrow{font:700 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0d8c7e}
+.dr .sheet table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:0}
+.dr .sheet th{text-align:left;font:700 10px Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;border:0;border-bottom:2px solid #061b2a;padding:4px 8px 6px 0;background:none}
+.dr .sheet td{vertical-align:top;border:0;border-bottom:1px solid #d5dde3;padding:8px 8px 8px 0;background:none;color:#22323f}
+.dr .callout{border-left:4px solid #16b8a6;background:#f2f8f8;padding:12px 16px;margin:14px 0}.dr .callout p{margin:4px 0 0}
+.dr .finding{border-top:1px solid #061b2a;margin-top:12px;break-inside:avoid}.dr .finding h3{margin-top:10px}.dr .finding p b+br{display:none}
+.dr .id{color:#0d8c7e;margin-right:8px}.dr .aid{white-space:nowrap}.dr .told{color:#3f5161;font-size:13px}
+.dr .sheet .meta{font-size:11px;color:#6a7a87}.dr .na{color:#6a7a87;font-style:italic}
+.dr .sheet.cover{background:#061b2a;color:#c5d6e2;min-height:9.4in;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dr .cover .brandline{position:absolute;top:.65in;left:.75in;font:800 18px Manrope,sans-serif}.dr .cover .brandline a{color:#fff;text-decoration:none}
+.dr .cover .eyebrow{color:#36e0c5}.dr .sheet.cover h1{color:#fff;font:800 40px/1.15 Manrope,sans-serif;margin:12px 0 16px;text-align:left;width:100%}
+.dr .cover .sub{font-size:16px}.dr .cover .rule{width:130px;height:4px;background:#36e0c5;margin:22px 0}
+.dr .cover .tag{margin-top:60px;border:1px solid #36e0c5;color:#36e0c5;font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+.dr .ed{border-radius:3px;outline:none}.dr .ed:hover{box-shadow:0 0 0 1px #9ddfd5}.dr .ed:focus{box-shadow:0 0 0 2px #16b8a6}
+.dr select{font:inherit;padding:2px;background:#fff;color:#22323f;border:1px solid #c5d0d8;border-radius:5px;width:auto;margin:0}
+.dr button.x{display:block;margin-top:6px;padding:2px 6px;font-size:11px;min-height:0;background:none;color:#8a3b3b;border:1px solid #d9bcbc}
+.dr tr.rejected td{opacity:.45}.dr .wide{overflow-x:auto}
+@media screen and (max-width:640px){.dr .aid{white-space:normal}.dr .sheet{padding:22px 16px}.dr .sheet table{font-size:11.5px;overflow-wrap:anywhere}}
+@media print{
+  body:has(main.dr){background:#fff;margin:0;padding:0}
+  body:has(main.dr) #app,main.dr{display:block;max-width:none;margin:0;padding:0}
+  .dr .noprint,.dr .drbar{display:none!important}.dr .wide{overflow:visible}
+  .dr .sheet{padding:0;margin:0;border-radius:0;font-size:10.5pt;break-after:page}
+  .dr .sheet:last-child{break-after:auto}
+  .dr .sheet.cover{padding:.9in;height:11in;min-height:0;box-sizing:border-box;page:cover}
+  .dr .cover .brandline{top:.9in;left:.9in}
+  .dr thead{display:table-header-group}.dr tr,.dr .callout{break-inside:avoid}.dr h2,.dr h3{break-after:avoid}
+  .dr tr.rejected{display:none}.dr .ed{box-shadow:none}
+  .dr select{border:0;appearance:none;-webkit-appearance:none;padding:0;font-size:inherit}
+}
+</style>
 </head>
 <body>
 <header>
@@ -144,7 +184,7 @@ const LOCKED={rootcause:'Root Cause Analysis',evidence:'Evidence Testing',driver
 let S=load();
 S.depth='Quick'; /* Medium and Deep dive are locked for now */
 function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
-function fresh(){return{report:null,approved:{},areas:{},capsShut:false,screen:'start',path:'SOLVE',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},asked:[],brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{},forced:{},focus:'',seeded:false}}
+function fresh(){return{report:null,dr:false,drEdits:{},drActions:null,approved:{},areas:{},capsShut:false,screen:'start',path:'SOLVE',name:'',context:'',sample:false,view:'discovery',suggest:null,q:0,a:{},asked:[],brief:null,caps:null,depth:'Quick',ratings:{},flags:{},ideas:null,opps:[],results:false,check:null,stage:'',idea:{},forced:{},focus:'',seeded:false}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function go(change){Object.assign(S,change);save();render()}
 /* In-page pop-up: browser confirm()/alert() are blocked in some previews */
@@ -399,14 +439,16 @@ function discovery(){
     const b=S.brief;
     const html=`<h1>Discovery Brief</h1><p class="muted">${b.accepted?'Accepted':'Draft'}</p>
       ${b.items.map((x,n)=>x.label!=='Information Gaps'&&x.text?(x.head?`<h2>${x.head}</h2>`:'')+entry(x.label,x,'items.'+n):'').join('')}
-      <div class="row"><button class="primary" id="accept">Accept brief</button><button data-report="all">View summary</button></div>`;
+      <div class="row"><button class="primary" id="accept">Accept brief</button>${b.accepted?'<button id="drOpen">Get report</button>':''}<button data-report="all">View summary</button></div>`;
     return[html,()=>{
       document.querySelectorAll('[data-deeper]').forEach(el=>el.onclick=()=>ask('Ask more questions? Your answers are kept. Edits made to the brief are rebuilt.',()=>{
         S.depth=el.dataset.deeper;const next=pickNext();if(!next)return ask('There are no further questions to ask.');
         S.asked.push(next);go({brief:null,q:4+S.asked.length});scrollTo(0,0)}));
       const find=id=>{const[g,n]=id.split('.');return b[g][+n]};
       document.querySelectorAll('[data-text]').forEach(el=>el.oninput=()=>{find(el.dataset.text).text=el.value;save()});
-      $('#accept').onclick=()=>{b.accepted=true;go({view:'capability',stage:''});scrollTo(0,0)};
+      if($('#drOpen'))$('#drOpen').onclick=()=>{go({dr:true});scrollTo(0,0)};
+      $('#accept').onclick=()=>{const first=!b.accepted;b.accepted=true;go({view:'capability',stage:''});scrollTo(0,0);
+        if(first)ask('Business Discovery is complete. Open your report to save or email it? You can also get it later from Business Discovery.',()=>{go({dr:true});scrollTo(0,0)})};
     }];
   }
   const qs=questions(), otherOk=()=>[0,2,3,4].some(i=>!unknown(S.a['b'+i])), most=unknown(S.a.b1)?1:otherOk()?qs.length-1:4, n=Math.min(S.q,qs.length-1,most), [id,text]=qs[n];
@@ -889,10 +931,119 @@ shell(){
 }};
 
 let shown='';
+/* ---- Business Discovery report (built from the answers; no AI) ---- */
+const RPT_TOPICS=[
+ {id:'late',keys:['b1','S1','S5','S6'],test:/month.?end|too late|\blate\b|weeks? later|project close|delay/i,title:'Information arrives too late to act',say:'Problems are seen after the point where they could have been corrected.',why:'What is found late can be explained but not fixed.',act:'Set up a short, regular review of current results',role:'Process lead',measure:'Issues raised within an agreed time',need:'Dates showing when information is entered and when it is seen'},
+ {id:'owner',keys:['Q11','S4','Q12'],test:/\bno (single |one |clear )?(\w+ )?(owner|one is)|no one|nobody|not (fully|clear|named|always clear)|unclear|each think/i,title:'Accountability is not clear',say:'It is not clear who is answerable for the result.',why:'Warning signs can be seen by several people and acted on by none.',act:'Name one owner for the result',role:'Senior leader for the area',measure:'A named owner is in place',need:'Current roles and decision rights'},
+ {id:'change',keys:['Q14','Q25','Q13'],test:/without (a |any )?[\w ]{0,20}(check|approval|review)|not always (passed|shared|recorded)|agreed on site|informal/i,title:'Changes are not consistently controlled',say:'Some changes proceed without the checks or handoffs they need.',why:'Work and cost can be added without being approved, recorded or charged.',act:'Require a check and written approval before changes proceed',role:'Operations leader',measure:'All changes approved in writing',need:'A record of recent changes: approved, recorded and charged'},
+ {id:'data',keys:['Q18','Q17'],test:/^yes\b|disagree|not (fully )?(trust|reliable|complete)|mismatch|inaccura|often late/i,title:'Information is not consistent or trusted',say:'People do not have one set of figures they rely on.',why:'Time goes into debating numbers instead of acting on them.',act:'Agree definitions and one source for the key figures',role:'Data or finance owner',measure:'Definitions approved and in use',need:'A side-by-side check of the conflicting sources'},
+ {id:'manual',keys:['Q9','Q19','Q8','S3'],test:/re-?enter|re-?key|typed|manual|spreadsheet|duplicat|reconcil/i,title:'Manual work and duplicate entry add effort',say:'People repeat work or keep side records to get what they need.',why:'It costs time and lets different versions of the truth grow.',act:'Remove one point of duplicate entry',role:'Process lead',measure:'Data entered once',need:'A walk-through showing where data is re-entered'},
+ {id:'way',keys:['Q10','Q23'],test:/differ|varies|vary|inconsist|own way/i,title:'Teams work in different ways',say:'The same work is not done to one standard.',why:'Results are hard to compare and good practice does not spread.',act:'Agree one way of working for the key steps',role:'Process lead',measure:'One documented method in use',need:'Examples of how two or three teams do the same task'},
+ {id:'capacity',keys:['Q22','S8','Q21'],test:/stretched|short|too many|need help|overload|gap/i,title:'Capacity or skills limit follow-through',say:'People may not have the time or support to do this well.',why:'A new process will not hold if no one has time to run it.',act:'Check workload and training needs before adding steps',role:'Team managers',measure:'Workload and training gaps addressed',need:'Workload and skills information for the affected roles'}
+];
+function reportData(){
+  const has=k=>!unknown(S.a[k]), t=k=>has(k)?S.a[k].trim():'', brief=l=>briefText(l);
+  const found=RPT_TOPICS.map(x=>{
+    const hits=x.keys.filter(k=>has(k)&&x.test.test(t(k))&&!(['Q9','Q18','Q19','Q22'].includes(k)&&/^(no|none)\b/i.test(t(k))));
+    return hits.length?{...x,hits}:null;
+  }).filter(Boolean).slice(0,6);
+  return{has,t,brief,found};
+}
+function reportActions(found){
+  if(!S.drActions){
+    S.drActions=found.map((f,n)=>({f:'BD-F0'+(n+1),action:f.act,role:f.role,measure:f.measure,priority:n<3?'High':'Medium',status:'Proposed'}));
+    if(!found.length)S.drActions=[{f:'',action:'Collect examples and numbers that show the problem',role:'To be determined',measure:'Evidence reviewed',priority:'High',status:'Proposed'}];
+    save();
+  }
+  return S.drActions;
+}
+function discoveryReport(){
+  const{has,t,brief,found}=reportData(), acts=reportActions(found), edits=S.drEdits||(S.drEdits={});
+  const sample=S.sample, label=sample?'Demonstration data — fictional':'Confidential draft';
+  const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  /* every piece of wording is editable; edits are kept until "Rebuild" */
+  const ed=(k,text,tag='p',cls='')=>`<${tag} class="ed ${cls}" contenteditable="true" data-k="${k}">${esc(k in edits?edits[k]:text).replace(/\n/g,'<br>')}</${tag}>`;
+  const none=q=>`<p class="na">Not available. ${q}</p>`;
+  const block=(title,k,text,q)=>`<h3>${title}</h3>${text?ed(k,text):none(q)}`;
+  const table=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const told=(k,rows)=>rows.filter(r=>has(r[1])).map(r=>`<tr><td>${r[0]}</td>${ed(k+r[1],t(r[1]),'td')}</tr>`);
+  const sec=(eyebrow,title,body)=>`<section class="sheet"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${body}</section>`;
+  const problem=brief('Problem or Need')||t('b1'), context=brief('Business Context')||t('b0');
+  const situation=[context,problem,has('Q3')?'Trend reported: '+t('Q3'):''].filter(Boolean).join(' ');
+  const cover=`<section class="sheet cover"><div class="brandline"><a href="https://adcrews360.github.io/">ADCREWS360</a></div>
+    <div class="eyebrow">Business Discovery Report</div>${ed('title',problem.split(/(?<=[.!?])\s/)[0]||'Understanding the business need','h1')}
+    <p class="sub">${esc(S.name||'Your organization')} · Innovation Lab | SOLVE</p><div class="rule"></div>
+    <p class="sub">${today} · Draft for review</p><span class="tag">${label}</span></section>`;
+  const summary=sec('Executive summary','What needs attention, and what is still unknown',
+    ed('situation',situation||'Not available.')+
+    (has('b2')?`<div class="callout"><b>Desired result</b>${ed('goal',brief('Desired Outcome').split('\n')[0]||t('b2'))}</div>`:'')+
+    '<h3>What the discovery points to</h3>'+(found.length?`<ul>${found.slice(0,4).map((f,n)=>`<li><b>${f.title}.</b> ${f.say}</li>`).join('')}</ul>`:none('The answers do not yet point to a clear pattern. Answer more follow-up questions.'))+
+    '<h3>What is not yet known</h3>'+ed('unknown','The cause has not been established.'+(has('U1')?' Current view, not yet tested: '+t('U1'):''))+
+    '<h3>Recommended next decision</h3>'+ed('decision',acts.length?'Decide whether to approve these first steps: '+acts.slice(0,3).map(a=>a.action.toLowerCase()).join('; ')+'.':'Decide what evidence to collect first.'));
+  const flow=sec('Context, objectives and scope','Where the problem sits',
+    block('Business context','context',context,'Answer question 1.')+
+    (has('Q6')?block('How the work flows today','flow',t('Q6'),''):'')+
+    '<h3>Objectives</h3>'+(has('b2')?table(['Desired result','How it is measured today'],[`<tr>${ed('obj',t('b2'),'td')}${ed('objm',t('Q26')||'Not available','td')}</tr>`]):none('Answer question 3.'))+
+    block('Scope and constraints','scope',brief('Scope and Constraints')||t('b4'),'Answer question 5.')+
+    ((()=>{const r=told('cond',[['Demand or sales','S10'],['Customer expectations','Q33'],['Market','Q34'],['Past attempts','Q38'],['Readiness to change','Q24']]);return r.length?'<h3>Conditions around the problem</h3>'+table(['Topic','What you told us'],r):''})()));
+  const people=told('who',[['Who is affected and how','b3'],['Accountable for the result','Q11'],['Clarity of roles','Q12'],['Authority to change','Q13'],['Owner today','S4'],['Competing priorities','Q15'],['Effect on customers','Q31'],['Areas affected by a change','Q39']]);
+  const who=sec('Stakeholders and impact','Who is affected and who can act',people.length?table(['Topic','What you told us'],people):none('Answer question 4.'));
+  const findings=sec('Findings',found.length?'Issues to examine first':'No clear pattern yet',found.length?found.map((f,n)=>`<div class="finding"><h3><span class="id">BD-F0${n+1}</span>${f.title}</h3>${ed('say'+f.id,f.say)}
+      <p class="told"><b>What you told us:</b> ${f.hits.slice(0,2).map(k=>'“'+esc(t(k))+'”').join(' ')}</p>
+      <p><b>Why it matters:</b> ${ed('why'+f.id,f.why,'span')}</p>
+      <p class="meta">Inference from ${f.hits.length} answer${f.hits.length>1?'s':''} · Confidence: ${f.hits.length>1?'Medium':'Low to medium'} · Not checked against records</p></div>`).join(''):none('Answer more follow-up questions in Business Discovery.'));
+  const open=questions().filter(q=>!has(q[0])).slice(0,8);
+  const need=found.map((f,n)=>`<tr>${ed('need'+f.id,f.need,'td')}<td>Tests finding BD-F0${n+1}</td></tr>`);
+  const gaps=sec('Information gaps','What is needed before conclusions',
+    block('Evidence mentioned but not supplied','evidence',t('U2'),'No supporting evidence has been described.')+
+    (need.length?'<h3>Information to collect</h3>'+table(['Still needed','Why'],need):'')+
+    (open.length?`<h3>Questions not yet answered</h3><ul>${open.map(q=>`<li>${esc(q[1])}</li>`).join('')}</ul>`:''));
+  const row=(a,i)=>`<tr><td class="aid">BD-A0${i+1}<br><span class="meta">${a.f.replace('BD-','')}</span></td>${['action','role','measure','priority'].map(k=>`<td class="ed" contenteditable="true" data-a="${i}" data-f="${k}">${esc(a[k])}</td>`).join('')}<td><select data-a="${i}" data-f="status" aria-label="Status">${['Proposed','Approved','Rejected'].map(v=>`<option${v===a.status?' selected':''}>${v}</option>`).join('')}</select><button class="noprint x" data-del="${i}">Remove</button></td></tr>`;
+  const shown=acts.map((a,i)=>a.status==='Rejected'?row(a,i).replace('<tr>','<tr class="rejected">'):row(a,i));
+  const actions=sec('Recommendations and actions','Proposed first steps',
+    '<div class="wide">'+table(['ID','Action','Suggested role','Success measure','Priority','Status'],shown)+'</div>'+
+    `<p class="noprint"><button id="addAct">Add an action</button></p>
+    <p class="meta">Actions are proposals until approved. Rejected actions are left out of the PDF. Owners and timing are to be determined.</p>
+    <h3>Basis and limits</h3>`+ed('limits',`This report is built from the answers entered in Business Discovery${sample?' for a fictional sample company':''}. It does not verify evidence, establish root causes, estimate financial impact or compare against outside benchmarks. No live AI was used.`));
+  const html=`<main class="dr"><div class="drbar noprint"><button id="drBack">← Back</button><button class="primary" id="drPdf">Save as PDF</button><button id="drMail">Email</button><button id="drNew">Rebuild from answers</button><span class="muted">Click any text to edit it. To email the full report, save the PDF first, then attach it.</span></div>
+    ${cover}${summary}${flow}${who}${findings}${gaps}${actions}</main>`;
+  return[html,()=>{
+    $('#drBack').onclick=()=>{go({dr:false});scrollTo(0,0)};
+    $('#drPdf').onclick=()=>{const old=document.title;document.title='Business Discovery Report - '+(S.name||'Draft').replace(/[^\w -]/g,'');window.print();setTimeout(()=>document.title=old,500)};
+    $('#drMail').onclick=()=>{
+      const txt=k=>{const el=document.querySelector('[data-k="'+k+'"]');return el?el.innerText.trim():''};
+      const body=['Business Discovery summary - '+(S.name||'Draft')+(S.sample?' (fictional sample)':''),'',txt('situation'),'',
+        txt('goal')?'Desired result: '+txt('goal'):'',found.length?'\nIssues to examine first:\n'+found.slice(0,4).map(f=>'- '+f.title).join('\n'):'',
+        '\nProposed first steps:\n'+acts.filter(a=>a.status!=='Rejected').slice(0,4).map(a=>'- '+a.action+' ('+a.status+')').join('\n'),'',
+        'The full report is a separate PDF. Attach it before sending.'].join('\n').replace(/\n{3,}/g,'\n\n');
+      location.href='mailto:?subject='+encodeURIComponent('Business Discovery Report - '+(S.name||'Draft'))+'&body='+encodeURIComponent(body.slice(0,1500));
+    };
+    $('#drNew').onclick=()=>ask('Rebuild from your answers? Your edits to this report and its actions will be replaced.',()=>go({drEdits:{},drActions:null}));
+    document.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{edits[el.dataset.k]=el.innerText;save()});
+    document.querySelectorAll('td[data-a]').forEach(el=>el.oninput=()=>{acts[+el.dataset.a][el.dataset.f]=el.innerText;save()});
+    document.querySelectorAll('select[data-a]').forEach(el=>el.onchange=()=>{acts[+el.dataset.a].status=el.value;save();el.closest('tr').classList.toggle('rejected',el.value==='Rejected')});
+    document.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>ask('Remove this action?',()=>{acts.splice(+el.dataset.del,1);go({})}));
+    $('#addAct').onclick=()=>{acts.push({f:'',action:'New action',role:'To be determined',measure:'To be determined',priority:'Medium',status:'Proposed'});go({})};
+  }];
+}
+/* page furniture for the PDF, added only while the report is open */
+function reportPageRules(on){
+  let el=document.getElementById('drPage');
+  if(!on){if(el)el.remove();return}
+  if(!el){el=document.createElement('style');el.id='drPage';document.head.appendChild(el)}
+  const q=v=>'"'+String(v).replace(/["\\\n]/g,'')+'"', small='font:8pt "DM Sans",sans-serif;color:#6a7a87';
+  el.textContent=`@page{size:letter;margin:.75in .8in;
+    @top-left{content:"Business Discovery Report";${small}}
+    @top-right{content:${q((S.name||'Draft')+(S.sample?' · Fictional sample':' · Confidential'))};${small}}
+    @bottom-left{content:"ADCREWS360 · Innovation Lab | SOLVE";${small}}
+    @bottom-right{content:"Page " counter(page);${small}}}
+    @page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}`;
+}
 function render(){
-  const key=[S.screen,S.view,S.stage,S.results,S.q,!!S.brief,!!S.info,S.report].join('|');
+  const key=[S.screen,S.view,S.stage,S.results,S.q,!!S.brief,!!S.info,S.report,S.dr].join('|');
   const old=$('.panel'), top=old&&key===shown?old.scrollTop:0;shown=key;
-  const[html,wire]=S.info?infoPage():S.report?reportPage():(screens[S.screen]||screens.start)();
+  reportPageRules(!!S.dr&&!S.info);
+  const[html,wire]=S.info?infoPage():S.dr?discoveryReport():S.report?reportPage():(screens[S.screen]||screens.start)();
   $('#app').innerHTML=html;wire();
   if($('.panel'))$('.panel').scrollTop=top;
   $('#reset').hidden=S.screen==='start';
