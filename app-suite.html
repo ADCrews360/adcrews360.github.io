@@ -322,6 +322,10 @@
     .suite-locked .suite-launch { border-color: #3f6674; color: #c3d2da; box-shadow: none; gap: 12px; }
     .suite-locked .suite-launch svg { width: 1.1em; height: 1.1em; }
     .suite-card-wrap.is-locked .suite-step { color: #7fa3ae; text-shadow: none; }
+    /* small solid padlock to the left of DESIGN and TRANSFORM */
+    .suite-step-lock { flex: none; width: auto; height: .82em; margin-right: .32em; color: var(--suite-teal); }
+    /* large padlock centered on top of each locked card */
+    .suite-lock { position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(62%, 230px); height: auto; overflow: visible; color: var(--suite-teal); filter: drop-shadow(0 0 5px rgba(25, 227, 208, .95)) drop-shadow(0 0 16px rgba(25, 227, 208, .7)) drop-shadow(0 0 36px rgba(25, 227, 208, .45)); pointer-events: none; }
   </style>
 </head>
 <body>
@@ -375,8 +379,9 @@
       </div>
 
       <div class="suite-card-wrap is-locked">
-        <div class="suite-step">DESIGN</div>
+        <div class="suite-step"><svg class="suite-step-lock" viewBox="3 1 18 21.5" aria-hidden="true"><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11.5" rx="2.4" fill="currentColor"/><path d="M12 14.4v3" stroke="#04202e" stroke-width="2.2" stroke-linecap="round"/></svg>DESIGN</div>
         <div class="suite-card-link suite-locked">
+          <svg class="suite-lock" viewBox="0 0 24 24" role="img" aria-label="Locked" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"><path d="M6.3 10V7a5.7 5.7 0 0 1 11.4 0v3h-2.4V7a3.3 3.3 0 0 0-6.6 0v3Z" fill="currentColor" fill-opacity=".2"/><rect x="4" y="10" width="16" height="11.5" rx="2.4" fill="currentColor" fill-opacity=".2"/><path d="M12 14.4v3" stroke-width="2.2" stroke-linecap="round"/></svg>
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <path d="m60 12 48 23-48 23L12 35 60 12Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round" fill="rgba(25,227,208,.13)"/>
             <path d="m16 52 44 22 44-22M16 70l44 22 44-22M16 88l44 22 44-22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -390,8 +395,9 @@
       </div>
 
       <div class="suite-card-wrap is-locked">
-        <div class="suite-step">TRANSFORM</div>
+        <div class="suite-step"><svg class="suite-step-lock" viewBox="3 1 18 21.5" aria-hidden="true"><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11.5" rx="2.4" fill="currentColor"/><path d="M12 14.4v3" stroke="#04202e" stroke-width="2.2" stroke-linecap="round"/></svg>TRANSFORM</div>
         <div class="suite-card-link suite-locked">
+          <svg class="suite-lock" viewBox="0 0 24 24" role="img" aria-label="Locked" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"><path d="M6.3 10V7a5.7 5.7 0 0 1 11.4 0v3h-2.4V7a3.3 3.3 0 0 0-6.6 0v3Z" fill="currentColor" fill-opacity=".2"/><rect x="4" y="10" width="16" height="11.5" rx="2.4" fill="currentColor" fill-opacity=".2"/><path d="M12 14.4v3" stroke-width="2.2" stroke-linecap="round"/></svg>
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16.8 44.3A46 46 0 0 1 101.7 40.6M90.4 34.1L101.7 40.6L103.9 27.8M103.2 75.7A46 46 0 0 1 18.3 79.4M29.6 85.9L18.3 79.4L16.1 92.2"/>
