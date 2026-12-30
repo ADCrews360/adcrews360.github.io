@@ -2,268 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Let’s connect with Andrew Crews | ADCREWS360">
-  <meta name="theme-color" content="#041522">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Let’s Connect | ADCREWS360</title>
+  <meta name="description" content="Andrew Crews: enterprise strategy, business architecture and transformation.">
+  <meta name="theme-color" content="#041522">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .site-header{gap:0}
-    .brand-divider{display:block !important;height:36px;width:1px;flex:0 0 1px;background:#36e0c5;margin:0 18px 0 22px}
-    /* Keep all summary section headings and their icons on the same header teal; metric colors remain unchanged. */
-    .summary-section h2{color:#36e0c5 !important}
-    .summary-section h2 .bulb-icon,.summary-section h2 .chart-icon{color:#36e0c5 !important}
-    .summary-section h2 .chart-icon svg,.summary-section h2 .chart-icon svg *{fill:#36e0c5 !important;stroke:#36e0c5 !important}
-    .bulb-icon{display:inline-grid;place-items:center;width:36px;height:38px;flex:0 0 36px;margin-right:10px;color:#36e0c5;vertical-align:middle;filter:drop-shadow(0 0 5px rgba(54,224,197,.25))}
-    .bulb-icon svg{width:36px;height:36px;display:block}
-    .bulb-icon svg .bulb-glass,.bulb-icon svg .bulb-base{fill:#36e0c5 !important;stroke:#36e0c5 !important;stroke-width:1.1;stroke-linejoin:round}
-    @media(max-width:1250px){.brand-divider{display:none !important}}
-    /* Narrower screens: links move into the menu. */
-    @media(max-width:1100px){
-      .menu-toggle{display:block}
-      .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 22px;background:#061b2a;border-bottom:1px solid rgba(34,213,201,.5);flex-direction:column;align-items:stretch;gap:16px}
-      .nav.open{display:flex}
-      .nav a{font-size:15px}
-      .nav .nav-contact{align-self:flex-start}
-    }
-    /* Hero buttons: dark center, double teal border, soft glow. */
-    .button-glow{background:#041a29;color:#f5f8fb;border:2px solid #36e0c5;box-shadow:0 0 0 3px #041a29,0 0 0 4px rgba(54,224,197,.6),0 0 18px 4px rgba(54,224,197,.45);margin:0 4px}
-    .button.button-glow:hover,.button.button-glow:focus-visible{box-shadow:0 0 0 3px #041a29,0 0 0 4px #36e0c5,0 0 26px 7px rgba(54,224,197,.6)}
-    .nav .nav-contact.button-glow{border:2px solid #36e0c5;font-weight:700}
-    .nav .nav-contact.button-glow:hover,.nav .nav-contact.button-glow:focus-visible{color:#fff;box-shadow:0 0 0 3px #041a29,0 0 0 4px #36e0c5,0 0 26px 7px rgba(54,224,197,.6)}
-    /* Header stays at the top while scrolling. */
-    .site-header{position:sticky;top:0;z-index:100}
-    #home,#impact{scroll-margin-top:80px}
-    /* Slim profile bar and matching slim impact bar. */
-    .top-bar{position:relative;z-index:1;max-width:1900px;margin:0 auto 14px;display:flex;align-items:center;gap:18px;padding:8px 22px;border:1.5px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#062738,#041c2d)}
-    .bar-photo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:2px solid #36e0c5}
-    .bar-role{margin-right:auto;font:800 clamp(17px,1.42vw,23px)/1.35 Manrope,sans-serif}
-    .top-bar a{color:#36e0c5;font-weight:700;font-size:14px;text-decoration:none}
-    .hero{padding-top:16px}
-    .hero .hero-card{min-height:480px}
-    .hero .impact-band{margin-top:14px;min-height:150px;padding:20px 14px}
-    .hero .impact-heading{font-size:clamp(17px,1.42vw,23px);color:#36e0c5;padding:4px 12px}
-        .hero .impact-metric{padding:8px 10px;gap:6px;min-height:0}
-    .hero .impact-metric strong{font-size:36px !important}
-    .hero .impact-metric span{font-size:clamp(13px,1.05vw,17px)}
-    .results-context{position:relative;z-index:1;margin:7px 0 0;text-align:center;font-size:13px;color:#b7c8d5}
-    @media(max-width:760px){.hero .hero-card{min-height:0}.top-bar{gap:12px;padding:10px 14px;flex-wrap:wrap}.bar-role{flex:1;font-size:18px}}
-    .bar-sub{display:block;font:500 clamp(15px,1.2vw,19px)/1.4 "DM Sans",sans-serif;color:#b7c8d5}
-    @media(max-width:760px){.bar-sub{font-size:15px}}
-    /* One type scale for the whole page: headings, body text, numbers */
-    :root{--h:clamp(19px,1.53vw,24px);--s:clamp(16px,1.25vw,20px);--t:clamp(14px,1.05vw,17px);--n:36px}
-    .framework-card h2,.summary-section h2,.hero .impact-heading,.bar-role{font-size:var(--h)}
-    .step-copy strong{font-size:var(--s)}
-    @media(min-width:1251px){.hero .impact-band{grid-template-columns:1fr repeat(4,1fr)}.hero .impact-heading{padding-left:6px;padding-right:6px}}
-    .hero-kicker,.hero-lead,.bar-sub,.step-copy span,.summary-two span,.summary-three span,.hero .impact-metric span,.top-bar a,.results-context,.nav a,.brand-descriptor,.button{font-size:var(--t)}
-    .summary-two strong,.summary-three strong,.hero .impact-metric strong{font-size:var(--n) !important}
-    /* Kicker breaks between the two phrases when the panel is narrow */
-    .hero-kicker{flex-wrap:wrap;column-gap:8px;row-gap:2px;white-space:normal;max-width:100%}
-    .hero-kicker span{white-space:nowrap}
-    .hero-kicker:before,.hero-kicker:after{display:none}
-  </style>
-
-<style>
-  .connect{display:flex;flex-direction:column}
-  .connect .top-bar{width:100%}
-  .cgrid{position:relative;z-index:1;flex:1;width:100%;max-width:1900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-  .connect .hero-card{min-height:0;padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
-  .connect h1{font-size:clamp(34px,3.4vw,58px);text-align:center}
-  .connect h2{margin:0 0 12px;text-align:center;color:var(--teal);font:800 var(--h)/1.25 Manrope,sans-serif}
-  .connect .framework-rule{width:100%}
-  .intro{text-align:center;font-size:var(--t);line-height:1.5}
-  .kick{text-align:center;margin:0 0 16px;color:var(--teal-soft);font-weight:700;font-size:var(--t);letter-spacing:.055em}
-  .kick a{color:inherit}
-  .label{display:block;margin:4px 0 10px;font-weight:700;font-size:var(--s)}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
-  .chips button{cursor:pointer;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(54,224,197,.55);background:transparent;color:var(--white);font:600 var(--t) "DM Sans",sans-serif}
-  .chips button:hover{border-color:var(--teal)}
-  .chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#05212a}
-  input,textarea{width:100%;margin:0 0 14px;padding:12px 14px;border-radius:10px;border:1px solid rgba(183,200,213,.4);background:#041522;color:var(--white);font:500 var(--t)/1.5 "DM Sans",sans-serif}
-  textarea{flex:1;min-height:150px;resize:vertical}
-  .send{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .send .button{cursor:pointer}.send [hidden]{display:none}
-  #status{min-height:1.4em;margin:12px 0 0;text-align:center;color:var(--teal-soft);font-size:var(--t)}
-  .open{list-style:none;padding:0;margin:14px 0 0}
-  .open li{padding:13px 0;border-bottom:1px solid rgba(175,203,224,.3);font-size:var(--t);line-height:1.4}
-  .open strong{display:block;font-size:var(--s);margin-bottom:2px}
-  .open span{color:var(--muted)}
-  .details li{text-align:center}.details strong{margin-top:4px;font-size:clamp(19px,1.7vw,28px);overflow-wrap:anywhere}.details a{color:var(--white)}
-  .ideas{position:relative;z-index:1;width:100%;max-width:1900px;margin:16px auto 0}
-  .idea-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .idea-grid button{cursor:pointer;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:#062238;color:var(--white);font:600 var(--t)/1.4 "DM Sans",sans-serif}
-  .idea-grid button[aria-pressed=true]{background:var(--teal);color:#05212a}
-  .sentence{text-align:center;margin:8px 0;font:700 clamp(21px,1.9vw,30px)/2.3 Manrope,sans-serif}
-  .sentence select{cursor:pointer;max-width:100%;margin:0 4px;padding:6px 12px;border-radius:10px;border:2px solid var(--teal);background:#062238;color:var(--teal);font:inherit;font-size:.82em}
-  .react{min-height:3em;margin:14px 0 22px;text-align:center;color:var(--muted);font-size:var(--s);line-height:1.5}
-  .bar-links{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:flex-end}.bar-links a{font-size:var(--s)}
-  .tabs{justify-content:center;margin:0 0 6px}
-  .extra{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}.extra input{margin:0 0 16px}
-  @media(max-width:760px){.extra{grid-template-columns:1fr}.extra input{margin:0}.bar-links{width:100%;justify-content:flex-start}}
-  .connect .top-bar{justify-content:center;gap:26px}.bar-links{align-items:center}
-  .connect .cgrid .hero-card{align-items:center}.cgrid .hero-card>*{width:100%;max-width:1100px}
-  @media(max-width:760px){.bar-links{width:auto;flex:1}}
-  .webmail{margin:14px 0 0;text-align:center;color:var(--muted);font-size:var(--t)}.webmail a{color:var(--teal);font-weight:700}
-  .extra input{margin:0}.extra input[aria-invalid=true]{border-color:#ffb4a8}
-  .need{min-height:1.4em;margin:6px 0 8px;text-align:center;color:#ffb4a8;font-size:var(--t)}
-  .dear{margin:30px 0 0;text-align:center;font:700 clamp(21px,1.9vw,30px)/1.4 Manrope,sans-serif}
-  .mail{margin:26px auto 0;padding:24px 32px;max-width:860px !important;text-align:left;border-radius:14px;border:1px solid rgba(183,200,213,.35);background:#041522;font-size:clamp(16px,1.25vw,20px);line-height:1.6}
-  .mail p{margin:0 0 14px}.mail p:last-child{margin:0}.mail p:empty{display:none}
-  .mail .sentence{text-align:left;margin:0 0 14px;font:inherit;line-height:2.5}.mail .sentence select{margin:0 2px;padding:2px 6px;border-width:1px;border-radius:7px;vertical-align:baseline;font:700 clamp(14px,1.05vw,16px)/1.4 Manrope,sans-serif}
-  @media(max-width:760px){.mail{padding:18px 16px}}
-  .mailrow{margin:14px auto 0}.mailrow .mail{margin:0 auto;max-width:900px !important;padding:16px 24px}
-  .connect .cgrid h2,.connect .or{margin:6px 0 8px;color:var(--white);font:800 var(--h)/1.25 Manrope,sans-serif;text-transform:uppercase}
-  .reach{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;margin:0 auto 14px}.reach a{color:var(--teal);font-weight:700;font-size:var(--s);text-decoration:none}.reach a:hover{text-decoration:underline}
-  .or{margin:6px 0 8px;text-align:center;font:800 var(--s) Manrope,sans-serif;color:var(--teal)}
-  .send{margin-top:14px}
-  /* tighter spacing so the page fits one screen */
-  .connect{padding-top:14px}.connect .cgrid .hero-card{padding:18px 22px}.connect h2{margin-bottom:8px}.connect .framework-rule{margin-bottom:12px}
-  .extra input{padding:9px 12px}.need{margin:2px 0;min-height:1.2em}.connect .tabs{margin:0}.chips button{padding:8px 14px}
-  .mail{line-height:1.5}.mail p{margin-bottom:8px}.mail .sentence{margin-bottom:8px;line-height:2.3}.react{min-height:0;margin:10px 0 12px}.send .button{min-height:44px;padding:9px 16px}.webmail{margin-top:8px}
-  @media(max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}.idea-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.idea-grid{grid-template-columns:1fr}}
-  /* space between Reach Me and Or Draft Email */
-  .connect .or{margin-top:52px}
-    /* current page link in teal */
-    .nav a[aria-current="page"],.nav .nav-contact.button-glow[aria-current="page"]{color:var(--teal)}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="webfolio.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home">
       <span class="brand-mark">360</span>
-      <span class="brand-identity" style="display:flex;flex-direction:column;line-height:1.08;white-space:nowrap">
-        <span class="brand-name" style="color:var(--teal)">ANDREW CREWS</span>
-        <span style="font-size:10px;font-weight:600;letter-spacing:.06em;color:#d5e2e9">EXECUTIVE WEBFOLIO</span>
-      </span>
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-descriptor">Enterprise Strategy &amp; Transformation</span>
+      <span class="brand-id"><span class="brand-name">ANDREW CREWS</span><small>EXECUTIVE WEBFOLIO</small></span>
+      <span class="brand-desc">Enterprise Strategy &amp; Transformation</span>
     </a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="experience.html">Experience</a>
-      <a href="impact.html">Impact</a>
-      <a href="capabilities.html">Capabilities</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="app-suite.html">App Suite</a>
-      <a class="nav-contact button-glow" href="contact.html" aria-current="page">Let’s Connect</a>
+      <a href="results.html">Results</a>
+      <a href="thinking.html">Thinking</a>
+      <a href="app-suite.html">Builds</a>
+      <a href="story.html">Story</a>
+      <a class="nav-contact" href="contact.html" aria-current="page">Let’s Connect</a>
     </nav>
   </header>
-  <main class="hero connect">
-      <div class="cgrid">
-        <!-- BOX: Tap-to-build sentence -->
-        <section class="hero-card" aria-labelledby="s-title">
-          <h2 id="s-title">REACH ME</h2>
-          <div class="framework-rule" aria-hidden="true"></div>
-          <nav class="reach" aria-label="Contact details">
-            <a href="mailto:ADCREWS@gmail.com">✉ ADCREWS@gmail.com</a>
-            <a href="tel:+16093568997">☎ (609) 356-8997</a>
-            <a href="https://www.linkedin.com/in/andrew-crews-918a5359" target="_blank" rel="noopener">LinkedIn</a>
-          </nav>
-          <p class="or">Or draft email:</p>
-          <div class="framework-rule" aria-hidden="true"></div>
-          <div class="extra">
-            <input id="name" required aria-label="Your name" placeholder="Your name *" autocomplete="name">
-            <input id="org" required aria-label="Your company" placeholder="Company *" autocomplete="organization">
-            <input id="note" aria-label="Your note" placeholder="Note (a date, a link, anything)">
-          </div>
-          <p class="need" id="need" role="alert"></p>
-          <div class="chips tabs" id="tabs" role="group" aria-label="Why are you reaching out?"></div>
-          <div class="mailrow">
-          <div class="mail">
-            <p>Dear Andrew,</p>
-            <p class="sentence" id="sentence"></p>
-            <p id="m-note"></p>
-            <p>Thank you,<br><span id="m-name">Your name</span><br><span id="m-org">Company</span></p>
-          </div>
-          </div>
-          <div class="send">
-            <button type="button" class="button button-secondary" id="shuffle">🎲 Surprise me</button>
-            <a class="button button-glow" id="email">Send it to Andrew</a>
-          </div>
-          <p class="webmail">Nothing opened? Use <a id="gmail" target="_blank" rel="noopener">Gmail</a> or <a id="outlook" target="_blank" rel="noopener">Outlook</a></p>
-        </section>
-      </div>
+  <main>
+<section class="wrap con" style="padding-block:clamp(40px,5vw,80px)"><div><p class="crumb"><a href="index.html">ADCREWS360</a> / Let’s Connect</p><h1>Let’s talk</h1><p class="lead" style="margin-top:16px">Reach me directly, or tap out an email in a few seconds.</p>
+<nav class="reach" aria-label="Contact details"><a href="mailto:ADCREWS@gmail.com">ADCREWS@gmail.com</a><a href="tel:+16093568997">(609) 356-8997</a><a href="https://www.linkedin.com/in/andrew-crews-918a5359" target="_blank" rel="noopener">LinkedIn</a></nav></div>
+<div class="letter"><h2>Build your email</h2><div class="tabs" id="tabs" role="group" aria-label="Why are you reaching out?"></div><p>Dear Andrew,</p><p class="sentence" id="sentence"></p>
+<div class="flds"><label>Your name<input id="name" autocomplete="name"></label><label>Company<input id="org" autocomplete="organization"></label><label>Note, optional<input id="note"></label></div><p class="need" id="need" role="alert"></p>
+<div class="btns" style="margin-top:8px"><a class="btn" id="email" href="mailto:ADCREWS@gmail.com">Open in email</a><button class="btn line" type="button" id="shuffle">Surprise me</button></div><p class="fine">Nothing opened? Use <a id="gmail" href="#" target="_blank" rel="noopener">Gmail</a> or <a id="outlook" href="#" target="_blank" rel="noopener">Outlook</a>.</p></div></section>
   </main>
-  <script>
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
-  
-    const EMAIL = 'ADCREWS@gmail.com';
-    const $ = id => document.getElementById(id);
-    // Edit these to change the choices. [a|b|c] is a tap-to-pick blank.
-    const PATHS = [
-      { tab:'Interview', subject:'Interview request',
-        text:"I'd like to set up [a phone screen|a first interview|a hiring manager interview|a panel interview|a final round|a coffee chat] for [a Business Architecture role|an Enterprise Strategy role|a Transformation role|a Strategy and Operations role|an Innovation role|a leadership role] by [phone call|Teams|video|in person]. We are thinking [this week|next week|in the next two weeks|whenever you are free].",
-        hint:'add a date or meeting link' },
-      { tab:'Job opportunity', subject:'Job opportunity',
-        text:"We have an opening for a [Senior Director|Director|Vice President|Head|Principal] in [Business Architecture|Enterprise Strategy|Transformation|Strategy and Operations|Innovation|Analytics]. It is [hybrid|on-site|remote] and [full-time|contract|contract-to-hire|consulting]. Let's [talk this week|share the job description|set up an interview|compare notes first].",
-        hint:'add the job description link or details' },
-      { tab:'Project or advice', subject:'Project or advice',
-        text:"We need help with [our strategy|a new system|a messy process|our data|team alignment|a new idea] because [growth has stalled|costs keep climbing|everything is a priority|customers expect more|we keep solving it twice|we see an opportunity]. Let's [grab 30 minutes|sketch it out together|test if it is the right idea].",
-        hint:'what is the problem?' },
-      { tab:'Just saying hello', subject:'Hello',
-        text:"I [saw your webfolio|found you on LinkedIn|was referred to you|met you at an event] and would like to [connect|swap ideas|hear about your work|introduce you to someone].",
-        hint:'anything you want to add' }
-    ];
-    let path = PATHS[0], message = '';
-    const blanks = () => [...$('sentence').querySelectorAll('select')];
-    function update(){
-      let n = 0;
-      const body = path.text.replace(/\[[^\]]+\]/g, () => blanks()[n++].value);
-      const name = $('name').value.trim(), org = $('org').value.trim(), note = $('note').value.trim();
-      message = ['Dear Andrew,', body, note, ['Thank you,', name, org].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
-      $('m-note').textContent = note;
-      $('m-name').textContent = name || 'Your name';
-      $('m-org').textContent = org || 'Company';
-      $('email').href = `mailto:${EMAIL}?subject=${encodeURIComponent(path.subject + (org ? ' | ' + org : ''))}&body=${encodeURIComponent(message)}`;
-      const su = encodeURIComponent(path.subject + (org ? ' | ' + org : '')), bo = encodeURIComponent(message);
-      $('gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bo}`;
-      $('outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${su}&body=${bo}`;
-    }
-    function show(p){
-      path = p;
-      [...$('tabs').children].forEach((b, i) => b.setAttribute('aria-pressed', PATHS[i] === p));
-      $('sentence').textContent = '';
-      p.text.split(/(\[[^\]]+\])/).forEach(part => {
-        if (part[0] !== '[') { $('sentence').append(part); return; }
-        const s = document.createElement('select');
-        s.setAttribute('aria-label', 'Choose');
-        part.slice(1, -1).split('|').forEach(x => s.add(new Option(x, x)));
-        s.addEventListener('change', update);
-        $('sentence').append(s);
-      });
-      $('note').placeholder = 'Note, optional (' + p.hint + ')';
-      update();
-    }
-    PATHS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.tab; b.addEventListener('click', () => show(p)); $('tabs').append(b); });
-    ['name','org','note'].forEach(id => $(id).addEventListener('input', update));
-    $('shuffle').addEventListener('click', () => {
-      blanks().forEach(s => { s.selectedIndex = (s.selectedIndex + 1 + Math.floor(Math.random() * (s.options.length - 1))) % s.options.length; });
-      update();
-    });
-    const FIELDS = ['name','org'];
-    ['email','gmail','outlook'].forEach(id => $(id).addEventListener('click', e => {
-      const empty = FIELDS.map($).filter(f => !f.value.trim());
-      FIELDS.map($).forEach(f => f.setAttribute('aria-invalid', empty.includes(f)));
-      if (!empty.length) return;
-      e.preventDefault();
-      $('need').textContent = 'Please fill in your name and company first.';
-      empty[0].focus();
-    }));
-    FIELDS.forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $('need').textContent = ''; }));
-    show(PATHS[0]);
-  </script>
+  <footer><div class="wrap"><a href="index.html">ADCREWS360</a><span>Andrew Crews, Langhorne, PA</span><a class="push" href="mailto:ADCREWS@gmail.com">ADCREWS@gmail.com</a><a href="https://www.linkedin.com/in/andrew-crews-918a5359" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+  <script src="webfolio.js"></script>
 </body>
 </html>
