@@ -660,6 +660,44 @@ footer a:not(:first-child),footer .push{margin:0;width:100%;min-height:46px;disp
 @media(max-width:1000px) and (prefers-reduced-motion:no-preference){.weave2 .ig7{stroke-dasharray:none!important;animation:none!important;opacity:0;transition:opacity .5s 2.6s}.runin .weave2 .ig7{opacity:1}}
 @media(max-width:1000px){.disc5 .tap{display:flex;min-height:40px}.disc5 li{margin:0}}
 @media(max-width:1000px){.disc5 .more p{padding:0!important}.disc5 li:has(.tap[aria-expanded=true]) .more p{padding-bottom:9px!important}}
+
+/* Initiatives on phones: the chosen card heads a green frame, the others step away */
+@media(max-width:860px){#pick.chosen{gap:0}#pick.chosen button[aria-pressed=false]{display:none}
+#pick.chosen button[aria-pressed=true]{border:2px solid var(--teal);border-bottom:0;border-radius:10px 10px 0 0}
+#case:not([hidden]){border:2px solid var(--teal);border-top:0;border-radius:0 0 10px 10px;padding:4px 14px 16px;background:rgba(54,224,197,.035)}
+#case .allcases{width:100%;margin-top:14px}}
+
+/* Case process: a slim strip above the animation, four steps in line with their results */
+.scene .ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;border-bottom:1px solid var(--line);min-height:0}
+.scene .sbtn{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0}
+.scene .sbtn button{border:0;border-radius:0;border-top:4px solid #123c50;background:none;color:#fff;min-height:44px;padding:8px 16px 2px;text-align:left;font:600 16px/1.2 Manrope,Arial,sans-serif;transition:border-color .4s,background .2s}
+.scene .sbtn button:hover{background:#0d3a50}.scene .sbtn button[aria-pressed=true]{background:#0d4650;color:#fff;border-top-color:var(--teal)}
+.scene .climb{order:2;gap:0;margin:0;pointer-events:none}.scene .lv{display:block;padding:0 16px 10px}.scene .lv.now{background:#0d4650}.scene .col2{display:none}.scene .lv b{display:block;font-size:14.5px;line-height:1.25;color:var(--mist);opacity:1}.scene .lv:not(.up) b{opacity:.45}.scene .lv.now b{color:var(--teal)}
+.scene .scap{order:3;margin:0;padding:11px 16px;border-top:1px solid var(--line);font-size:var(--fs-b);line-height:1.4;min-height:0;max-width:none;display:block}
+@media(max-width:860px){.scene .sbtn button{font-size:clamp(11.5px,3.3vw,14px);line-height:1.2;padding:8px 5px;min-height:52px;text-align:center}.scene .climb{display:none}.scene .scap{padding:10px 12px;font-size:15px;min-height:62px;display:flex;align-items:center}}
+@media(max-width:480px){.scene .scap{min-height:82px}}
+@media(max-width:480px){.scene .sbtn button{font-size:clamp(10px,3.05vw,13px);letter-spacing:-.015em;padding-inline:2px}}
+
+/* Cases told through My Process: five steps, KPIs on the last */
+.scene .sbtn,.scene .climb{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scene .sbtn button:nth-child(1){--p:var(--s0)}.scene .sbtn button:nth-child(2){--p:var(--s1)}.scene .sbtn button:nth-child(3){--p:var(--s2)}.scene .sbtn button:nth-child(4){--p:var(--s3)}.scene .sbtn button:nth-child(5){--p:var(--s4)}
+.scene .sbtn button.past,.scene .sbtn button[aria-pressed=true]{border-top-color:var(--p,var(--teal))}
+.scene .scap{min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.kpis{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}.kpis i{font:600 14px "DM Sans",Arial,sans-serif;color:var(--teal);margin-right:2px}.kpis span{font-size:14.5px;border:1px solid rgba(54,224,197,.45);background:rgba(54,224,197,.1);border-radius:99px;padding:4px 12px;white-space:nowrap}.kpis b{color:var(--teal);font-weight:700;margin-left:3px}
+.scene[data-p="2"] .yes{opacity:0;transform:scale(.3)}.scene[data-p="3"] .yes{transition-delay:.2s}.scene[data-p="3"] .yes path{transition-delay:.6s!important}
+@media(max-width:860px){.scene .scap{min-height:92px;align-content:center}.scene .sbtn button{min-height:44px}}
+.scene .lv:not(.up) b{opacity:0}
+@media(max-width:1100px) and (min-width:861px){.scene .scap{min-height:74px}}
+@media(max-width:860px){.scene .scap{gap:7px 12px}.kpis{gap:5px;flex-wrap:nowrap}.kpis i{font-size:12px;margin:0}.kpis span{font-size:clamp(9.8px,2.95vw,13px);padding:3px 7px}}
+@media(max-width:480px){.scene .scap{font-size:14.5px;min-height:94px}}
+.kpis span,.kpis i{flex:none}
+
+/* Career ring, every screen */
+.weave .ar{stroke-linecap:butt}.weave .ig7{stroke:#04222b;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+.weave.one .sg7:not(.on){opacity:.42}.sg7:hover .ar{filter:brightness(1.12)}
+.weave .n{font-size:50px}.weave .w{font-size:15px}.weave .t1,.weave2 .t1{font-size:15.5px;font-weight:600}.weave .t2,.weave2 .t2{font-size:18px;font-weight:700;fill:#fff}.bk{font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.weave .bk,.weave2 .bk{fill:#36e0c5}
+.one .ctr7{cursor:pointer;outline:0}.one .ctr7:hover .bk,.one .ctr7:focus-visible .bk{fill:#fff}
+@media(min-width:1001px) and (prefers-reduced-motion:no-preference){.weave .ig7,.weave .ctr7{opacity:0;transition:opacity .7s 1.9s}.weave.on .ig7,.weave.on .ctr7{opacity:1}.weave.done .ig7,.weave.done .ctr7{transition:none}}
 </style></head><body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home">
@@ -703,7 +741,7 @@ footer a:not(:first-child),footer .push{margin:0;width:100%;min-height:46px;disp
 <div class="btns mid1"><a class="btn" href="app-suite.html" target="_blank" rel="noopener">Experience it for yourself</a></div></section></div>
 <div data-page="story" hidden><section class="open wrap"><h1 class="duo sm">My <span>Journey</span></h1></section>
 <section class="wrap"><div class="trek" id="trek"><article class="stopd" id="stop" aria-live="polite"></article><div class="drive"><button class="btn" type="button" id="play" aria-pressed="false">Play my journey</button><button class="btn line" type="button" id="prev">Back</button><button class="btn line" type="button" id="next">Next</button></div><div class="stops" id="stops" role="group" aria-label="Career stops"></div><svg viewBox="0 0 1120 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Andrew walks through nine career stops. At each one he reaches up, grabs a colored icon, and its matching slice fills in on the pie above him."></svg></div></section>
-<div id="cases"><section class="open wrap"><h2 class="duo sm">Strategic <span>Initiatives</span></h2><p class="lead">Three real business cases. Open one to see how it played out.</p></section>
+<div id="cases"><section class="open wrap"><h2 class="duo sm">Strategic <span>Initiatives</span></h2><p class="lead">Three real business cases. Open one to see my process at work.</p></section>
 <section class="wrap" ><div class="pick" id="pick" role="group" aria-label="Business problems"></div><article class="case" id="case" aria-live="polite"></article></section></div>
 <section class="open wrap sline"><h2 class="duo sm">Continuous <span>Learning</span></h2><p class="lead">Every chapter came with something new to learn.</p></section>
 <section class="wrap learn" id="learn"><ol class="lpath"><li style="--c:#4a9ff5;--k:0"><b class="yr">2004</b><h3><button type="button" class="tap" aria-expanded="false" aria-controls="learn1">Supply Chain Management &amp; Information Systems<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="learn1"><p>BS, Pennsylvania State University</p></div></li><li style="--c:#8f86f7;--k:1"><b class="yr">2011</b><h3><button type="button" class="tap" aria-expanded="false" aria-controls="learn2">IT Project Management<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="learn2"><p>Master’s Certificate, Villanova University</p></div></li><li style="--c:#36e0c5;--k:2"><b class="yr">2019</b><h3><button type="button" class="tap" aria-expanded="false" aria-controls="learn3">Data Analytics<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="learn3"><p>Graduate coursework, University of Maryland Global Campus</p></div></li><li style="--c:#45d67f;--k:3" class=nowdot><b class="yr">2027</b><h3><button type="button" class="tap" aria-expanded="false" aria-controls="learn4">AI Business Strategy<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="learn4"><p>MBA, Eastern University (expected)</p></div></li></ol><div class="folds"><div class="fold"><h3><button type="button" class="tap" aria-expanded="false" aria-controls="certs">Certifications<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="certs"><div><ul class="certs3"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h8l5-18 7 26 6-34 6 26h8"/></svg>Lean Six Sigma Black Belt</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="34" rx="3"/><path d="M18 8V5h12v3M16 20l3 3 5-6M28 21h6M16 32l3 3 5-6M28 33h6"/></svg>Project Management Professional (PMP)</li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 17h36M18 17v23M18 28h24"/></svg>QuickBase App Foundations</li></ul></div></div></div><div class="fold"><h3><button type="button" class="tap" aria-expanded="false" aria-controls="resumes">Resumes<i class="opn" aria-hidden="true"></i></button></h3><div class="more" id="resumes"><div><div class="btns mid1"><a class="btn" href="Andrew_Crews_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn line" href="Andrew_Crews_Exec_Summary.pdf" target="_blank" rel="noopener">Executive Resume (PDF)</a></div></div></div></div></div></section><nav class="wrap nextup" aria-label="Next page"><a class="btn" href="thinking.html">See how I approach business</a></nav></div>
@@ -734,21 +772,18 @@ const STAGES=[
  {name:'Assess',tag:'Look where no one else is looking.',ask:'What’s really happening, and what are we missing?',use:'Lean Six Sigma, hands-on data analysis, KPI baselines',did:'Sandoz supply chain: $12M saved, backorders down 43%.',num:'$12M',cap:'found in supply chain',to:'story.html#supply'},
  {name:'Frame',tag:'Find the question behind the question.',ask:'Are we solving the right problem, or just the loudest one?',use:'Strategic options, ROI models, clear trade-offs',did:'Sandoz pricing: $21M in added gross profit.',num:'$21M',cap:'from sharper pricing'},
  {name:'Align',tag:'One set of facts. One direction.',ask:'If I asked five leaders, would I get five answers?',use:'Stakeholder alignment, data governance, straight talk',did:'Sandoz reporting: 5,000+ queries down to 200.',num:'96%',cap:'fewer report queries',to:'story.html#reports'},
- {name:'Deliver',tag:'Get it off the slide and into the business.',ask:'What will people actually use on day one?',use:'Program leadership, implementation, change management',did:'AmerisourceBergen insights platform: $25M in gross profit.',num:'$25M',cap:'from one insights platform'},
- {name:'Optimize',tag:'It works. Now make it work harder.',ask:'Where is the next win hiding?',use:'KPIs, forecasting, sourcing, continuous improvement',did:'Fibonacci: overstock costs down 67%, cost of goods down 38%.',num:'67%',cap:'lower overstock costs',to:'story.html#margin'}];
+ {name:'Deliver',tag:'Get it off the slide and into the business.',ask:'Is it clear, simple and ready to use?',use:'Program leadership, implementation, change management',did:'AmerisourceBergen insights platform: $25M in gross profit.',num:'$25M',cap:'from one insights platform'},
+ {name:'Optimize',tag:'Measure it. Then make it work harder.',ask:'What next win is hiding in the results?',use:'KPIs, forecasting, sourcing, continuous improvement',did:'Fibonacci: overstock costs down 67%, cost of goods down 38%.',num:'67%',cap:'lower overstock costs',to:'story.html#margin'}];
 const COL=['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 
 /* Each case: q = the question, verb = the heading over the answer, call = the answer, pay = what it was worth, caps = strengths used. */
 const CASES=[
  {id:'growth',project:'NDC Expansion',ask:'Should we expand? Will it pay?',who:'AmerisourceBergen',num:'$48M',what:'increase in gross profit, in year one',scene:'warehouse',
-  q:'Should we add capacity, how much, and can we keep it full?',verb:'My Recommendation',call:'Yes. I modeled 10 key customers and their product portfolios, with base, best and worst cases.',pay:'50% more capacity, stronger customer relationships, and a $36M investment that paid for itself in a year.',
-  caps:['Enterprise strategy','Financial oversight','Product and market insights','Stakeholder alignment']},
+  caps:['Enterprise strategy','Business architecture','Financial modeling','Storytelling','Executive engagement']},
  {id:'reports',project:'DART Data Lake',ask:'How do we make our data useful?',who:'Sandoz (Novartis)',num:'96%',what:'reduction in report queries',scene:'lake',
-  q:'How do we turn 100+ scattered sources into answers people trust?',verb:'My Call',call:'One source of truth, with clear rules and clear ownership.',pay:'Analytics that scale, with visibility and accountability in every division, and a faster close.',
-  caps:['Data strategy and governance','Analytics enablement','Business intelligence','Digital transformation']},
+  caps:['Data strategy','Data governance','Business intelligence','KPI management','Digital transformation']},
  {id:'margin',project:'Supply Chain Redesign',ask:'Too much stock. Too little margin.',who:'Fibonacci',num:'67%',what:'reduction in overstock costs',scene:'shoes',
-  q:'What do we cut, what do we keep, and who should ship it?',verb:'My Decision',call:'Fewer SKUs, smarter forecasting, and shipping we ran ourselves.',pay:'Lower pick, pack and ship costs, better carrier rates, and cost of goods down 38%.',
-  caps:['Operational excellence','Supply chain optimization','Carrier negotiation','Business ownership']}];
+  caps:['Process improvement','Supply chain optimization','Cash flow and inventory','Margin improvement','Transformation']}];
 
 /* One scene per process step. mine = the road Andrew takes (0 to 3).
    Each option: the words, what Andrew likes about it, icon. */
@@ -816,13 +851,13 @@ if($('#dial')){
 }
 
 /* The rising bars beside each scene: one per step, each a level higher. */
-const climb=l=>`<div class="climb" role="img" aria-label="Value builds with each step">${l.map((t,i)=>`<div class="lv" style="--h:${[26,48,72,100][i]}%;--n:${i+1}"><span class="col2"><i></i></span><b>${t}</b></div>`).join('')}</div>`;
-const rise=(box,n)=>$$('.lv',box).forEach((e,i)=>{e.classList.toggle('up',i<n);e.classList.toggle('now',i===n-1)});
+const climb=l=>`<div class="climb" role="img" aria-label="Value builds with each step">${l.map((t,i)=>`<div class="lv" style="--h:${[20,38,58,78,100][i]}%;--n:${i+1}"><span class="col2"><i></i></span><b>${t}</b></div>`).join('')}</div>`;
+const rise=(box,n)=>{$$('.lv',box).forEach((e,i)=>{e.classList.toggle('up',i<n);e.classList.toggle('now',i===n-1)});$$('.sbtn button',box).forEach((e,i)=>e.classList.toggle('past',i<n))};
 
 /* ---------- Warehouse scene ---------- */
 let stopScene=()=>{};
 const warehouse=box=>{
- const PLAN=[['Ask the question','Should we expand at all? How much? Could we fill it, and keep it full?'],['Model the answer','10 key customers, 5 main and 5 backup, tested for volume and margin. Base, best and worst case.'],['Build it','A $36M investment for 50% more capacity.'],['Fill it','The model holds. The $36M project pays for itself in year one.']];
+ const PLAN=[['Assess','Do we need more space, how much, and can we keep it full?'],['Frame','Which strategic customers, and what portfolio mix? I modeled 10 key customers for volume and margin: base, best and worst case.'],['Align','I worked with customer strategy and presented the financials: yes, it pays.'],['Deliver','A $36M investment for 50% more capacity.'],['Optimize','The new space filled and paid for itself in year one.<span class="kpis"><i>KPIs</i><span>Capacity <b>+50%</b></span><span>Gross profit <b>+$48M</b></span></span>']];
  const MIX=['#1f8fe0','#36e0c5','#8fd8ff'],W=45,H=42,TOP=140;
  const shelf=(x0,n)=>{let s='';for(let l=1;l<=4;l++)s+=`<path d="M${x0} ${TOP+l*H}H${x0+n*W}"/>`;for(let c=0;c<=n;c++)s+=`<path d="M${x0+c*W} ${TOP+4}V350"/>`;return `<g stroke="#2b6079" stroke-width="2.5">${s}</g>`};
  const crate=(x,y,f)=>`<rect x="${x+6}" y="${y+10}" width="33" height="26" rx="1.5" fill="${f}"/><path d="M${x+22.5} ${y+10}v26M${x+6} ${y+18}h33" stroke="#041522" stroke-opacity=".35" stroke-width="2"/><path d="M${x+4} ${y+38.5}h37" stroke="#c9a56b" stroke-width="4"/>`;
@@ -841,21 +876,21 @@ const warehouse=box=>{
  <rect y="350" width="1120" height="50" fill="#03101a"/><path d="M0 376H1120" stroke="#27566c" stroke-width="3" stroke-dasharray="34 26"/>
  <g class="lift"><rect x="0" y="322" width="34" height="18" rx="3" fill="#f0b94a"/><path d="M6 322V304H25L30 322" fill="none" stroke="#f0b94a" stroke-width="4"/><path d="M-5 300V345M-5 343H-28" stroke="#dfe9ee" stroke-width="4" fill="none"/><rect x="-29" y="318" width="22" height="22" fill="#36e0c5"/><circle cx="6" cy="344" r="6.5" fill="#dfe9ee"/><circle cx="28" cy="344" r="6.5" fill="#dfe9ee"/></g>
  <g class="truck"><rect x="886" y="268" width="138" height="74" rx="3" fill="#f5f8fb"/><path d="M886 312H1024" stroke="#36e0c5" stroke-width="7"/><path d="M1030 342V286H1062L1084 314V342Z" fill="#36e0c5"/><path d="M1042 294H1058L1072 313H1042Z" fill="#062338"/><path d="M882 344H1086" stroke="#8aa5b2" stroke-width="5"/><g fill="#041522" stroke="#c9d8df" stroke-width="5"><circle cx="912" cy="350" r="12"/><circle cx="942" cy="350" r="12"/><circle cx="1058" cy="350" r="12"/></g></g></svg>
- <div class="ctl"><div class="sbtn" role="group" aria-label="Warehouse steps">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
- ${climb(['The question','10 customers modeled','+50% capacity','<span class="cnt">$0M</span> gross profit'])}</div>`;
+ <div class="ctl"><div class="sbtn" role="group" aria-label="My process on this case">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
+ ${climb(['Is there a need?','Customers and mix','Yes, it pays','+50% capacity','<span class="cnt">$0M</span> gross profit'])}</div>`;
  const svg=$('svg',box),B=$$('.sbtn button',box),cap=$('.scap',box),cnt=$('.cnt',box),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=[],raf;
  const count=on=>{cancelAnimationFrame(raf);if(!on){cnt.textContent='$0M';return}if(still){cnt.textContent='$48M';return}const t0=performance.now()+900,f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/2400));cnt.textContent='$'+Math.round(48*(1-(1-k)**2))+'M';if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
- const step=n=>{box.dataset.s=n;press(B,n-1);cap.textContent=PLAN[n-1][1];rise(box,n);count(n===4)};
+ const step=n=>{box.dataset.s=[1,2,2,3,4][n-1];box.dataset.p=n;press(B,n-1);cap.innerHTML=PLAN[n-1][1];rise(box,n);count(n===5)};
  const clear=()=>{T.forEach(clearTimeout);T=[]};
  B.forEach((b,i)=>b.onclick=()=>{clear();step(i+1)});
  step(1);
- const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(4);T=[2,3,4].map((n,i)=>setTimeout(()=>step(n),3000+i*3700))},{threshold:.35});io.observe(box);
+ const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(5);T=[2,3,4,5].map((n,i)=>setTimeout(()=>step(n),3000+i*3700))},{threshold:.35});io.observe(box);
  stopScene=()=>{clear();cancelAnimationFrame(raf);io.disconnect()};
 };
 
 /* ---------- Shoe inventory scene ---------- */
 const shoes=box=>{
- const PLAN=[['Overstocked','Too many styles, too many boxes, and cash sitting on every shelf.'],['Consolidate SKUs','Fewer products, chosen on purpose. The clutter becomes a lineup.'],['Cut inventory','Better forecasting means buying what sells. The pile comes down.'],['Bring shipping home','Our own facility cut pick, pack and ship costs. Then I negotiated lower carrier rates.']];
+ const PLAN=[['Assess','Too many styles, too many boxes, and cash sitting on every shelf.'],['Frame','What do we cut, what do we keep, and who should ship it?'],['Align','Fewer products, chosen on purpose, with forecasting matched to what sells.'],['Deliver','We moved shipping to our own facility and cut pick, pack and ship costs.'],['Optimize','With the product line in shape, I negotiated better carrier rates.<span class="kpis"><i>KPIs</i><span>Overstock cost <b>−67%</b></span><span>Cost of goods <b>−38%</b></span></span>']];
  const OLD=['#d98252','#cfae4a','#8a70cf','#c25f80','#4b9fd8','#7f9f5c','#a9b7c0','#b0533f'],NEW=['#1f8fe0','#36e0c5','#8fd8ff'];
  const bx=(x,y,f,cls='',st='')=>`<g class="${cls}" style="${st}"><rect class="bd" x="${x+3}" y="${y+9}" width="36" height="19" rx="1.500" style="--o:${f[0]};--n:${f[1]}"/><path d="M${x+1.500} ${y+6}h39v6h-39z" class="bd" style="--o:${f[0]};--n:${f[1]}"/><path d="M${x+1.500} ${y+12}h39" stroke="#041522" stroke-opacity=".35" stroke-width="1.500"/><rect x="${x+8}" y="${y+16}" width="11" height="7" fill="#fff" opacity=".75"/></g>`;
  let a='',b='',n=0;
@@ -874,18 +909,18 @@ const shoes=box=>{
  <g class="tpl"><rect x="292" y="132" width="536" height="218" fill="#10303f"/>${rack(308,146,12,5)}<path d="M282 132V116H838V132Z" fill="#7d929d"/><path d="M292 132V350M828 132V262" stroke="#7d929d" stroke-width="7"/><rect x="466" y="78" width="188" height="38" rx="3" fill="#7d929d"/><text x="560" y="105" text-anchor="middle" fill="#041522">Outside 3PL</text>${a}</g>
  <g class="own"><rect x="376" y="166" width="330" height="184" fill="#083f4d"/><path d="M430 166h14l40 184h-94z" fill="#d9fff8" opacity=".09"/>${rack(398,180,5,5)}${b}<path d="M366 166V150H716V166Z" fill="#36e0c5"/><path d="M376 166V350M706 166V262" stroke="#36e0c5" stroke-width="7"/><rect x="446" y="112" width="190" height="38" rx="3" fill="#36e0c5"/><text x="541" y="139" text-anchor="middle" fill="#041522">Our facility</text><path d="M628 318h64M636 318v32M684 318v32" stroke="#cfe3ea" stroke-width="5"/>${bx(640,287,[NEW[1],NEW[1]])}</g>
  <g class="van"><path d="M0 344V292q0-6 6-6h70l22 26 16 5q5 2 5 7v20z" fill="#f5f8fb"/><path d="M0 316h80" stroke="#36e0c5" stroke-width="7"/><path d="M76 292l17 20H72v-20z" fill="#062338"/><g fill="#041522" stroke="#c9d8df" stroke-width="5"><circle cx="26" cy="346" r="11"/><circle cx="94" cy="346" r="11"/></g></g></svg>
- <div class="ctl"><div class="sbtn" role="group" aria-label="Inventory steps">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
- ${climb(['The full picture','Fewer SKUs','67% less overstock cost','38% lower cost of goods'])}</div>`;
+ <div class="ctl"><div class="sbtn" role="group" aria-label="My process on this case">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
+ ${climb(['Cash on shelves','Cut, keep or ship','Stock what sells','Shipped in-house','38% lower cost of goods'])}</div>`;
  const B=$$('.sbtn button',box),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=[];
- const step=n=>{box.dataset.s=n;press(B,n-1);$('.scap',box).textContent=PLAN[n-1][1];rise(box,n)};
+ const step=n=>{box.dataset.s=Math.min(n,4);box.dataset.p=n;press(B,n-1);$('.scap',box).innerHTML=PLAN[n-1][1];rise(box,n)};
  const clear=()=>{T.forEach(clearTimeout);T=[]};B.forEach((b,i)=>b.onclick=()=>{clear();step(i+1)});step(1);
- const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(4);T=[2,3,4].map((n,i)=>setTimeout(()=>step(n),2600+i*3700))},{threshold:.35});io.observe(box);
+ const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(5);T=[2,3,4,5].map((n,i)=>setTimeout(()=>step(n),2600+i*3700))},{threshold:.35});io.observe(box);
  stopScene=()=>{clear();io.disconnect()};
 };
 
 /* ---------- Data lake scene ---------- */
 const lake=box=>{
- const PLAN=[['Scattered','100+ sources, unclear rules, limited analytics, and 5,000+ queries to make sense of it.'],['One source of truth','Every source flows into one lake, open to every division.'],['Clear the rules','Clear rules and clear ownership. Now everyone can trust what they see.'],['Put it to work','5,000+ queries become 200 shared reports, and real analytics begin.']];
+ const PLAN=[['Assess','100+ sources, unclear rules, and 5,000+ queries to make sense of it.'],['Frame','How do we turn scattered data into answers people trust? One source of truth.'],['Align','Clear rules and clear ownership in every division.'],['Deliver','One data lake, open to every division, with shared reports and real analytics.'],['Optimize','Less digging, more insight and a faster close.<span class="kpis"><i>KPIs</i><span>Queries <b>5,000+ to 200</b></span><span>Down <b>96%</b></span></span>']];
  const R=i=>{const x=Math.sin(i*127.1+11.700)*43758.545;return x-Math.floor(x)},COLS=['#d98252','#cfae4a','#8a70cf','#c25f80','#4b9fd8','#7f9f5c'];
  let src='',up='',down='',mess='',pages='';
  for(let i=0;i<34;i++){const x=120+i*26.700,y=34+R(i)*72,c=COLS[i%6],k=560+(x-560)*.42,l=560+(x-560)*.68;
@@ -902,12 +937,12 @@ const lake=box=>{
  <g class="mess" fill="none" stroke-width="1.500" opacity=".5">${mess}</g><g class="flow up" fill="none" stroke-width="2.500">${up}</g><g class="flow dn" fill="none" stroke-width="2.500">${down}</g>${pages}${src}
  <g class="rule3"><ellipse cx="560" cy="205" rx="216" ry="20" fill="#062b3c" stroke="#36e0c5" stroke-width="5"/><text x="560" y="213" text-anchor="middle">Rules and ownership</text></g>
  ${dash(356,.2,'<path d="M14 62l24-22 20 12 26-32 26 12" stroke-width="5"/>')}${dash(497,.4,'<path d="M24 66V44M46 66V30M68 66V38M90 66V18M106 66V26" stroke-width="10"/>')}${dash(638,.6,'<circle cx="42" cy="42" r="22" stroke-width="11" stroke-dasharray="96 200"/><path d="M80 28h32M80 42h32M80 56h20" stroke-width="5"/>')}</svg>
- <div class="ctl"><div class="sbtn" role="group" aria-label="Data lake steps">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
- ${climb(['100+ sources mapped','One source of truth','Rules and ownership','96% fewer queries'])}</div>`;
+ <div class="ctl"><div class="sbtn" role="group" aria-label="My process on this case">${PLAN.map(p=>`<button type="button">${p[0]}</button>`).join('')}</div><p class="scap" aria-live="polite"></p>
+ ${climb(['100+ sources mapped','One source of truth','Rules and ownership','One data lake','96% fewer queries'])}</div>`;
  const B=$$('.sbtn button',box),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=[];
- const step=n=>{box.dataset.s=n;press(B,n-1);$('.scap',box).textContent=PLAN[n-1][1];rise(box,n)};
+ const step=n=>{box.dataset.s=Math.min(n,4);box.dataset.p=n;press(B,n-1);$('.scap',box).innerHTML=PLAN[n-1][1];rise(box,n)};
  const clear=()=>{T.forEach(clearTimeout);T=[]};B.forEach((b,i)=>b.onclick=()=>{clear();step(i+1)});step(1);
- const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(4);T=[2,3,4].map((n,i)=>setTimeout(()=>step(n),2800+i*3900))},{threshold:.35});io.observe(box);
+ const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();if(still)return step(5);T=[2,3,4,5].map((n,i)=>setTimeout(()=>step(n),2800+i*3900))},{threshold:.35});io.observe(box);
  stopScene=()=>{clear();io.disconnect()};
 };
 
@@ -946,10 +981,11 @@ if($('#pick')){
  $('#pick').innerHTML=CASES.map(c=>`<button type="button"><b>${c.project}</b><span>${c.ask}</span><small>${c.who}</small><em class="kpi"><strong>${c.num}</strong>${{growth:'more gross profit',reports:'fewer queries',margin:'less overstock'}[c.id]}</em><i class="opn" aria-hidden="true"></i></button>`).join('');
  const bs=$$('#pick button'),out=$('#case');
  /* nothing is chosen on arrival; tapping the open card closes it */
- let sel=-1;const shut=()=>{sel=-1;press(bs,-1);stopScene();stopScene=()=>{};out.hidden=true;out.innerHTML=''};
- const show=(i,go)=>{const c=CASES[i];sel=i;press(bs,i);out.hidden=false;
-  stopScene();out.innerHTML=`${small()?`<div class="caps tapcaps">${fold('h3','Capabilities in Action',c.caps.map(t=>`<span>${t}</span>`).join(''),'capm')}</div>`:`<p class="caps"><b>Capabilities in Action</b>${c.caps.map(t=>`<span>${t}</span>`).join('')}</p>`}<div class="scene" id="scene"></div><div class="sum">${[['The Question',c.q],[c.verb,c.call],['The Payoff',`<b class="won">${c.num} ${c.what}.</b> ${c.pay}`]].map((s,n)=>`<div class="bit">${small()?fold('h3',s[0],s[1],'bit'+n):`<h3>${s[0]}</h3><p>${s[1]}</p>`}</div>`).join('')}</div>`;
-  ({warehouse,shoes,lake})[c.scene]($('#scene'));
+ let sel=-1;const shut=()=>{sel=-1;press(bs,-1);$('#pick').classList.remove('chosen');stopScene();stopScene=()=>{};out.hidden=true;out.innerHTML=''};
+ const show=(i,go)=>{const c=CASES[i];sel=i;press(bs,i);$('#pick').classList.add('chosen');out.hidden=false;
+  stopScene();out.innerHTML=`${small()?`<div class="caps tapcaps">${fold('h3','What It Took',c.caps.map(t=>`<span>${t}</span>`).join(''),'capm')}</div>`:`<p class="caps"><b>What It Took</b>${c.caps.map(t=>`<span>${t}</span>`).join('')}</p>`}<div class="scene" id="scene"></div>`;
+  ({warehouse,shoes,lake})[c.scene]($('#scene'));{const k=$('#scene');k.prepend($('.ctl',k))}
+  if(small()){const b=document.createElement('button');b.type='button';b.className='btn line allcases';b.textContent='Back to all cases';b.onclick=()=>{const k=sel;shut();document.getElementById('cases').scrollIntoView({behavior:'smooth'});bs[k].focus({preventScroll:true})};out.append(b)}
   fade(out);if(go&&(small()||out.getBoundingClientRect().top>innerHeight*.6))document.getElementById('pick').scrollIntoView({behavior:'smooth'})};
  bs.forEach((b,i)=>b.onclick=()=>sel===i?shut():show(i,1));
  const at=()=>{const i=CASES.findIndex(c=>c.id===spot());if(i>=0)show(i);if(i>=0||spot()==='cases')setTimeout(()=>document.getElementById('cases').scrollIntoView({behavior:'instant'}),60)};
@@ -1242,16 +1278,23 @@ room:'<circle cx="11" cy="18" r="4.500"/><circle cx="24" cy="12" r="4.500"/><cir
  R.forEach((b,i)=>b.onclick=()=>show(i,1));const lay=intro.querySelector('.stack');lay.addEventListener('click',e=>{const m=lay.getScreenCTM();if(!m)return;const y=(e.clientY-m.f)/m.d;show(Math.max(0,Math.min(3,Math.round((352-y)/84))),1)});g('igo').onclick=()=>{show(0,1);R[0].focus({preventScroll:true})};
 }
 
-/* ---------- Career on phones: seven colours run down the side and pour into an icon ring; tap a colour to read it ---------- */
-{const box=document.querySelector('.disc5');if(box){const L=[...box.querySelectorAll('li')],N=L.length,NS='http://www.w3.org/2000/svg',v=document.createElementNS(NS,'svg');v.setAttribute('class','weave2');v.setAttribute('role','group');v.setAttribute('aria-label','Seven coloured paths flow into one 360 ring. Tap a colour to read it.');box.append(v);
- const IC=['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'M3 4h18v12H3zM8 21h8M12 16v5M7 8l-2 2 2 2M17 8l2 2-2 2M13 7l-2 6', 'M4 20V13M10 20V9M16 20V5M22 20H2M4 8l6-4 5 2 6-4', 'M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M5 20q0-7 7-7t7 7M4 9.5a2 2 0 110-4M20 9.5a2 2 0 100-4', 'M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5', 'M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2M9 20h6M10 22.5h4', 'M3.400 8.900A9.200 9.200 0 0120.300 8.100M17.700 7L20.300 8.100L21 5.300M20.600 15.100A9.200 9.200 0 013.700 15.900M6.300 17L3.700 15.900L3 18.700M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600'],X=i=>4+i*6,A=2*Math.PI/N,c=l=>l.style.getPropertyValue('--c'),nm=l=>l.querySelector('.tap b').textContent,tx=l=>l.querySelector('.more p').textContent;L.forEach((l,i)=>l.style.setProperty('--x',X(i)+'px'));let was=0,sel=-1,cx,cy;
+/* ---------- Career ring: seven perspectives in one 360. Same ring on every screen; on phones the lines run down the side ---------- */
+{const box=document.querySelector('.disc5');if(box){const L=[...box.querySelectorAll('li')],N=L.length,NS='http://www.w3.org/2000/svg',A=2*Math.PI/N,c=l=>l.style.getPropertyValue('--c'),nm=l=>l.querySelector('.tap b').textContent;
+ const IC=['M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'M3 4h18v12H3zM8 21h8M12 16v5M7 8l-2 2 2 2M17 8l2 2-2 2M13 7l-2 6', 'M4 20V13M10 20V9M16 20V5M22 20H2M4 8l6-4 5 2 6-4', 'M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M5 20q0-7 7-7t7 7M4 9.5a2 2 0 110-4M20 9.5a2 2 0 100-4', 'M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5', 'M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2M9 20h6M10 22.5h4', 'M3.400 8.900A9.200 9.200 0 0120.300 8.100M17.700 7L20.300 8.100L21 5.300M20.600 15.100A9.200 9.200 0 013.700 15.900M6.300 17L3.700 15.900L3 18.700M12 8.700a3.300 3.300 0 100 6.600 3.300 3.300 0 000-6.600'],VIEW=['How it runs','How it connects','What it’s worth','Who makes it happen','How it fits together','What’s at stake','Where it’s going'];
  const wrap=(t,n)=>t.split(' ').reduce((a,w)=>{const k=a.length-1;(a[k]+' '+w).trim().length<=n?a[k]=(a[k]+' '+w).trim():a.push(w);return a},['']);
- const mid=()=>{const g=v.querySelector('.ctr7');if(!g)return;v.classList.toggle('one',sel>=0);v.querySelectorAll('.sg7').forEach((e,i)=>{e.classList.toggle('on',i===sel);e.setAttribute('aria-pressed',i===sel)});
-  if(sel<0){g.innerHTML=`<text x="${cx}" y="${cy+6}" class="n">360</text><text x="${cx}" y="${cy+30}" class="w">Strategic perspective</text>`;return}
-  const l=L[sel],a=wrap(nm(l),14),b=wrap(tx(l),19),h=a.length*20+4+b.length*18;let y=cy-h/2+15;g.innerHTML=a.map(t=>{const o=`<text x="${cx}" y="${y}" class="t1" style="fill:${c(l)}">${t}</text>`;y+=20;return o}).join('')+b.map(t=>{const o=`<text x="${cx}" y="${y+2}" class="t2">${t}</text>`;y+=18;return o}).join('')};
- const draw=()=>{if(getComputedStyle(v).display==='none')return;const W=Math.round(box.querySelector('ol').getBoundingClientRect().width);if(!W||W===was)return;was=W;const R=100,S=46,O=R+S/2,top=52;cx=W/2;cy=top+O;const H=cy+O+6,P=(k,r=R)=>[cx+r*Math.cos(k),cy+r*Math.sin(k)].map(n=>n.toFixed(1)).join(' ');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
-  v.innerHTML=L.map((l,i)=>{const dx=(i-(N-1)/2)*11,x=cx+dx,y=cy-Math.sqrt(O*O-dx*dx)+6,p=`M${X(i)} 0C${X(i)} ${50-i*5} ${x-10} ${16-i*3} ${x} ${y.toFixed(1)}`;return `<path class="ln" pathLength="1" style="--k:${i}" d="${p}" stroke="${c(l)}"/><circle class="mv" r="4" fill="${c(l)}"><animateMotion dur="4.200s" begin="${-i*.6}s" repeatCount="indefinite" path="${p}"/></circle>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="${O}" fill="#06202d"/>`+L.map((l,i)=>{const a=-Math.PI/2+A*i+.03,b=-Math.PI/2+A*(i+1)-.03,m=(a+b)/2,[x,y]=P(m).split(' ');return `<g class="sg7" role="button" tabindex="0" aria-label="${nm(l)}. ${tx(l)}"><path class="ar" pathLength="1" style="--k:${i}" d="M${P(a)}A${R} ${R} 0 0 1 ${P(b)}" stroke="${c(l)}"/><path class="ig7" d="${IC[i]}" transform="translate(${x-14.400} ${y-14.400}) scale(1.200)"/></g>`}).join('')+`<g class="ctr7" aria-live="polite"></g>`;mid()};
- const hit=e=>{const b=e.target.closest('.sg7');if(!b||e.type==='keydown'&&!['Enter',' '].includes(e.key))return;e.preventDefault();const i=[...v.querySelectorAll('.sg7')].indexOf(b);sel=sel===i?-1:i;mid()};v.addEventListener('click',hit);v.addEventListener('keydown',hit);
+ const ring=(cx,cy,R,S)=>{const P=k=>[cx+R*Math.cos(k),cy+R*Math.sin(k)].map(n=>n.toFixed(1)).join(' ');return `<circle cx="${cx}" cy="${cy}" r="${R+S/2}" fill="#06202d"/>`+L.map((l,i)=>{const a=-Math.PI/2+A*i+.03,b=-Math.PI/2+A*(i+1)-.03,[x,y]=P((a+b)/2).split(' ');return `<g class="sg7" role="button" tabindex="0" aria-pressed="false" aria-label="${nm(l)}: ${VIEW[i]}"><path class="ar" pathLength="1" style="--k:${i};stroke-width:${S}" d="M${P(a)}A${R} ${R} 0 0 1 ${P(b)}" stroke="${c(l)}"/><path class="ig7" d="${IC[i]}" transform="translate(${x-14.400} ${y-14.400}) scale(1.200)"/></g>`}).join('')+`<g class="ctr7" aria-live="polite"></g>`};
+ /* the centre: 360 at rest, one perspective when a colour is chosen, and a way back */
+ const live=(v,at)=>{let sel=-1;const mid=()=>{const g=v.querySelector('.ctr7');if(!g)return;const [cx,cy,r]=at();v.classList.toggle('one',sel>=0);v.querySelectorAll('.sg7').forEach((e,i)=>{e.classList.toggle('on',i===sel);e.setAttribute('aria-pressed',i===sel)});const hot=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent"/>`;
+   if(sel<0){g.removeAttribute('role');g.removeAttribute('tabindex');g.removeAttribute('aria-label');g.innerHTML=hot+`<text x="${cx}" y="${cy+6}" class="n">360</text><text x="${cx}" y="${cy+30}" class="w">Strategic perspective</text>`;return}
+   g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',`${nm(L[sel])}: ${VIEW[sel]}. Back to 360`);
+   const a=wrap(nm(L[sel]),14),b=wrap(VIEW[sel],17),h=a.length*19+b.length*21+30;let y=cy-h/2+14;g.innerHTML=hot+a.map(t=>{const o=`<text x="${cx}" y="${y}" class="t1" style="fill:${c(L[sel])}">${t}</text>`;y+=19;return o}).join('')+b.map(t=>{const o=`<text x="${cx}" y="${y+4}" class="t2">${t}</text>`;y+=21;return o}).join('')+`<text x="${cx}" y="${y+16}" class="bk">Back to 360</text>`};
+  const hit=e=>{if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;const s=e.target.closest('.sg7'),m=e.target.closest('.ctr7');if(!s&&!(m&&sel>=0))return;e.preventDefault();const i=s?[...v.querySelectorAll('.sg7')].indexOf(s):-1,k=sel;sel=s&&sel!==i?i:-1;mid();if(m&&e.type==='keydown')v.querySelectorAll('.sg7')[k].focus()};v.addEventListener('click',hit);v.addEventListener('keydown',hit);return mid};
+ /* wide screens: the lines flow in from the left */
+ const wv=document.getElementById('weave');if(wv){wv.querySelectorAll('.ar,.mid5,circle:not(.mv)').forEach(e=>e.remove());wv.setAttribute('role','group');wv.setAttribute('aria-label','Seven coloured paths flow into one 360 ring. Choose a colour to see its perspective.');const g=document.createElementNS(NS,'g');g.innerHTML=ring(400,210,114,50);wv.append(g);live(wv,()=>[400,210,88])()}
+ /* phones: the lines run down the side and pour in from above */
+ const v=document.createElementNS(NS,'svg'),X=i=>4+i*6;v.setAttribute('class','weave2');v.setAttribute('role','group');v.setAttribute('aria-label','Seven coloured paths flow into one 360 ring. Tap a colour to see its perspective.');box.append(v);L.forEach((l,i)=>l.style.setProperty('--x',X(i)+'px'));let was=0,cx=0,cy=0;const mid=live(v,()=>[cx,cy,76]);
+ const draw=()=>{if(getComputedStyle(v).display==='none')return;const W=Math.round(box.querySelector('ol').getBoundingClientRect().width);if(!W||W===was)return;was=W;const R=100,S=46,O=R+S/2;cx=W/2;cy=52+O;const H=cy+O+6;v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
+  v.innerHTML=L.map((l,i)=>{const dx=(i-(N-1)/2)*11,x=cx+dx,y=cy-Math.sqrt(O*O-dx*dx)+6,p=`M${X(i)} 0C${X(i)} ${50-i*5} ${x-10} ${16-i*3} ${x} ${y.toFixed(1)}`;return `<path class="ln" pathLength="1" style="--k:${i}" d="${p}" stroke="${c(l)}"/><circle class="mv" r="4" fill="${c(l)}"><animateMotion dur="4.200s" begin="${-i*.6}s" repeatCount="indefinite" path="${p}"/></circle>`}).join('')+ring(cx,cy,R,S);mid()};
  new ResizeObserver(draw).observe(box);draw();
  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){box.classList.add('runin');setTimeout(()=>box.classList.add('runup'),3400);o.disconnect()}},{threshold:.25}).observe(box)}}
 </script>
