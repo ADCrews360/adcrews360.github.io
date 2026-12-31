@@ -356,6 +356,10 @@ h1{line-height:1.08}h2{line-height:1.15}h3{line-height:1.25}
 /* Section title with the original fading line */
 .titled{position:relative;padding-bottom:20px}.titled::after{content:"";position:absolute;left:50%;bottom:0;width:min(520px,86%);height:3px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 .titled+.trio{margin-top:clamp(36px,4vw,56px)}
+.go1{color:var(--teal)}.upcase{text-transform:uppercase;letter-spacing:.06em}
+/* Wheel panel: step name with a small round close */
+.steph{display:flex;align-items:center;gap:14px}.steph h2{margin:0}
+.shut{position:relative;flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid var(--teal);background:none;color:var(--teal);display:grid;place-items:center;transition:background .2s,color .2s}.shut::after{content:"";position:absolute;inset:-8px}.shut svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.shut:hover{background:var(--teal);color:#041522}
 </style></head><body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home">
@@ -374,13 +378,13 @@ h1{line-height:1.08}h2{line-height:1.15}h3{line-height:1.25}
   </header>
 <main><div data-page="index">
 <section class="hero"><div class="wrap">
-  <div id="intro" class="intro"><h1><span>See the opportunity.</span> <span>Shape the strategy.</span> <span>Deliver the value.</span></h1>
+  <div id="intro" class="intro"><h1><span>See the opportunity.</span> <span><span class="go1">Shape the strategy.</span></span> <span>Deliver the value.</span></h1>
     <p class="lead">For 20+ years, I’ve turned complex challenges into measurable growth across pharmaceutical, healthcare and consumer businesses.</p>
     <div class="btns"><button class="btn" type="button" id="start">Discover my process</button></div></div>
   <div id="stage" class="stage" aria-live="polite" hidden></div>
   <div class="dialbox"><svg id="dial" class="dial" viewBox="-202 -202 404 404" role="group" aria-label="The five stages of how I create value"></svg></div>
 </div></section>
-<section class="wrap band rule"><h2 class="over titled">Successes</h2><div class="trio">
+<section class="wrap band rule"><h2 class="over titled upcase">Successes</h2><div class="trio">
   <a href="story.html#platform"><h2>Pharmagen Transformation</h2><b>$73M+</b><span>gross profit impact through formulary and product strategy</span><em>AmerisourceBergen</em><i>See my story</i></a>
   <a href="results.html#growth"><h2>NDC Expansion</h2><b>$48M</b><span>increase in gross profit, in year one of a $36M investment</span><em>AmerisourceBergen</em><i>See the case</i></a>
   <a href="results.html#reports"><h2>DART Data Lake</h2><b>96%</b><span>reduction in report queries, with analytics enablement across 100+ data sources</span><em>Sandoz (Novartis)</em><i>See the case</i></a></div></section>
@@ -497,7 +501,7 @@ if($('#dial')){
   $('#dnum').textContent=i<0?'360':STAGES[i].num;$('#dcap').textContent=i<0?'five stages, one loop':STAGES[i].cap;
   if(i<0){panel.hidden=true;intro.hidden=false;point(0);fade(intro);return}
   const t=STAGES[i];point(i);intro.hidden=!small();panel.hidden=false;
-  panel.innerHTML=`<h2 tabindex="-1">${t.name}</h2><p class="lead">${t.tag}</p><dl><div><dt>What I Ask</dt><dd>${t.ask}</dd></div><div><dt>How I Get There</dt><dd>${t.use}</dd></div><div><dt>Where It Paid Off</dt><dd>${t.did}</dd></div></dl><div class="row">${t.to?`<a class="btn" href="${t.to}">${t.to.startsWith('results')?'See the case':'See that chapter'}</a>`:''}<button class="btn${t.to?' line':''}" type="button" id="nexts">Next: ${STAGES[(i+1)%5].name}</button><button class="btn line" type="button" id="backs">Close</button></div>`;
+  panel.innerHTML=`<div class="steph"><h2 tabindex="-1">${t.name}</h2><button class="shut" type="button" id="backs" aria-label="Close ${t.name}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><p class="lead">${t.tag}</p><dl><div><dt>What I Ask</dt><dd>${t.ask}</dd></div><div><dt>How I Get There</dt><dd>${t.use}</dd></div><div><dt>Where It Paid Off</dt><dd>${t.did}</dd></div></dl><div class="row"><button class="btn" type="button" id="nexts">Next: ${STAGES[(i+1)%5].name}</button></div>`;
   fade(panel);$('#nexts').onclick=()=>{show((i+1)%5);$('#nexts').focus({preventScroll:true})};$('#backs').onclick=()=>show(-1);
   if(small())panel.scrollIntoView({behavior:'smooth',block:'nearest'})};
  segs.forEach((g,i)=>{g.onclick=()=>show(i===cur?-1:i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();segs[(i+d+5)%5].focus()}}});
