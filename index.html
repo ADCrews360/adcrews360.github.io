@@ -347,6 +347,10 @@ h1{line-height:1.08}h2{line-height:1.15}h3{line-height:1.25}
 .nextup{display:flex;justify-content:center;padding-block:clamp(36px,4.5vw,60px) clamp(56px,6.5vw,92px)}.climbup{padding-bottom:0}.band:has(+.nextup){padding-bottom:0}
 @media(max-width:760px){.stack{overflow:visible}.stack text{font-size:27px}.stack .sm{font-size:19.5px;transform:translateY(5px)}.me{justify-items:center;text-align:center}.me .btns{justify-content:center}}
 @media(max-width:480px){.sentence,.sentence select{font-size:17px}.sentence select{padding-right:18px}}
+/* Story strip: what I gained, and where */
+@media(min-width:861px){.trek .stopd{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(22px,2.4vw,34px)}.trek .where{min-width:250px}}
+.dial .seg .num{font:500 12.5px "DM Sans",Arial,sans-serif;letter-spacing:0;fill:#e3eff4}@media(max-width:860px){.dial .seg .num{font-size:15px}}
+.dial .big,.dial .cap,#hand{pointer-events:none}.dial.on .face{cursor:pointer}
 </style></head><body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Andrew Crews executive webfolio home">
@@ -367,7 +371,7 @@ h1{line-height:1.08}h2{line-height:1.15}h3{line-height:1.25}
 <section class="hero"><div class="wrap">
   <div id="intro" class="intro"><h1><span>See the opportunity.</span> <span>Shape the strategy.</span> <span>Deliver the value.</span></h1>
     <p class="lead">For 20+ years, I’ve turned complex challenges into measurable growth across pharmaceutical, healthcare and consumer businesses.</p>
-    <div class="btns"><button class="btn" type="button" id="start">My process</button><a class="btn line" href="app-suite.html">Experience innovation</a></div></div>
+    <div class="btns"><button class="btn" type="button" id="start">My process</button></div></div>
   <div id="stage" class="stage" aria-live="polite" hidden></div>
   <div class="dialbox"><svg id="dial" class="dial" viewBox="-202 -202 404 404" role="group" aria-label="The five stages of how I create value"></svg><p class="dialhint" id="dhint">Discover my value process</p></div>
 </div></section>
@@ -454,14 +458,14 @@ const SCENES=[
 
 /* The Story journey: one entry per stop. got = what you pick up there. */
 const STOPS=[
- {y:'2004',got:'Operations & Logistics',t:'Gained my business foundation',org:'TruePosition and Cephalon',role:'Logistics and Operations',n:'Process',nl:'captured my attention',p:'Ran returns, led a team of technicians, and got hooked on process.'},
- {y:'2007',got:'Solution Design',nm:'Systems<br>analysis',t:'Learned to speak IT',org:'Sandoz (Novartis)',role:'Commercial IT',n:'Liaison',nl:'between business and developers',p:'Turned what the business needed into what developers could build.'},
- {y:'2010',got:'Project Management',t:'Gained global exposure',org:'Sandoz (Novartis)',role:'US Business Process Owner, Global SAP',n:'$100M',nl:'global implementation',p:'Linked US operations to a global team, as the single contact for cutover, BI and interfaces.'},
- {id:'supply',y:'2011',got:'Process Improvement',t:'Found my stronghold',org:'Sandoz (Novartis)',role:'Associate Director, Process Improvement & Analytics',n:'$12M',nl:'saved, backorders down 43%',p:'Order to cash, demand planning, contracts, pricing. I made each one run better.'},
- {id:'pricing',y:'2014',got:'Portfolio Management',t:'Learned to own the numbers',org:'Sandoz (Novartis)',role:'Associate Director, Business Planning & Analysis',n:'$361M',nl:'portfolio, as its “mini CFO”',p:'Owned the P&L and worked directly with the senior vice president.'},
- {y:'2017',got:'Data & Strategy Leadership',t:'Leadership met big data',org:'Sandoz (Novartis)',role:'Head of MIS & Analytics',n:'96%',nl:'fewer report queries',to:'reports',p:'Built the department seven business units relied on, and learned to mentor a team.'},
- {id:'platform',y:'2018',got:'Business Architecture',t:'It all clicked',org:'AmerisourceBergen',role:'Strategic Business Architect',n:'$73M+',nl:'gross profit impact',p:'Every skill I’d picked up came together, across the whole company.'},
- {y:'2021',got:'General Management',t:'Ran the whole business',org:'Fibonacci Footwear',role:'Founder and Managing Director',n:'67%',nl:'lower overstock costs',to:'margin',p:'Product, sourcing, inventory, sales, cash. Every decision was mine.'},
+ {y:'2004',got:'Operations & Logistics',t:'Gained business foundation',org:'TruePosition and Cephalon',role:'Logistics and Operations',n:'Process',nl:'captured my attention',p:'Ran returns, led a team of technicians, and got hooked on process.'},
+ {y:'2007',got:'Solution Design',t:'Learned to speak IT',org:'Sandoz (Novartis)',role:'Commercial IT',n:'Liaison',nl:'between business and developers',p:'Turned what the business needed into what developers could build.'},
+ {y:'2010',got:'Project Management',t:'Gained global exposure',org:'Sandoz (Novartis)',role:'Global SAP Implementation',n:'$100M',nl:'global implementation',p:'Linked US operations to a global team, as the single contact for cutover, BI and interfaces.'},
+ {id:'supply',y:'2011',got:'Process Improvement',t:'Found my stronghold',org:'Sandoz (Novartis)',role:'Process Improvement & Analytics',n:'$12M',nl:'saved, backorders down 43%',p:'Order to cash, demand planning, contracts, pricing. I made each one run better.'},
+ {id:'pricing',y:'2014',got:'Portfolio Management',t:'Owned the numbers',org:'Sandoz (Novartis)',role:'Business Planning & Analysis',n:'$361M',nl:'portfolio, as its “mini CFO”',p:'Owned the P&L and worked directly with the senior vice president.'},
+ {y:'2017',got:'Data & Strategy Leadership',t:'Started leading with data',org:'Sandoz (Novartis)',role:'MIS & Analytics',n:'96%',nl:'fewer report queries',to:'reports',p:'Built the department seven business units relied on, and learned to mentor a team.'},
+ {id:'platform',y:'2018',got:'Business Architecture',t:'Connected the pieces',org:'AmerisourceBergen',role:'Strategic Business Architect',n:'$73M+',nl:'gross profit impact',p:'Every skill I’d picked up came together, across the whole company.'},
+ {y:'2021',got:'General Management',t:'Ran the whole business',org:'Fibonacci',role:'Managing Director',n:'67%',nl:'lower overstock costs',to:'margin',p:'Product, sourcing, inventory, sales, cash. Every decision was mine.'},
  {y:'2026',got:'Enterprise Transformation',t:'Putting it all to work',org:'MYR Group',role:'Project Manager',n:'$60M+',nl:'active project portfolio',p:'Running today’s projects while designing how the business runs tomorrow.'}];
 
 /* ---------- Header menu ---------- */
@@ -479,8 +483,8 @@ if($('#dial')){
  let s='<defs><radialGradient id="face"><stop offset="0" stop-color="#0d4258"/><stop offset="1" stop-color="#062235"/></radialGradient>';
  STAGES.forEach((_,i)=>{const m=-90+i*72,low=i===2||i===3;s+=`<path id="tp${i}" d="${low?arc(156,m+33,m-33):arc(144,m-33,m+33)}"/>`});
  s+='</defs><g class="spin" id="ticks">'+Array.from({length:120},(_,i)=>{const a=i*3,l=i%10===0;return `<path d="M${P(186,a)}L${P(l?199:193,a)}" stroke="${l?'#36e0c5':'#6d8b9b'}" stroke-width="${l?2:1}"/>`}).join('')+'</g>';
- STAGES.forEach((t,i)=>{const m=-90+i*72;s+=`<g class="seg" role="button" tabindex="0" aria-pressed="false" aria-label="${t.name}: ${t.tag}"><path class="arc" d="${arc(150,m-34.6,m+34.6)}" fill="none" stroke="${['#0b73ba','#0a7f98','#0a8279','#0a8058','#0a7544'][i]}" stroke-width="44"/><text text-anchor="middle"><textPath href="#tp${i}" startOffset="50%">${t.name}</textPath></text></g>`});
- s+='<circle r="112" fill="url(#face)"/><g class="spin" id="hand"><path d="M0-122L8-108H-8Z" fill="#36e0c5"/></g><text class="big" text-anchor="middle" y="16" id="dnum">360</text><text class="cap" text-anchor="middle" y="44" id="dcap">five stages, one loop</text>';
+ STAGES.forEach((t,i)=>{const m=-90+i*72;s+=`<g class="seg" role="button" tabindex="0" aria-pressed="false" aria-label="Step ${i+1}, ${t.name}: ${t.tag}"><path class="arc" d="${arc(150,m-34.6,m+34.6)}" fill="none" stroke="${['#0b73ba','#0a7f98','#0a8279','#0a8058','#0a7544'][i]}" stroke-width="44"/><text text-anchor="middle"><textPath href="#tp${i}" startOffset="50%">${t.name}<tspan class="num" dx="5">(step ${i+1})</tspan></textPath></text></g>`});
+ s+='<circle class="face" r="112" fill="url(#face)"/><g class="spin" id="hand"><path d="M0-122L8-108H-8Z" fill="#36e0c5"/></g><text class="big" text-anchor="middle" y="16" id="dnum">360</text><text class="cap" text-anchor="middle" y="44" id="dcap">five stages, one loop</text>';
  dial.innerHTML=s;
  const segs=$$('.seg',dial),panel=$('#stage'),intro=$('#intro');let turn=0,cur=-1;
  const point=i=>{let d=((i*72-turn)%360+540)%360-180;turn+=d;$('#hand').style.transform=`rotate(${turn}deg)`;$('#ticks').style.transform=`rotate(${-turn/2}deg)`};
@@ -494,6 +498,9 @@ if($('#dial')){
   if(small())panel.scrollIntoView({behavior:'smooth',block:'nearest'})};
  segs.forEach((g,i)=>{g.onclick=()=>show(i===cur?-1:i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();segs[(i+d+5)%5].focus()}}});
  $('#start').onclick=()=>show(0);
+ /* Any 360 takes you back to a fresh home page: the logo, the footer name and the wheel's center */
+ $('.face',dial).onclick=()=>{if(cur>=0)show(-1)};
+ document.addEventListener('click',e=>{if(!e.target.closest('a[href="index.html"]'))return;if(cur>=0)show(-1);nav.classList.remove('open');mt.setAttribute('aria-expanded','false')});
  addEventListener('resize',()=>{if(cur>=0)intro.hidden=!small()});
 }
 
@@ -818,7 +825,7 @@ if($('#trek')){
    t.setAttribute('transform',`translate(${x} ${y}) scale(${z})`);t.style.opacity=o});
   got.forEach((e,i)=>e.classList.toggle('on',g[i]>=1));const have=g.filter(v=>v>=1).length;tally.textContent=have===N?'360':have+'/'+N;box.classList.toggle('done',have===N);q('glow').setAttribute('opacity',.1+have/N*.8)};
  const tell=()=>{const s=STOPS[cur];B.forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);b.classList.toggle('have',i<=cur)});out.style.setProperty('--c',HUE[cur]);
-  out.innerHTML=`<div class="gain"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[cur]}"/></svg></span><div><h2>${s.t}</h2><p class="cp">${s.got}</p></div></div><div class="where"><p class="co"><b>${s.org}</b></p><p>${s.role}</p></div><div class="hit"><b>${s.n}</b><div><p>${s.nl}</p>${s.to?`<a class="go" href="results.html#${s.to}">See the case</a>`:''}</div></div>`;fade(out);
+  out.innerHTML=`<div class="gain"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[cur]}"/></svg></span><div><h2>${s.t}</h2><p class="cp">${s.got}</p></div></div><div class="where"><p class="co"><b>${s.org}</b></p><p>${s.role}</p></div>`;fade(out);
   $('#prev').disabled=cur===0;$('#next').textContent=cur===N-1?'Start over':'Next stop'};
  /* one loop drives the walk and the grab, and rests when both are finished */
  const loop=now=>{const dt=Math.min(50,now-(last||now));last=now;let amp=0;
