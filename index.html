@@ -773,7 +773,7 @@ const STAGES=[
  {name:'Frame',tag:'Find the question behind the question.',ask:'Are we solving the right problem, or just the loudest one?',use:'Strategic options, ROI models, clear trade-offs',did:'Sandoz pricing: $21M in added gross profit.',num:'$21M',cap:'from sharper pricing'},
  {name:'Align',tag:'One set of facts. One direction.',ask:'If I asked five leaders, would I get five answers?',use:'Stakeholder alignment, data governance, straight talk',did:'Sandoz reporting: 5,000+ queries down to 200.',num:'96%',cap:'fewer report queries',to:'story.html#reports'},
  {name:'Deliver',tag:'Get it off the slide and into the business.',ask:'Is it clear, simple and ready to use?',use:'Program leadership, implementation, change management',did:'AmerisourceBergen insights platform: $25M in gross profit.',num:'$25M',cap:'from one insights platform'},
- {name:'Optimize',tag:'Measure it. Then make it work harder.',ask:'What next win is hiding in the results?',use:'KPIs, forecasting, sourcing, continuous improvement',did:'Fibonacci: overstock costs down 67%, cost of goods down 38%.',num:'67%',cap:'lower overstock costs',to:'story.html#margin'}];
+ {name:'Optimize',tag:'Measure it. Then make it work harder.',ask:'What insights point to the next opportunity?',use:'KPIs, forecasting, sourcing, continuous improvement',did:'Fibonacci: overstock costs down 67%, cost of goods down 38%.',num:'67%',cap:'lower overstock costs',to:'story.html#margin'}];
 const COL=['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 
 /* Each case: q = the question, verb = the heading over the answer, call = the answer, pay = what it was worth, caps = strengths used. */
@@ -857,7 +857,7 @@ const rise=(box,n)=>{$$('.lv',box).forEach((e,i)=>{e.classList.toggle('up',i<n);
 /* ---------- Warehouse scene ---------- */
 let stopScene=()=>{};
 const warehouse=box=>{
- const PLAN=[['Assess','Do we need more space, how much, and can we keep it full?'],['Frame','Which strategic customers, and what portfolio mix? I modeled 10 key customers for volume and margin: base, best and worst case.'],['Align','I worked with customer strategy and presented the financials: yes, it pays.'],['Deliver','A $36M investment for 50% more capacity.'],['Optimize','The new space filled and paid for itself in year one.<span class="kpis"><i>KPIs</i><span>Capacity <b>+50%</b></span><span>Gross profit <b>+$48M</b></span></span>']];
+ const PLAN=[['Assess','Do we need more space, how much, and can we keep it full?'],['Frame','Which strategic customers, and what portfolio mix? I modeled 10 key customers for volume and margin: base, best and worst case.'],['Align','I worked with customer strategy and presented the financials: yes, it pays.'],['Deliver','A $36M investment for 50% more capacity.'],['Optimize','We kept optimizing portfolio mix with strategic customers. It paid for itself in year one.<span class="kpis"><i>KPIs</i><span>Capacity <b>+50%</b></span><span>Gross profit <b>+$48M</b></span></span>']];
  const MIX=['#1f8fe0','#36e0c5','#8fd8ff'],W=45,H=42,TOP=140;
  const shelf=(x0,n)=>{let s='';for(let l=1;l<=4;l++)s+=`<path d="M${x0} ${TOP+l*H}H${x0+n*W}"/>`;for(let c=0;c<=n;c++)s+=`<path d="M${x0+c*W} ${TOP+4}V350"/>`;return `<g stroke="#2b6079" stroke-width="2.5">${s}</g>`};
  const crate=(x,y,f)=>`<rect x="${x+6}" y="${y+10}" width="33" height="26" rx="1.5" fill="${f}"/><path d="M${x+22.5} ${y+10}v26M${x+6} ${y+18}h33" stroke="#041522" stroke-opacity=".35" stroke-width="2"/><path d="M${x+4} ${y+38.5}h37" stroke="#c9a56b" stroke-width="4"/>`;
