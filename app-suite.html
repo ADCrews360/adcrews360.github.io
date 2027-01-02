@@ -326,6 +326,35 @@
     .suite-step-lock { flex: none; width: auto; height: .82em; margin-right: .32em; color: var(--suite-teal); }
     /* large padlock centered on top of each locked card */
     .suite-lock { position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(62%, 230px); height: auto; overflow: visible; color: var(--suite-teal); filter: drop-shadow(0 0 5px rgba(25, 227, 208, .95)) drop-shadow(0 0 16px rgba(25, 227, 208, .7)) drop-shadow(0 0 36px rgba(25, 227, 208, .45)); pointer-events: none; }
+    /* Laptops and desktops: every app fits on one screen with no scrolling.
+       --u grows and shrinks with the window; 1px at 1536 x 730 (a 15.6 inch laptop's browser window). Phones and tablets keep the stacked layout above. */
+    @media (min-width: 1000px) and (min-height: 540px) {
+      .suite-preview { --u: clamp(.74px, min(.137vh, .0651vw), 1.5px); display: flex; flex-direction: column; justify-content: center; padding: calc(14 * var(--u)) clamp(28px, 4.5vw, 76px) calc(12 * var(--u)); }
+      .suite-preview > * { width: 100%; }
+      .suite-brand { margin-bottom: 0; }
+      .suite-brand-name { font-size: calc(29 * var(--u)); line-height: 1.2; }
+      .suite-eyebrow { margin: calc(3 * var(--u)) 0 0; font-size: max(10.5px, calc(12.5 * var(--u))); line-height: 1.3; }
+      .suite-title { margin: calc(5 * var(--u)) 0 calc(3 * var(--u)); font-size: calc(46 * var(--u)); }
+      .suite-intro { font-size: max(13.5px, calc(17 * var(--u))); line-height: 1.35; }
+      .suite-feature { margin-top: calc(12 * var(--u)); }
+      .suite-feature + .suite-cards { margin-top: calc(12 * var(--u)); gap: clamp(16px, 1.8vw, 32px); }
+      .suite-step { min-height: 0; margin-bottom: calc(6 * var(--u)); font-size: calc(29 * var(--u)); line-height: 1.15; }
+      .suite-card-link { min-height: 0; padding: calc(15 * var(--u)) clamp(16px, 2vw, 30px); border-radius: 20px; }
+      .suite-feature .suite-card-link { padding: calc(13 * var(--u)) clamp(24px, 3vw, 48px); gap: clamp(20px, 2.4vw, 40px); }
+      .suite-icon { width: calc(66 * var(--u)); height: calc(66 * var(--u)); margin-bottom: calc(8 * var(--u)); }
+      .suite-feature .suite-icon { width: calc(80 * var(--u)); height: calc(80 * var(--u)); }
+      .suite-card-title { font-size: calc(26 * var(--u)); }
+      .suite-cards .suite-card-title span { display: inline; margin: 0 0 0 .22em; }
+      .suite-feature .suite-card-title { font-size: calc(30 * var(--u)); }
+      .suite-rule, .suite-feature .suite-rule { margin: calc(8 * var(--u)) 0 calc(7 * var(--u)); }
+      .suite-card-category { margin-bottom: calc(3 * var(--u)); font-size: max(14.5px, calc(17 * var(--u))); line-height: 1.3; }
+      .suite-card-description { font-size: max(13px, calc(15 * var(--u))); line-height: 1.38; }
+      .suite-cards .suite-card-description { margin-bottom: calc(11 * var(--u)); }
+      .suite-launch { min-width: min(100%, calc(200 * var(--u))); padding: calc(9 * var(--u)) calc(18 * var(--u)); border-radius: 11px; font-size: max(13px, calc(15.5 * var(--u))); }
+      .suite-lock { width: auto; height: 62%; }
+      .suite-back-wrap { margin-top: calc(10 * var(--u)); }
+      .suite-back { font-size: max(11px, calc(12 * var(--u))); }
+    }
   </style>
 </head>
 <body>
