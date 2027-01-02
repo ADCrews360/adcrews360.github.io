@@ -311,7 +311,7 @@
     @media (max-width: 760px) { .suite-feature { max-width: 480px; } }
 
     /* Locked apps: not clickable. To unlock one, change its <div class="suite-card-link suite-locked">
-       back to <a class="suite-card-link" href="..."> and its button text back to LAUNCH APP. */
+       back to <a class="suite-card-link" href="..." target="_blank" rel="noopener"> and its button text back to LAUNCH APP. */
     .suite-locked { border-color: #3f6674; box-shadow: none; background: linear-gradient(145deg, #06212f, #031824); cursor: default; }
     .suite-locked::before { display: none; }
     .suite-locked:hover { transform: none; box-shadow: none; }
@@ -339,7 +339,7 @@
 
     <section class="suite-feature" aria-label="Start with an idea">
       <div class="suite-step">IDEATE</div>
-      <a class="suite-card-link" href="brainstormer.html" aria-label="Launch Brainstormer">
+      <a class="suite-card-link" href="brainstormer.html" target="_blank" rel="noopener" aria-label="Launch Brainstormer">
         <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M44 84C43 73 30 67 30 49a30 30 0 0 1 60 0c0 18-13 24-14 35Z" fill="rgba(25,227,208,.13)"/>
@@ -361,7 +361,7 @@
     <section class="suite-cards" aria-label="Enterprise applications">
       <div class="suite-card-wrap">
         <div class="suite-step">THINK</div>
-        <a class="suite-card-link" href="innovation-lab.html" aria-label="Launch Innovation Lab">
+        <a class="suite-card-link" href="innovation-lab.html" target="_blank" rel="noopener" aria-label="Launch Innovation Lab">
           <svg class="suite-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <g stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M54 22C46 12 30 17 30 31C18 33 14 47 22 56C12 65 16 83 30 86C30 101 46 108 54 98Z"/>
@@ -415,7 +415,7 @@
     </section>
 
     <div class="suite-back-wrap">
-      <a class="suite-back" href="index.html" aria-label="Back to ADCREWS360 homepage">
+      <a class="suite-back" href="index.html" target="_blank" rel="noopener" aria-label="Back to ADCREWS360 homepage">
         <span class="suite-back-arrow" aria-hidden="true">←</span>
         BACK TO ADCREWS360
       </a>
